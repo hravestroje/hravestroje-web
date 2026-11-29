@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-11-28T08:58:30.510Z",
+ "aktualizovano": "2026-11-29T08:53:38.005Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 228,
+ "pocet": 241,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -2252,6 +2252,22 @@
    "popis": "Setkání železničních modelářů s modulovým kolejištěm v tělocvičně SPŠ dopravnej v Trnavě, vstup zdarma."
   },
   {
+   "id": "c3a3c76d7315",
+   "nazev": "Mikuláš v DOUBLEDECKERU 2026",
+   "zacatek": "2026-12-04T13:30:00+01:00",
+   "konec": "2026-12-04T16:00:00+01:00",
+   "misto": "Husovo náměstí a Masarykovo náměstí, Děčín",
+   "adresa": "Děčín",
+   "obec": "Děčín",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulas-v-doubledeckeru-decin/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulas-v-doubledeckeru-decin-2026.jpg",
+   "popis": "Mikuláš a anděl v dvoupatrovém autobusu DPMD na Husově a Masarykově náměstí v Děčíně, sladká nadílka pro děti za básničku nebo písničku."
+  },
+  {
    "id": "76d939b10d8c",
    "nazev": "Mikulášským vlakem z Prahy do Rakovníka, Čisté a Kralovic",
    "zacatek": "2026-12-04T13:52:00+01:00",
@@ -2380,6 +2396,22 @@
    "popis": "Zvláštní mikulášské vlaky z Opavy východ do Svobodných Heřmanic a zpět, ve vlaku prochází Mikulášská družina a rozdává dětem balíčky."
   },
   {
+   "id": "cdb4c19f4e89",
+   "nazev": "Mikulášská jízda tramvají",
+   "zacatek": "2026-12-05T09:00:00+01:00",
+   "konec": "2026-12-05T17:45:00+01:00",
+   "misto": "Hlavní nádraží Olomouc",
+   "adresa": "Olomouc",
+   "obec": "Olomouc",
+   "kraj": "Olomoucký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-tramvaji-olomouc/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-tramvaji-olomouc-plakat-2026.jpg",
+   "popis": "Mikulášská jízda historickou tramvají ev. č. 223 s vlečným vozem po Olomouci, pro rodiče s dětmi zdarma, dárky pro děti a focení s Mikulášem."
+  },
+  {
    "id": "f785db7fbdf1",
    "nazev": "Mikulášský vlak Praha – Vrané nad Vltavou",
    "zacatek": "2026-12-05T09:00:00+01:00",
@@ -2414,6 +2446,22 @@
     "lat": 50.08893,
     "lng": 15.0242
    }
+  },
+  {
+   "id": "29c27cc39a13",
+   "nazev": "Mikulášské jízdy",
+   "zacatek": "2026-12-05T09:03:00+01:00",
+   "konec": "2026-12-05T16:45:00+01:00",
+   "misto": "Hrabůvka, Poliklinika, Ostrava",
+   "adresa": "Ostrava",
+   "obec": "Ostrava",
+   "kraj": "Moravskoslezský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-jizdy-ostrava-dpo/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-jizdy-ostrava-dpo-2026.jpg",
+   "popis": "Mikulášské jízdy historickými vozidly DPO po Hrabůvce, Mikuláš a čert na zastávkách Hrabůvka, Poliklinika a Nádraží Vítkovice."
   },
   {
    "id": "4131b7601690",
@@ -2656,6 +2704,22 @@
    "popis": "Mikulášský vlak s Mikulášem, čertem a andělem z Mostu přes Chomutov a Kadaň po Doupovské dráze do Kadaňského Rohozce a zpět, v cíli občerstvení."
   },
   {
+   "id": "467d5f741ce7",
+   "nazev": "Mikulášská sobota nejen v Muzeu MHD",
+   "zacatek": "2026-12-05T13:00:00+01:00",
+   "konec": "2026-12-05T17:00:00+01:00",
+   "misto": "Muzeum MHD, vozovna Střešovice",
+   "adresa": "Patočkova 460/4, Praha 6",
+   "obec": "Praha 6",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-sobota-muzeum-mhd-stresovice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-sobota-muzeum-mhd-2026.jpg",
+   "popis": "Mikuláš, anděl a čert s dárečky pro děti mezi historickými vozy Muzea MHD ve Střešovicích."
+  },
+  {
    "id": "594676de7d99",
    "nazev": "Mikulášská tramvaj",
    "zacatek": "2026-12-05T13:00:00+01:00",
@@ -2686,6 +2750,38 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/pekelna-sobota-v-turnovskem-depu/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/pekelna-sobota-v-turnovskem-depu-plakat.jpg",
    "popis": "Peklo a Lucifer, pekelné jízdy na úzkorozchodné železnici, modelové kolejiště, simulátor strojvedoucího a výstava vozidel v turnovském depu. Vstupné dobrovolné, vlak z nádraží Turnov každou hodinu. Pořádá Kolej-klub, NPŽ a NPS."
+  },
+  {
+   "id": "dafb4a94d5ed",
+   "nazev": "Čertoviny s vánočním jarmarkem na Mayrovce 2026",
+   "zacatek": "2026-12-05T14:00:00+01:00",
+   "konec": "2026-12-05T19:00:00+01:00",
+   "misto": "Hornický skanzen Mayrau",
+   "adresa": "Vinařice 56, 273 07 Vinařice",
+   "obec": "Vinařice",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certoviny-na-mayrovce/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/certoviny-mayrau-2026-plakat.jpg",
+   "popis": "Čertoviny v Hornickém skanzenu Mayrau: zkouška pekelná, Mikuláš s anděly a nadílka, vánoční jarmark, dílny a kovárna."
+  },
+  {
+   "id": "c71332157756",
+   "nazev": "Mikulášská jízda",
+   "zacatek": "2026-12-05T14:00:00+01:00",
+   "konec": "2026-12-05T14:00:00+01:00",
+   "misto": "Zastávka Nádraží N1, Žižkova třída, České Budějovice",
+   "adresa": "České Budějovice",
+   "obec": "České Budějovice",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-autobusem-ceske-budejovice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-autobusem-ceske-budejovice-2026.jpg",
+   "popis": "Mikulášská jízda adventním autobusem DPMCB s Mikulášem, anděly a čertíky, zdarma s jízdenkou z předprodeje."
   },
   {
    "id": "4bd804b8bd2d",
@@ -2736,6 +2832,22 @@
    "popis": "Mikulášský historický elektrický vlak s lokomotivou Bobinka (E 422.0) z Tábora do Bechyně a zpět, ve vlaku Mikuláš, andělé a čerti s dárky pro hodné děti, v Bechyni remíza s modelovým kolejištěm."
   },
   {
+   "id": "ed9749651e5e",
+   "nazev": "Mikulášská jízda 2026",
+   "zacatek": "2026-12-05T15:24:00+01:00",
+   "konec": "2026-12-05T18:27:00+01:00",
+   "misto": "Železniční stanice Rybniště",
+   "adresa": "Rybniště",
+   "obec": "Rybniště",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-hurvinek-rybniste-varnsdorf/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-hurvinek-rybniste-varnsdorf-plakat-2026.jpg",
+   "popis": "Mikulášská jízda motorovým vozem M 131.1 Hurvínek z Rybniště do Varnsdorfu a zpět s Mikulášem, andělem a čertem, tři jízdy tam a tři zpět, rezervace předem."
+  },
+  {
    "id": "e1feb5ce4abe",
    "nazev": "Mikulášský expres",
    "zacatek": "2026-12-05T15:28:00+01:00",
@@ -2751,6 +2863,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-expres-osoblazska-uzkokolejka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-expres-osoblazska-uzkokolejka-plakat-2026-1.jpg",
    "popis": "Mikulášský expres po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: mikulášská družina, vystoupení dětí ve vánočním kamionu, prodej řemeslných výrobků, mikulášský balíček 150 Kč."
+  },
+  {
+   "id": "5abdffd0efd2",
+   "nazev": "Mikulášský trolejbus",
+   "zacatek": "2026-12-05T15:35:00+01:00",
+   "konec": "2026-12-05T18:20:00+01:00",
+   "misto": "Zastávka Alessandria, Hradec Králové",
+   "adresa": "Hradec Králové",
+   "obec": "Hradec Králové",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-trolejbus-hradec-kralove/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-trolejbus-hradec-kralove-2026.jpg",
+   "popis": "Mikuláš, anděl a čerti projedou Hradec Králové ve vyzdobeném trolejbusu, na čtyřech zastávkách čekají na děti asi 20 minut. Jízda zdarma."
   },
   {
    "id": "4a1082188d12",
@@ -3436,6 +3564,22 @@
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
+   "id": "f95a181ee338",
+   "nazev": "Den ve vzduchu",
+   "zacatek": "2027-05-01",
+   "konec": "2027-05-02",
+   "misto": "Letiště Plasy",
+   "adresa": "Plasy",
+   "obec": "Plasy",
+   "kraj": "Plzeňský kraj",
+   "typy": [
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-ve-vzduchu-plasy/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-ve-vzduchu-plasy-2027.jpg",
+   "popis": "Letecká show na letišti Plasy: akrobacie, historická i moderní letadla."
+  },
+  {
    "id": "99b19b34ccdb",
    "nazev": "Truck Trial 2027 – Mohelnice",
    "zacatek": "2027-05-22",
@@ -3532,6 +3676,22 @@
    "popis": "Setkání a soutěž historických vozidel v Bakově nad Jizerou, vstup pro diváky zdarma, od 13:30 dětský den s úkoly."
   },
   {
+   "id": "537050eaf88c",
+   "nazev": "31. Novobydžovský čtverec – Memoriál Elišky Junkové",
+   "zacatek": "2027-06-19T09:00:00+02:00",
+   "konec": "2027-06-19",
+   "misto": "Masarykovo náměstí, Nový Bydžov",
+   "adresa": "Nový Bydžov",
+   "obec": "Nový Bydžov",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novobydzovsky-ctverec/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novobydzovsky-ctverec-2027.jpg",
+   "popis": "Výstava a závod historických automobilů a motocyklů na Masarykově náměstí v Novém Bydžově."
+  },
+  {
    "id": "15d756498680",
    "nazev": "Veteranfest 2027",
    "zacatek": "2027-06-26",
@@ -3612,6 +3772,22 @@
    "popis": "Tematická sobota na ozubnicové dráze Tanvald – Kořenov – Harrachov s borůvkovými dobrotami a jízdami historických vlaků."
   },
   {
+   "id": "a37d1677479d",
+   "nazev": "Traktoriáda Dráchov",
+   "zacatek": "2027-08-21T11:00:00+02:00",
+   "konec": "2027-08-21",
+   "misto": "Louka u mostu před Dráchovem",
+   "adresa": "Dráchov",
+   "obec": "Dráchov",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/traktoriada-drachov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/traktoriada-drachov-2027.jpg",
+   "popis": "Traktoriáda se soutěžemi traktorů (couvání, jízda pralesem, hod pneumatikou), doprovodným programem a pěnou pro děti."
+  },
+  {
    "id": "42d30a51ca7e",
    "nazev": "Hornoplánská traktoriáda 2027",
    "zacatek": "2027-08-21T13:00:00+02:00",
@@ -3626,6 +3802,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/hornoplanska-traktoriada-lipno/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hornoplanska-traktoriada-traktory-na-louce.jpg",
    "popis": "Soutěžní jízdy traktorů na hřišti Dobrá Voda v Horní Plané, 11. ročník."
+  },
+  {
+   "id": "16f430bf2432",
+   "nazev": "Letecký den Hosín",
+   "zacatek": "2027-08-28",
+   "konec": "2027-08-29",
+   "misto": "Letiště Hosín",
+   "adresa": "Hosín",
+   "obec": "Hosín",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/letecky-den-hosin/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/letecky-den-hosin-2027.jpg",
+   "popis": "Letecký den s akrobacií a skupinovým létáním na letišti Hosín u Českých Budějovic."
   },
   {
    "id": "2eb8f69c5148",
@@ -3658,6 +3850,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteran-tour-pivovar-rohozec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteran-tour-pivovar-rohozec.jpg",
    "popis": "VI. ročník pohodové orientační jízdy historických vozidel po Turnovsku a Českém ráji, start a cíl v Pivovaru Rohozec."
+  },
+  {
+   "id": "7763d2a9b13b",
+   "nazev": "RETROMĚSTEČKO (nejen) ČSLA, setkání HASIČŮ a bezpečnostních složek",
+   "zacatek": "2027-09-11T09:00:00+02:00",
+   "konec": "2027-09-12T18:00:00+02:00",
+   "misto": "Bývalá kasárna Pardubice – Hůrka",
+   "adresa": "Pardubice",
+   "obec": "Pardubice",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retromestecko-pardubice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retromestecko-pardubice-2027.jpg",
+   "popis": "14. ročník setkání historické, veteránské, vojenské a hasičské techniky s ukázkami v hasičské aréně a na tankodromu."
   },
   {
    "id": "dac203cfd10a",
