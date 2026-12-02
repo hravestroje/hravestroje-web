@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-01T17:31:27.277Z",
+ "aktualizovano": "2026-12-02T22:51:12.178Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 242,
+ "pocet": 245,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -3434,6 +3434,22 @@
    "popis": "Silvestrovské jízdy úzkorozchodného vláčku s motorovou lokomotivou."
   },
   {
+   "id": "5943f1ec09a2",
+   "nazev": "Silvestrovské expresy na Kubovu Huť 2026",
+   "zacatek": "2026-12-31T06:44:00+01:00",
+   "konec": "2026-12-31T17:01:00+01:00",
+   "misto": "Nádraží Kubova Huť",
+   "adresa": "Kubova Huť",
+   "obec": "Kubova Huť",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-expresy-kubova-hut/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-expresy-kubova-hut.jpg",
+   "popis": "Silvestrovské expresy Českých drah z Českých Budějovic přes Strakonice a Vimperk na Kubovu Huť, nejvýše položenou železniční stanici v Česku, 31. 12. 2026."
+  },
+  {
    "id": "2b9b8ca5579e",
    "nazev": "Silvestrovská parní jízda a 120 let Obrataňky",
    "zacatek": "2026-12-31T10:05:00+01:00",
@@ -3448,6 +3464,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestr-120-let-obratanky-plakat-2026.jpg",
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
+  },
+  {
+   "id": "e5b0bcc0528c",
+   "nazev": "Novoroční jízda na Jedlovou",
+   "zacatek": "2027-01-01T08:30:00+01:00",
+   "konec": "2027-01-01T19:30:00+01:00",
+   "misto": "Praha hlavní nádraží – Jedlová",
+   "adresa": "Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-jizda-hydra-jedlova/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-jizda-hydra-jedlova-og.jpg",
+   "popis": "Výletní rychlík Valenta Rail s motorovým vozem 854 Hydra z Prahy přes Mladou Boleslav na Jedlovou v Lužických horách a zpět."
   },
   {
    "id": "6e6dbbc4a390",
@@ -3594,6 +3626,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-ve-vzduchu-plasy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-ve-vzduchu-plasy-2027-scena-canva.jpg",
    "popis": "Letecká show na letišti Plasy: akrobacie, historická i moderní letadla."
+  },
+  {
+   "id": "37aafcdf0b1d",
+   "nazev": "Lodě na Labi 2027 – XV. ročník",
+   "zacatek": "2027-05-06",
+   "konec": "2027-05-09",
+   "misto": "Nymburk",
+   "adresa": "Nymburk",
+   "obec": "Nymburk",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "lode"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/lode-na-labi-nymburk/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/lode-na-labi-nymburk-2027.jpg",
+   "popis": "Festival vodní turistiky, lodí a zábavy Lodě na Labi v Nymburce, XV. ročník 6.–9. 5. 2027."
   },
   {
    "id": "99b19b34ccdb",
