@@ -79,10 +79,17 @@ def datum(text):
 
 # ---------------------------------------------------------------- stažení
 
+# Shoptet občas na pár minut až hodin odmítá požadavky z GitHubu (HTTP 403/429/5xx).
+# Proto víc pokusů s delšími pauzami (celkem ~6 min); když to nepomůže, workflow
+# zveřejní produkty z minulého úspěšného běhu (viz web.yml).
+CEKANI_MEZI_POKUSY = (5, 30, 90, 240)
+
+
 def stahni(url, cil):
-    """Stáhne export do souboru. Při chybě to 3× zkusí znovu. Adresu nevypisuje."""
+    """Stáhne export do souboru. Při chybě to několikrát zkusí znovu. Adresu nevypisuje."""
     posledni = None
-    for pokus in range(1, 4):
+    pokusu = len(CEKANI_MEZI_POKUSY) + 1
+    for pokus in range(1, pokusu + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "hravestroje-darky/1.0"})
             with urllib.request.urlopen(req, timeout=180) as odpoved, open(cil, "wb") as f:
@@ -92,8 +99,9 @@ def stahni(url, cil):
             posledni = f"HTTP {e.code}"
         except Exception as e:  # noqa: BLE001 – chceme jen stručnou hlášku bez URL
             posledni = type(e).__name__
-        print(f"Stažení se nepovedlo (pokus {pokus}/3): {posledni}", file=sys.stderr)
-        time.sleep(5 * pokus)
+        print(f"Stažení se nepovedlo (pokus {pokus}/{pokusu}): {posledni}", file=sys.stderr)
+        if pokus < pokusu:
+            time.sleep(CEKANI_MEZI_POKUSY[pokus - 1])
     raise SystemExit(f"CHYBA: export produktů se nepodařilo stáhnout ({posledni}).")
 
 
