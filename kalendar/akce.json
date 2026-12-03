@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-02T22:51:12.178Z",
+ "aktualizovano": "2026-12-03T12:24:25.518Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 245,
+ "pocet": 247,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -3121,6 +3121,22 @@
    "popis": "Den otevřených dveří hangáru leteckého muzea na letišti Točná, expozice letuschopných letadel, vstup zdarma."
   },
   {
+   "id": "62d864742b23",
+   "nazev": "Ukázky provozu modelového kolejiště",
+   "zacatek": "2026-12-12T14:00:00+01:00",
+   "konec": "2026-12-13T18:00:00+01:00",
+   "misto": "Modelové kolejiště Konrádův Hradec",
+   "adresa": "Jamné 43, Jamné",
+   "obec": "Jamné",
+   "kraj": "Kraj Vysočina",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ukazky-provozu-modeloveho-kolejiste-jamne/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ukazky-provozu-modeloveho-kolejiste-jamne.jpg",
+   "popis": "Ukázky provozu modelového kolejiště Konrádův Hradec v Jamném u Jihlavy, komentované ukázky každou lichou hodinu, vstupné dobrovolné."
+  },
+  {
    "id": "3363c4d664c8",
    "nazev": "Předvánoční Kolejiště naživo",
    "zacatek": "2026-12-13T14:00:00+01:00",
@@ -3199,6 +3215,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/adventni-drazdany-vlak-z-prahy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/adventni-drazdany-vlak-praha.jpg",
    "popis": "Zvláštní vlak z Prahy na adventní trhy do Drážďan s lokomotivou Siemens Vectron."
+  },
+  {
+   "id": "ef7751b22847",
+   "nazev": "Retrovlakem na Trutnovské Vánoce pod hvězdnou oblohou",
+   "zacatek": "2026-12-19T08:02:00+01:00",
+   "konec": "2026-12-19T21:54:00+01:00",
+   "misto": "Trutnov hl. n. – Krakonošovo náměstí",
+   "adresa": "Trutnov",
+   "obec": "Trutnov",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retrovlakem-na-trutnovske-vanoce/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retrovlakem-na-trutnovske-vanoce.jpg",
+   "popis": "Výletní jízda retrovlakem H&H železniční společnosti z Mladé Boleslavi přes Nymburk a Novou Paku na Trutnovské Vánoce a adventní řemeslné trhy na Krakonošově náměstí."
   },
   {
    "id": "c0a6f87a6faf",
