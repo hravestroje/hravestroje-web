@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-04T02:05:27.813Z",
+ "aktualizovano": "2026-12-05T09:15:32.367Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 247,
+ "pocet": 248,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -2496,22 +2496,6 @@
    "popis": "Parní vlak s lokomotivou 423.094 Velký bejček z Martinic v Krkonoších do Rokytnice nad Jizerou, první dvě jízdy s Mikulášem, andělem a čertovskou kapelou."
   },
   {
-   "id": "baf234151c23",
-   "nazev": "Mikuláš vo vlaku – Bratislava Rača – Rusovce",
-   "zacatek": "2026-12-05T09:40:00+01:00",
-   "konec": "2026-12-05T12:00:00+01:00",
-   "misto": "Železničná stanica Bratislava Rača",
-   "adresa": "Bratislava",
-   "obec": "Bratislava",
-   "kraj": null,
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulas-vo-vlaku-bratislava-rusovce/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulas-vo-vlaku-bratislava-rusovce-plakat-2026.jpg",
-   "popis": "Mikulášská jízda s parní lokomotivou 555.3008 Mazutka z Bratislavy-Rače do Rusovců a zpět."
-  },
-  {
    "id": "d63fbac207b1",
    "nazev": "Parním vlakem za Mikulášem a Čertem",
    "zacatek": "2026-12-05T09:45:00+01:00",
@@ -2560,6 +2544,22 @@
    "popis": "Výlet z Liberce s průvodcem: adventní trhy v Žitavě, parním vlakem Žitavské úzkokolejky do Oybinu a hrad a klášter Oybin. Termíny 5. a 13. 12. (obsazeno k 4. 12.), 6., 7. a 11. 12. 2026."
   },
   {
+   "id": "be52cef9af82",
+   "nazev": "Mikuláš vo vlaku – Bratislava Rača – Rusovce",
+   "zacatek": "2026-12-05T10:00:00+01:00",
+   "konec": "2026-12-05T12:20:00+01:00",
+   "misto": "Železničná stanica Bratislava Rača",
+   "adresa": "Bratislava",
+   "obec": "Bratislava",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulas-vo-vlaku-bratislava-rusovce/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulas-vo-vlaku-bratislava-rusovce-plakat-2026.jpg",
+   "popis": "Mikulášská jízda s parní lokomotivou 555.3008 Mazutka z Bratislavy-Rače do Rusovců a zpět."
+  },
+  {
    "id": "ac6017b9b8cc",
    "nazev": "Mikulášská jízda Brno – Mikulov – Brno",
    "zacatek": "2026-12-05T10:00:00+01:00",
@@ -2590,6 +2590,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/tematicke-plavby-lod-kral-jiri-podebrady/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/halloween-lod-kral-jiri-2026.jpg",
    "popis": "Mikulášská plavba po Labi s Mikulášem, andělem, čertem a nadílkou pro děti."
+  },
+  {
+   "id": "e12977c5830a",
+   "nazev": "Parným vlakom s Mikulášom do Dobrej Nivy",
+   "zacatek": "2026-12-05T10:00:00+01:00",
+   "konec": "2026-12-05T17:25:00+01:00",
+   "misto": "Železničná stanica Zvolen osobná stanica",
+   "adresa": "Zvolen",
+   "obec": "Zvolen",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnym-vlakom-s-mikulasom-do-dobrej-nivy-zvolen/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parnym-vlakom-s-mikulasom-do-dobrej-nivy-plakat-2026.jpg",
+   "popis": "Mikulášské jízdy s parní lokomotivou 433.023 Skaličák a historickými dřevěnými vozy ze Zvolena do Dobré Nivy a zpět, tři vlaky, dobrovolné vstupné."
   },
   {
    "id": "9ce48019a41d",
