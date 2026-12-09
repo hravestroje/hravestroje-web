@@ -33,6 +33,8 @@
     'Zlínský kraj', 'Moravskoslezský kraj'
   ];
   var PARTNERSKY_REL = 'sponsored nofollow noopener';
+  var MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+  var DNY_ZKR = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
 
   // ---------- Čisté funkce (testují se v Node.js) ----------
 
@@ -351,15 +353,68 @@
       return filtruje ? 'Nalezeno: ' + sklonujAkce(pocet) : 'Nadcházející akce: ' + pocet;
     }
 
-    function seradKraje(akce, vybrany) {
-      var pocty = {};
-      akce.forEach(function (a) { if (a.kraj) pocty[a.kraj] = (pocty[a.kraj] || 0) + 1; });
-      var kraje = Object.keys(pocty).sort(function (a, b) {
+    // Seznam krajů (ze všech nadcházejících akcí) s počty. `pocitane` = akce, ze kterých se počty
+    // berou – v kalendáři akce vyhovující ostatním zvoleným filtrům (typ, termín, hledání), aby
+    // číslo v závorce sedělo s tím, co se po výběru kraje ukáže. Bez `pocitane` = všechny akce.
+    function seradKraje(akce, vybrany, pocitane) {
+      var existuje = {}, pocty = {};
+      akce.forEach(function (a) { if (a.kraj) existuje[a.kraj] = true; });
+      (pocitane || akce).forEach(function (a) { if (a.kraj) pocty[a.kraj] = (pocty[a.kraj] || 0) + 1; });
+      var kraje = Object.keys(existuje).sort(function (a, b) {
         var ia = PORADI_KRAJU.indexOf(a), ib = PORADI_KRAJU.indexOf(b);
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'cs');
       });
-      if (vybrany && !pocty[vybrany]) kraje.push(vybrany);
+      if (vybrany && !existuje[vybrany]) kraje.push(vybrany);
       return kraje.map(function (k) { return { nazev: k, pocet: pocty[k] || 0 }; });
+    }
+
+    // Stav bez jednoho filtru (pro počty u voleb: „kolik akcí bych viděl, kdybych zvolil tohle“).
+    function stavBez(stav, co) {
+      var s = Object.assign({}, stav);
+      if (co === 'datum') s.kdy = s.mesic = s.od = s.do = '';
+      else s[co] = '';
+      return s;
+    }
+
+    // Náhled měsíce: dny měsíce (rok, mesic 0–11) s počtem akcí, které ten den probíhají.
+    // Sezónní/dlouhodobé akce (déle než týden, bez konkrétních dnů) se nepočítají – jinak by
+    // tečku měl každý den. `akce` = už vyfiltrované podle typu, kraje a hledání.
+    function dnyMesice(akce, rok, mesic) {
+      var dny = [];
+      var posledni = new Date(rok, mesic + 1, 0).getDate();
+      var kratke = akce.filter(function (a) { return !L.jeDlouhodoba(a); });
+      for (var d = 1; d <= posledni; d++) {
+        var zac = new Date(rok, mesic, d), kon = new Date(rok, mesic, d, 23, 59, 59, 999);
+        var n = 0;
+        kratke.forEach(function (a) {
+          if (L.maKonkretniDny(a)) { if (L.dnyKonani(a, zac, kon).length) n++; }
+          else if (a._z <= kon && a._k >= zac) n++;
+        });
+        dny.push({ den: zac, pocet: n });
+      }
+      return dny;
+    }
+
+    // Zvolené filtry jako krátké texty pro řádek „Vybráno:“ (každý jde křížkem zrušit).
+    function popisFiltru(stav, ted) {
+      var vysledek = [];
+      if (stav.q) vysledek.push({ klic: 'q', text: 'hledám „' + stav.q + '“' });
+      if (stav.typ && TYPY[stav.typ]) vysledek.push({ klic: 'typ', text: TYPY[stav.typ].nazev });
+      if (stav.kdy) {
+        var k = L.KDY.filter(function (x) { return x[0] === stav.kdy; })[0];
+        if (k) vysledek.push({ klic: 'datum', text: k[1] });
+      } else if (stav.mesic) {
+        var m = /^(\d{4})-(\d{2})$/.exec(stav.mesic);
+        if (m) vysledek.push({ klic: 'datum', text: MESICE[+m[2] - 1] + ' ' + m[1] });
+      } else if (stav.od || stav.do) {
+        var r = L.rozsahData(stav, ted);
+        var f = function (d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear(); };
+        var text = stav.od && stav.do ? (stav.od === stav.do ? f(r.od) : f(r.od) + ' – ' + f(r.do))
+          : stav.od ? 'od ' + f(r.od) : 'do ' + f(r.do);
+        vysledek.push({ klic: 'datum', text: text });
+      }
+      if (stav.kraj) vysledek.push({ klic: 'kraj', text: stav.kraj });
+      return vysledek;
     }
 
     return {
@@ -373,6 +428,9 @@
       seznamHtml: seznamHtml,
       souhrnText: souhrnText,
       seradKraje: seradKraje,
+      stavBez: stavBez,
+      dnyMesice: dnyMesice,
+      popisFiltru: popisFiltru,
       sklonujAkce: sklonujAkce
     };
   }
@@ -406,39 +464,75 @@
     S + ' .hs-kal-horni-radek{display:grid;grid-template-columns:1fr auto;gap:8px}',
     S + ' .hs-kal-hledani{display:block}',
     S + ' .hs-kal-hledani input,' + S + ' .hs-kal-vyber select,' + S + ' .hs-kal-vlastni input{display:block;width:100%;max-width:none;min-height:46px;' +
-      'padding:10px 14px;color:var(--hs-kal-text);background:#fff;border:1px solid var(--hs-kal-okraj);border-radius:999px;-webkit-appearance:none;appearance:none;outline:0}',
+      'padding:10px 16px;font-size:17px;color:var(--hs-kal-text);background:#fff;border:1px solid #b9c4bc;border-radius:999px;-webkit-appearance:none;appearance:none;outline:0}',
     S + ' .hs-kal-vyber select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' fill=\'none\' stroke=\'%231f6f3d\' stroke-width=\'2\'/%3E%3C/svg%3E");' +
       'background-repeat:no-repeat;background-position:right 14px center}',
-    S + ' .hs-kal-vlastni input{min-height:42px;padding:6px 12px}',
+    S + ' .hs-kal-vlastni input{min-height:44px;padding:6px 12px;font-size:16px}',
     S + ' .hs-kal-hledani input:focus,' + S + ' .hs-kal-vyber select:focus,' + S + ' .hs-kal-vlastni input:focus,' + S + ' .hs-kal-cip:focus-visible,' +
       S + ' .hs-kal-male:focus-visible,' + S + ' .hs-kal-prepinac:focus-visible,' + S + ' .hs-kal-tlacitko:focus-visible{outline:3px solid rgba(31,111,61,.35);outline-offset:1px;border-color:var(--hs-kal-zelena)}',
     S + ' .hs-kal-prepinac{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 16px;font-weight:700;color:#fff;' +
       'background:var(--hs-kal-zelena);border:0;border-radius:999px;cursor:pointer;width:auto}',
     S + ' .hs-kal-prepinac::after{content:"";width:8px;height:8px;margin-left:2px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}',
     S + ' .hs-kal-prepinac[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}',
-    S + ' .hs-kal-pocet-filtru{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;font-size:.8rem;color:var(--hs-kal-zelena);background:#fff;border-radius:999px}',
+    S + ' .hs-kal-pocet-filtru{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;font-size:.9em;color:var(--hs-kal-zelena);background:#fff;border-radius:999px}',
     S + ' .hs-kal-panel{display:none;gap:12px;padding:12px 2px 4px}',
     S + ' .hs-kal-panel.hs-kal-otevreno{display:grid}',
     S + ' .hs-kal-skupina{display:grid;gap:8px}',
-    S + ' .hs-kal-popisek{display:block;margin:0;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-popisek{display:block;margin:0;font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--hs-kal-text)}',
     S + ' .hs-kal-skupina .hs-kal-vyber{display:grid;gap:8px}',
     S + ' .hs-kal-cipy{display:flex;flex-wrap:wrap;gap:8px}',
-    S + ' .hs-kal-cip{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;width:auto;min-height:40px;padding:6px 14px;font-size:.95rem;font-weight:600;' +
+    S + ' .hs-kal-cip{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;width:auto;min-height:44px;padding:6px 16px;font-size:16px;font-weight:600;' +
       'color:var(--hs-kal-zelena);background:#fff;border:2px solid var(--hs-kal-zelena);border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     S + ' .hs-kal-cip .hs-kal-ikona{width:1.3em;height:1.3em}',
     S + ' .hs-kal-cip[aria-pressed="true"]{color:#fff;background:var(--hs-kal-zelena)}',
+    S + ' .hs-kal-cip-pocet{font-size:.85em;font-weight:400;opacity:.8}',
+    S + ' .hs-kal-cip[data-prazdny="1"]:not([aria-pressed="true"]){color:#7b857e;border-color:#c9d1cb}',
     S + ' .hs-kal-radek-datum{display:grid;gap:8px}',
     S + ' .hs-kal-vlastni{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
-    S + ' .hs-kal-vlastni label{display:grid;gap:2px;font-size:.85rem;font-weight:600;color:var(--hs-kal-tlumeny)}',
-    S + ' .hs-kal-tlacitko-hotovo{width:100%;border:0;font-weight:700;cursor:pointer}',
+    S + ' .hs-kal-vlastni label{display:grid;gap:2px;font-size:15px;font-weight:600;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-tlacitko.hs-kal-tlacitko-hotovo{width:100%;min-height:50px;border:0;font-size:17px;font-weight:700;cursor:pointer;background:var(--hs-kal-cihlova)}',
+    S + ' .hs-kal-tlacitko.hs-kal-tlacitko-hotovo:hover,' + S + ' .hs-kal-tlacitko.hs-kal-tlacitko-hotovo:focus{background:#a5311f}',
+    // náhled měsíce
+    S + ' .hs-kal-datum-oblast{display:grid;gap:12px}',
+    S + ' .hs-kal-minikal{width:100%;max-width:330px;padding:10px;background:#fff;border:1px solid var(--hs-kal-okraj);border-radius:12px}',
+    S + ' .hs-kal-minikal-hlava{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-bottom:6px;text-align:center;font-weight:700;font-size:16px}',
+    S + ' .hs-kal-minikal-hlava span::first-letter{text-transform:uppercase}',
+    S + ' .hs-kal-minikal-sipka{width:40px;height:40px;padding:0;font-size:22px;line-height:1;color:var(--hs-kal-zelena);background:var(--hs-kal-zelena-svetla);border:0;border-radius:50%;cursor:pointer}',
+    S + ' .hs-kal-minikal-sipka:disabled{opacity:.35;cursor:default}',
+    S + ' .hs-kal-minikal-mrizka{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}',
+    S + ' .hs-kal-minikal-dt{padding:2px 0;text-align:center;font-size:13px;font-weight:700;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-minikal-den{position:relative;display:grid;place-items:center;width:100%;height:38px;padding:0;font-size:15px;color:var(--hs-kal-text);background:none;border:0;border-radius:8px;cursor:pointer}',
+    S + ' .hs-kal-minikal-den:hover:not(:disabled){background:var(--hs-kal-zelena-svetla)}',
+    S + ' .hs-kal-minikal-den:disabled{color:#b3bab5;cursor:default}',
+    S + ' .hs-kal-minikal-den.hs-kal-ma-akce{font-weight:700}',
+    S + ' .hs-kal-minikal-den.hs-kal-ma-akce::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;background:var(--hs-kal-cihlova);border-radius:50%}',
+    S + ' .hs-kal-minikal-den.hs-kal-v-rozsahu{color:var(--hs-kal-zelena-tmava);background:#cfe5d6;border-radius:0}',
+    S + ' .hs-kal-minikal-den.hs-kal-kraj-rozsahu{color:#fff;background:var(--hs-kal-zelena);border-radius:8px}',
+    S + ' .hs-kal-minikal-den.hs-kal-kraj-rozsahu::after{background:#fff}',
+    S + ' .hs-kal-minikal-den.hs-kal-dnes{box-shadow:inset 0 0 0 2px var(--hs-kal-cihlova)}',
+    S + ' .hs-kal-minikal-den:focus-visible{outline:3px solid rgba(31,111,61,.35)}',
+    S + ' .hs-kal-minikal-napoveda{margin:6px 0 0;font-size:13px;color:var(--hs-kal-tlumeny)}',
 
     // souhrn
-    S + ' .hs-kal-souhrn{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:14px 0 4px;color:var(--hs-kal-tlumeny)}',
-    S + ' .hs-kal-odkaz{width:auto;min-height:0;padding:6px 0;font-weight:600;color:var(--hs-kal-cihlova);background:none;border:0;border-radius:0;text-decoration:underline;cursor:pointer}',
+    S + ' .hs-kal-souhrn{display:grid;gap:8px;margin:14px 0 4px;padding:12px 14px;color:var(--hs-kal-text);background:var(--hs-kal-zelena-svetla);border-radius:12px;scroll-margin-top:90px;transition:box-shadow .3s ease}',
+    S + ' .hs-kal-souhrn.hs-kal-blik{box-shadow:0 0 0 3px var(--hs-kal-zelena)}',
+    S + ' .hs-kal-souhrn-radek{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}',
+    S + ' .hs-kal-souhrn-pocet{font-size:18px}',
+    S + ' .hs-kal-souhrn-pocet strong{color:var(--hs-kal-zelena-tmava)}',
+    S + ' .hs-kal-souhrn-pozn{font-size:15px;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-vybrano{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}',
+    S + ' .hs-kal-vybrano-popisek{font-weight:700;margin-right:2px}',
+    S + ' .hs-kal-stitek-filtru{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:34px;padding:4px 8px 4px 12px;font-size:15px;font-weight:600;' +
+      'color:#fff;background:var(--hs-kal-zelena);border:0;border-radius:999px;cursor:pointer}',
+    S + ' .hs-kal-stitek-filtru b{display:inline-grid;place-items:center;width:20px;height:20px;font-size:14px;line-height:1;color:var(--hs-kal-zelena);background:#fff;border-radius:50%}',
+    S + ' .hs-kal-stitek-filtru:hover{background:var(--hs-kal-zelena-tmava)}',
+    S + ' .hs-kal-mimo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;font-size:16px;background:var(--hs-kal-cihlova-svetla);border-radius:10px}',
+    S + ' .hs-kal-mimo button{width:auto;min-height:40px;padding:6px 14px;font-weight:700;color:#fff;background:var(--hs-kal-cihlova);border:0;border-radius:999px;cursor:pointer}',
+    S + ' .hs-kal-odkaz{width:auto;min-height:0;padding:6px 0;font-size:16px;font-weight:700;color:var(--hs-kal-cihlova);background:none;border:0;border-radius:0;text-decoration:underline;cursor:pointer}',
 
     // seznam
     S + ' .hs-kal-skupina-akci{display:block;margin-top:18px}',
-    S + ' .hs-kal-mesic{margin:0 0 10px;font-size:1.1rem;line-height:1.3;color:var(--hs-kal-zelena);text-transform:capitalize}',
+    S + ' .hs-kal-mesic{margin:0 0 10px;font-size:1.1em;line-height:1.3;color:var(--hs-kal-zelena);text-transform:capitalize}',
     S + ' .hs-kal-dnes-sekce .hs-kal-mesic{color:var(--hs-kal-cihlova);text-transform:none}',
     S + ' .hs-kal-dnes-sekce .hs-kal-mesic::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--hs-kal-cihlova);' +
       'border-radius:50%;box-shadow:0 0 0 4px var(--hs-kal-cihlova-svetla);vertical-align:.05em}',
@@ -463,20 +557,20 @@
       'linear-gradient(135deg,var(--hs-kal-zelena) 0%,var(--hs-kal-zelena-tmava) 100%)}',
     S + ' .hs-kal-zastupny-kruh{display:grid;place-items:center;width:38%;max-width:120px;aspect-ratio:1;border:2px solid rgba(255,255,255,.55);border-radius:50%}',
     S + ' .hs-kal-zastupny-kruh .hs-kal-ikona{width:56%;height:56%;stroke-width:1.5}',
-    S + ' .hs-kal-zastupny-znacka{position:absolute;right:12px;bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}',
+    S + ' .hs-kal-zastupny-znacka{position:absolute;right:12px;bottom:8px;font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}',
     S + ' .hs-kal-zastupny-znacka::before{content:"● ";color:var(--hs-kal-cihlova)}',
     S + ' .hs-kal-datum{position:absolute;left:12px;bottom:-18px;min-width:58px;padding:6px 8px;text-align:center;color:#fff;background:var(--hs-kal-cihlova);' +
       'border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.2);line-height:1.05}',
-    S + ' .hs-kal-datum small{display:block;font-size:.7rem;text-transform:uppercase;opacity:.9;color:inherit}',
-    S + ' .hs-kal-datum strong{display:block;font-size:1.45rem;color:inherit}',
-    S + ' .hs-kal-datum span{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}',
+    S + ' .hs-kal-datum small{display:block;font-size:.7em;text-transform:uppercase;opacity:.9;color:inherit}',
+    S + ' .hs-kal-datum strong{display:block;font-size:1.45em;color:inherit}',
+    S + ' .hs-kal-datum span{font-size:.78em;text-transform:uppercase;letter-spacing:.03em}',
     S + ' .hs-kal-karta-telo{display:flex;flex:1;flex-direction:column;gap:6px;padding:26px 14px 14px}',
-    S + ' .hs-kal-karta h3{margin:0;font-size:1.12rem;line-height:1.25;color:var(--hs-kal-text)}',
+    S + ' .hs-kal-karta h3{margin:0;font-size:1.12em;line-height:1.25;color:var(--hs-kal-text)}',
     S + ' .hs-kal-termin{font-weight:600}',
     S + ' .hs-kal-misto{display:flex;gap:4px;color:var(--hs-kal-tlumeny)}',
     S + ' .hs-kal-misto .hs-kal-ikona{color:var(--hs-kal-zelena);margin-top:.1em}',
     S + ' .hs-kal-stitky{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;padding:0}',
-    S + ' .hs-kal-stitky li{display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px 10px;font-size:.82rem;font-weight:600;line-height:1.45;' +
+    S + ' .hs-kal-stitky li{display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px 10px;font-size:.82em;font-weight:600;line-height:1.45;' +
       'color:var(--hs-kal-zelena-tmava);background:var(--hs-kal-zelena-svetla);border-radius:999px}',
     S + ' .hs-kal-stitky .hs-kal-ikona{color:var(--hs-kal-zelena)}',
     S + ' .hs-kal-stitky .hs-kal-pozor{color:#fff;background:var(--hs-kal-cihlova)}',
@@ -488,16 +582,16 @@
     S + ' a.hs-kal-tlacitko:hover,' + S + ' a.hs-kal-tlacitko:focus{color:#fff;background:var(--hs-kal-zelena-tmava);text-decoration:none}',
     S + ' .hs-kal-tlacitko-obrys,' + S + ' .hs-kal-produkt a:hover .hs-kal-tlacitko-obrys{color:var(--hs-kal-zelena);background:#fff;border:2px solid var(--hs-kal-zelena);padding:10px 16px}',
     S + ' .hs-kal-male-akce{display:grid;grid-template-columns:1fr auto;gap:8px}',
-    S + ' .hs-kal-male{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:40px;padding:6px 14px;font-size:.86rem;white-space:nowrap;' +
+    S + ' .hs-kal-male{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:40px;padding:6px 14px;font-size:.86em;white-space:nowrap;' +
       'font-weight:600;color:var(--hs-kal-zelena);background:var(--hs-kal-zelena-svetla);border:0;border-radius:999px;cursor:pointer}',
     S + ' .hs-kal-male:hover{color:var(--hs-kal-zelena);background:#d5e8db}',
     S + ' a.hs-kal-tlacitko-partner,' + S + ' a.hs-kal-tlacitko-partner:hover{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;padding:8px 14px;' +
       'text-align:left;font-weight:600;color:var(--hs-kal-text);background:#fff;border:1px solid var(--hs-kal-okraj)}',
     S + ' a.hs-kal-tlacitko-partner:hover{background:var(--hs-kal-pozadi)}',
     S + ' .hs-kal-tlacitko-partner .hs-kal-ikona{grid-row:span 2;color:var(--hs-kal-zelena);width:1.4em;height:1.4em}',
-    S + ' .hs-kal-tlacitko-partner small{font-size:.74rem;font-weight:400;color:var(--hs-kal-tlumeny)}',
-    S + ' .hs-kal-oznaceni{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hs-kal-tlumeny)}',
-    S + ' .hs-kal-nabidka{display:grid;gap:2px;padding:10px 12px;font-size:.9rem;background:var(--hs-kal-pozadi);border:1px dashed var(--hs-kal-okraj);border-radius:10px}',
+    S + ' .hs-kal-tlacitko-partner small{font-size:.74em;font-weight:400;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-oznaceni{margin:0;font-size:.72em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hs-kal-tlumeny)}',
+    S + ' .hs-kal-nabidka{display:grid;gap:2px;padding:10px 12px;font-size:.9em;background:var(--hs-kal-pozadi);border:1px dashed var(--hs-kal-okraj);border-radius:10px}',
     S + ' .hs-kal-nabidka a{font-weight:700}',
     S + ' .hs-kal-nabidka p:not(.hs-kal-oznaceni){color:var(--hs-kal-tlumeny)}',
     S + ' .hs-kal-produkt{background:#fffdf7;border:1px solid #efe7d2;box-shadow:none}',
@@ -513,19 +607,20 @@
     S + ' .hs-kal-info{margin:28px 0;padding:18px;text-align:center;color:var(--hs-kal-tlumeny);background:var(--hs-kal-pozadi);border-radius:var(--hs-kal-radius)}',
     S + ' .hs-kal-oznameni{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483000;margin:0;padding:10px 18px;color:#fff;' +
       'background:var(--hs-kal-text);border-radius:999px;transform:translateX(-50%);box-shadow:var(--hs-kal-stin)}',
-    S + ' .hs-kal-paticka{margin-top:32px;padding-top:16px;font-size:.92rem;color:var(--hs-kal-tlumeny);border-top:1px solid var(--hs-kal-okraj)}',
+    S + ' .hs-kal-paticka{margin-top:32px;padding-top:16px;font-size:.92em;color:var(--hs-kal-tlumeny);border-top:1px solid var(--hs-kal-okraj)}',
     S + ' .hs-kal-paticka p{margin:0 0 6px}',
-    S + ' .hs-kal-drobne{font-size:.82rem}',
+    S + ' .hs-kal-drobne{font-size:.82em}',
 
     // širší obsah stránky (podle šířky bloku, ne okna – v Shoptetu bývá vedle obsahu menu)
     '@container hs-kal (min-width: 600px){' +
       S + ' .hs-kal-mrizka{grid-template-columns:repeat(2,minmax(0,1fr))}' +
       S + ' .hs-kal-filtry{padding:14px 0}' +
       S + ' .hs-kal-horni-radek{grid-template-columns:1fr}' +
-      S + ' .hs-kal-prepinac,' + S + ' .hs-kal-tlacitko-hotovo{display:none}' +
+      S + ' .hs-kal-prepinac{display:none}' +
       S + ' .hs-kal-panel{display:grid;grid-template-columns:1fr 1fr;padding:12px 0 0}' +
-      S + ' .hs-kal-skupina:nth-child(2){grid-column:1/-1}' +
-      S + ' .hs-kal-radek-datum{grid-template-columns:minmax(200px,260px) 1fr;align-items:end}' +
+      S + ' .hs-kal-skupina:nth-child(2),' + S + ' .hs-kal-tlacitko-hotovo{grid-column:1/-1}' +
+      S + ' .hs-kal-tlacitko-hotovo{justify-self:start;width:auto;min-width:300px;padding-left:28px;padding-right:28px}' +
+      S + ' .hs-kal-datum-oblast{grid-template-columns:minmax(0,1fr) 330px;align-items:start}' +
       S + ' .hs-kal-vlastni{max-width:400px}' +
     '}',
     // 3 sloupce (6 dílků); když by v poslední řadě zůstala jediná karta, poslední 4 jdou 2×2
@@ -545,7 +640,7 @@
       '<form class="hs-kal-filtry" role="search" onsubmit="return false">' +
         '<div class="hs-kal-horni-radek">' +
           '<label class="hs-kal-hledani"><span class="hs-kal-sr">Hledat akci</span>' +
-            '<input type="search" data-hs-kal="hledat" placeholder="Hledat: název, město, místo…" autocomplete="off" enterkeyhint="search"></label>' +
+            '<input type="search" data-hs-kal="hledat" placeholder="Hledat akci, město…" autocomplete="off" enterkeyhint="search"></label>' +
           '<button type="button" class="hs-kal-prepinac" data-hs-kal="prepinac" aria-expanded="false" aria-controls="hs-kal-panel">' +
             '<span>Filtry</span> <span class="hs-kal-pocet-filtru" data-hs-kal="pocet-filtru" hidden></span></button>' +
         '</div>' +
@@ -557,12 +652,15 @@
           '<div class="hs-kal-skupina">' +
             '<p class="hs-kal-popisek" id="hs-kal-popisek-kdy">Kdy</p>' +
             '<div class="hs-kal-cipy" role="group" aria-labelledby="hs-kal-popisek-kdy" data-hs-kal="cipy-kdy"></div>' +
-            '<div class="hs-kal-radek-datum">' +
-              '<label class="hs-kal-vyber"><span class="hs-kal-sr">Vybrat měsíc</span><select data-hs-kal="mesic"></select></label>' +
-              '<div class="hs-kal-vlastni" data-hs-kal="vlastni" hidden>' +
-                '<label><span>Od</span> <input type="date" data-hs-kal="od"></label>' +
-                '<label><span>Do</span> <input type="date" data-hs-kal="do"></label>' +
+            '<div class="hs-kal-datum-oblast">' +
+              '<div class="hs-kal-radek-datum">' +
+                '<label class="hs-kal-vyber"><span class="hs-kal-sr">Vybrat měsíc</span><select data-hs-kal="mesic"></select></label>' +
+                '<div class="hs-kal-vlastni" data-hs-kal="vlastni" hidden>' +
+                  '<label><span>Od</span> <input type="date" data-hs-kal="od"></label>' +
+                  '<label><span>Do</span> <input type="date" data-hs-kal="do"></label>' +
+                '</div>' +
               '</div>' +
+              '<div class="hs-kal-minikal" data-hs-kal="minikal" aria-label="Náhled měsíce"></div>' +
             '</div>' +
           '</div>' +
           '<div class="hs-kal-skupina">' +
@@ -572,9 +670,13 @@
           '<button type="button" class="hs-kal-tlacitko hs-kal-tlacitko-hotovo" data-hs-kal="hotovo">Zobrazit akce</button>' +
         '</div>' +
       '</form>' +
-      '<div class="hs-kal-souhrn" aria-live="polite">' +
-        '<p data-hs-kal="pocet"></p>' +
-        '<button type="button" class="hs-kal-odkaz" data-hs-kal="zrusit" hidden>Zrušit filtry</button>' +
+      '<div class="hs-kal-souhrn" data-hs-kal="souhrn">' +
+        '<div class="hs-kal-souhrn-radek">' +
+          '<p class="hs-kal-souhrn-pocet" aria-live="polite"><strong data-hs-kal="pocet"></strong> <span class="hs-kal-souhrn-pozn" data-hs-kal="pocet-pozn"></span></p>' +
+          '<button type="button" class="hs-kal-odkaz" data-hs-kal="zrusit" hidden>Zrušit filtry</button>' +
+        '</div>' +
+        '<div class="hs-kal-vybrano" data-hs-kal="vybrano"></div>' +
+        '<div class="hs-kal-mimo" data-hs-kal="mimo" aria-live="polite" hidden></div>' +
       '</div>' +
       '<div class="hs-kal-seznam" data-hs-kal="seznam"><p class="hs-kal-info">Načítám akce…</p></div>' +
       '<div class="hs-kal-paticka">' +
@@ -640,7 +742,8 @@
       vlastni: prvek('vlastni'), cipyTyp: prvek('cipy-typ'), cipyKdy: prvek('cipy-kdy'), prepinac: prvek('prepinac'),
       panel: prvek('panel'), pocetFiltru: prvek('pocet-filtru'), hotovo: prvek('hotovo'), seznam: prvek('seznam'),
       pocet: prvek('pocet'), zrusit: prvek('zrusit'), aktualizace: prvek('aktualizace'), partnerske: prvek('partnerske'),
-      oznameni: prvek('oznameni')
+      oznameni: prvek('oznameni'), souhrn: prvek('souhrn'), pocetPozn: prvek('pocet-pozn'), vybrano: prvek('vybrano'),
+      mimo: prvek('mimo'), minikal: prvek('minikal')
     };
 
     // „Dnes“ jde pro test přepsat: data-dnes="2026-12-01" nebo ?hs-kal-dnes=2026-12-01
@@ -675,7 +778,8 @@
 
     // ---------- Ovládací prvky ----------
     function cip(atribut, hodnota, obsah) {
-      return '<button type="button" class="hs-kal-cip" ' + atribut + '="' + esc(hodnota) + '" aria-pressed="false">' + obsah + '</button>';
+      return '<button type="button" class="hs-kal-cip" ' + atribut + '="' + esc(hodnota) + '" aria-pressed="false">' + obsah +
+        ' <span class="hs-kal-cip-pocet"></span></button>';
     }
     el.cipyTyp.innerHTML = cip('data-typ', '', 'Vše') + L.PORADI_TYPU.map(function (t) {
       return cip('data-typ', t, (t === 'ostatni' ? '' : K.ikona(t)) + '<span>' + esc(TYPY[t].nazev) + '</span>');
@@ -738,16 +842,167 @@
     }
 
     function zmena() {
+      mesicNahledu = null; // náhled měsíce se vrátí na zvolený termín
       promitniStav();
       ulozDoAdresy();
-      vykresli();
+      vykresli(true);
     }
 
-    function naplnKraje() {
-      el.kraj.innerHTML = '<option value="">Všechny kraje</option>' + K.seradKraje(akce, stav.kraj).map(function (k) {
-        return '<option value="' + esc(k.nazev) + '">' + esc(k.nazev) + (k.pocet ? ' (' + k.pocet + ')' : '') + '</option>';
+    // Počty v závorkách vždy podle ostatních zvolených filtrů (kraj podle typu, termínu a hledání,
+    // typ podle kraje…), aby číslo sedělo s tím, co se po výběru ukáže.
+    function naplnKraje(ted) {
+      var pocitane = L.filtruj(akce, K.stavBez(stav, 'kraj'), ted || dnes());
+      el.kraj.innerHTML = '<option value="">Všechny kraje (' + pocitane.length + ')</option>' + K.seradKraje(akce, stav.kraj, pocitane).map(function (k) {
+        return '<option value="' + esc(k.nazev) + '">' + esc(k.nazev) + ' (' + k.pocet + ')</option>';
       }).join('');
+      el.kraj.value = stav.kraj;
     }
+
+    function nastavPocetCipu(b, n) {
+      var span = b.querySelector('.hs-kal-cip-pocet');
+      if (span) span.textContent = n == null ? '' : '(' + n + ')';
+      if (n === 0) b.setAttribute('data-prazdny', '1'); else b.removeAttribute('data-prazdny');
+    }
+
+    function aktualizujPocty(ted) {
+      naplnKraje(ted);
+      var bezTypu = L.filtruj(akce, K.stavBez(stav, 'typ'), ted);
+      el.cipyTyp.querySelectorAll('[data-typ]').forEach(function (b) {
+        var t = b.getAttribute('data-typ');
+        nastavPocetCipu(b, t ? bezTypu.filter(function (a) { return a._typy.indexOf(t) >= 0; }).length : bezTypu.length);
+      });
+      var bezData = K.stavBez(stav, 'datum');
+      el.cipyKdy.querySelectorAll('[data-kdy]').forEach(function (b) {
+        var k = b.getAttribute('data-kdy');
+        if (k === 'vlastni') return nastavPocetCipu(b, null);
+        var s = Object.assign({}, bezData, { kdy: k });
+        nastavPocetCipu(b, L.filtruj(akce, s, ted).length);
+      });
+    }
+
+    // ---------- Náhled měsíce ----------
+    var mesicNahledu = null; // null = podle zvoleného termínu (jinak měsíc vybraný šipkami)
+    function zobrazenyMesic(ted) {
+      if (mesicNahledu) return mesicNahledu;
+      var r = L.rozsahData(stav, ted);
+      var d = r && r.od > ted && r.od.getFullYear() < 9999 ? r.od : ted;
+      return new Date(d.getFullYear(), d.getMonth(), 1);
+    }
+
+    function vykresliNahled(ted) {
+      if (!el.minikal) return;
+      var m = zobrazenyMesic(ted);
+      var dnesZ = L.zacatekDne(ted);
+      var prvniMesic = new Date(dnesZ.getFullYear(), dnesZ.getMonth(), 1);
+      var r = L.rozsahData(stav, ted);
+      var dny = K.dnyMesice(L.filtruj(akce, K.stavBez(stav, 'datum'), ted), m.getFullYear(), m.getMonth());
+      var html = '<div class="hs-kal-minikal-hlava">' +
+        '<button type="button" class="hs-kal-minikal-sipka" data-hs-kal-mesic="-1" aria-label="Předchozí měsíc"' + (m <= prvniMesic ? ' disabled' : '') + '>‹</button>' +
+        '<span>' + esc(MESICE[m.getMonth()] + ' ' + m.getFullYear()) + '</span>' +
+        '<button type="button" class="hs-kal-minikal-sipka" data-hs-kal-mesic="1" aria-label="Další měsíc">›</button>' +
+        '</div><div class="hs-kal-minikal-mrizka">' +
+        DNY_ZKR.map(function (d) { return '<span class="hs-kal-minikal-dt" aria-hidden="true">' + d + '</span>'; }).join('');
+      var posun = (m.getDay() + 6) % 7; // pondělí = 0
+      for (var i = 0; i < posun; i++) html += '<span></span>';
+      dny.forEach(function (x) {
+        var tridy = ['hs-kal-minikal-den'];
+        var minuly = x.den < dnesZ;
+        if (x.pocet && !minuly) tridy.push('hs-kal-ma-akce');
+        if (L.isoDen(x.den) === L.isoDen(dnesZ)) tridy.push('hs-kal-dnes');
+        if (r && x.den >= r.od && x.den <= r.do && !minuly) {
+          var kraj = L.isoDen(x.den) === L.isoDen(r.od) || L.isoDen(x.den) === L.isoDen(r.do) ||
+            (L.isoDen(x.den) === L.isoDen(dnesZ) && r.od < dnesZ);
+          tridy.push(kraj ? 'hs-kal-kraj-rozsahu' : 'hs-kal-v-rozsahu');
+        }
+        var popis = x.den.getDate() + '. ' + (x.den.getMonth() + 1) + '.: ' + (x.pocet ? K.sklonujAkce(x.pocet) : 'žádná akce');
+        html += '<button type="button" class="' + tridy.join(' ') + '" data-hs-kal-den="' + L.isoDen(x.den) + '"' +
+          (minuly ? ' disabled' : '') + ' title="' + esc(popis) + '" aria-label="' + esc(popis) + '">' + x.den.getDate() + '</button>';
+      });
+      html += '</div><p class="hs-kal-minikal-napoveda">Tečka = den s akcí. Klikněte na den, pro rozsah od–do pak na druhý den.</p>';
+      el.minikal.innerHTML = html;
+    }
+
+    if (el.minikal) {
+      el.minikal.addEventListener('click', function (e) {
+        var sipka = e.target.closest('[data-hs-kal-mesic]');
+        var ted = dnes();
+        if (sipka) {
+          var m = zobrazenyMesic(ted);
+          mesicNahledu = new Date(m.getFullYear(), m.getMonth() + (+sipka.getAttribute('data-hs-kal-mesic')), 1);
+          vykresliNahled(ted);
+          return;
+        }
+        var b = e.target.closest('[data-hs-kal-den]');
+        if (!b || b.disabled) return;
+        var den = b.getAttribute('data-hs-kal-den');
+        var drzetMesic = mesicNahledu;
+        // druhé kliknutí na pozdější den = konec rozsahu
+        if (stav.od && stav.od === stav.do && den > stav.od && !stav.kdy && !stav.mesic) {
+          stav.do = den;
+        } else {
+          stav.kdy = stav.mesic = '';
+          stav.od = stav.do = den;
+        }
+        vlastniOtevreno = true;
+        zmena();
+        if (drzetMesic) { mesicNahledu = drzetMesic; vykresliNahled(ted); }
+      });
+    }
+
+    // ---------- Souhrn: počet, co je vybráno, výsledky mimo filtry ----------
+    function aktualizujSouhrn(vysledek, ted) {
+      var seznam = vysledek.length ? L.sestavSeznam(vysledek, stav, ted) : null;
+      var sezonnich = seznam ? seznam.dlouhodobe.length : 0;
+      el.pocetPozn.textContent = sezonnich && sezonnich < vysledek.length
+        ? '(z toho ' + sezonnich + (sezonnich === 1 ? ' sezónní či dlouhodobá' : sezonnich <= 4 ? ' sezónní a dlouhodobé' : ' sezónních a dlouhodobých') + ' – dole pod seznamem)'
+        : sezonnich ? '(sezónní a dlouhodobé akce)' : '';
+      var popisy = K.popisFiltru(stav, ted);
+      el.vybrano.innerHTML = '<span class="hs-kal-vybrano-popisek">Vybráno:</span>' + (popisy.length
+        ? popisy.map(function (p) {
+          return '<button type="button" class="hs-kal-stitek-filtru" data-hs-kal-zrus="' + p.klic + '" aria-label="Zrušit filtr ' + esc(p.text) + '">' +
+            esc(p.text) + ' <b aria-hidden="true">×</b></button>';
+        }).join('')
+        : '<span>všechny nadcházející akce</span>');
+      // hledání: kolik akcí odpovídá textu mimo zvolené filtry
+      var mimo = 0;
+      if (stav.q && (stav.typ || stav.kraj || L.filtrujeSeDatem(stav))) {
+        var s = L.prazdnyStav();
+        s.q = stav.q;
+        mimo = L.filtruj(akce, s, ted).length - vysledek.length;
+      }
+      el.mimo.hidden = mimo <= 0;
+      el.mimo.innerHTML = mimo > 0
+        ? '<span>Pro „' + esc(stav.q) + '“ ' + (mimo >= 2 && mimo <= 4 ? 'jsou' : 'je') + ' mimo zvolené filtry ještě <strong>' + esc(K.sklonujAkce(mimo)) + '</strong>.</span>' +
+          '<button type="button" data-hs-kal="hledat-vse">Hledat ve všech akcích</button>'
+        : '';
+      el.hotovo.textContent = vysledek.length ? 'Zobrazit ' + K.sklonujAkce(vysledek.length) : 'Žádná akce – upravte filtry';
+    }
+
+    function blikni() {
+      el.souhrn.classList.remove('hs-kal-blik');
+      void el.souhrn.offsetWidth;
+      el.souhrn.classList.add('hs-kal-blik');
+      clearTimeout(blikni.t);
+      blikni.t = setTimeout(function () { el.souhrn.classList.remove('hs-kal-blik'); }, 700);
+    }
+
+    el.souhrn.addEventListener('click', function (e) {
+      var z = e.target.closest('[data-hs-kal-zrus]');
+      if (z) {
+        var klic = z.getAttribute('data-hs-kal-zrus');
+        if (klic === 'datum') { stav.kdy = stav.mesic = stav.od = stav.do = ''; vlastniOtevreno = false; }
+        else stav[klic] = '';
+        zmena();
+        return;
+      }
+      if (e.target.closest('[data-hs-kal="hledat-vse"]')) {
+        var q = stav.q;
+        stav = L.prazdnyStav();
+        stav.q = q;
+        vlastniOtevreno = false;
+        zmena();
+      }
+    });
 
     function vlozJsonLd() {
       var stary = document.getElementById('hs-kal-jsonld');
@@ -766,13 +1021,17 @@
     }
 
     // ---------- Vykreslení ----------
-    function vykresli() {
+    function vykresli(odUzivatele) {
       var ted = dnes();
       var vysledek = L.filtruj(akce, stav, ted);
       el.pocet.textContent = K.souhrnText(vysledek.length, nejakyFiltr());
+      aktualizujSouhrn(vysledek, ted);
+      aktualizujPocty(ted);
+      vykresliNahled(ted);
+      if (odUzivatele) blikni();
       if (!vysledek.length) {
         el.seznam.innerHTML = '<p class="hs-kal-info">' + (akce.length
-          ? 'Pro zvolené filtry jsme nenašli žádnou akci. Zkuste jiný termín, kraj nebo typ.'
+          ? 'Pro zvolené filtry jsme nenašli žádnou akci. Zkuste jiný termín, kraj nebo typ – nebo filtry zrušte.'
           : 'Zatím tu nejsou žádné nadcházející akce. Mrkněte sem brzy znovu.') + '</p>';
       } else {
         el.seznam.innerHTML = K.seznamHtml(vysledek, { ted: ted, stav: stav, mon: mon, produkty: produkty, nabidky: nabidky, reklamaKazda: reklamaKazda, hostitel: location.hostname });
@@ -864,8 +1123,18 @@
         stav.q = el.hledat.value.trim();
         el.zrusit.hidden = !nejakyFiltr();
         ulozDoAdresy();
-        vykresli();
-      }, 150);
+        vykresli(true);
+      }, 200);
+    });
+    // Enter ve vyhledávání = přejít na výsledky
+    el.hledat.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      clearTimeout(casovac);
+      stav.q = el.hledat.value.trim();
+      ulozDoAdresy();
+      zmena();
+      el.souhrn.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     el.kraj.addEventListener('change', function () { stav.kraj = el.kraj.value; zmena(); });
     el.cipyTyp.addEventListener('click', function (e) {
@@ -916,7 +1185,8 @@
     });
     el.hotovo.addEventListener('click', function () {
       nastavPanel(false);
-      el.seznam.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      blikni();
+      el.souhrn.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // ---------- Start ----------
