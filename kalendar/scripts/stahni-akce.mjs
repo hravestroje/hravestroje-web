@@ -92,8 +92,15 @@ function absolutniUrl(url, zaklad) {
   }
 }
 
-async function stahni(url, pokusu = 3) {
+// Shoptet občas na několik minut odmítá požadavky ze serverů GitHubu (HTTP 403/429/5xx) –
+// tak skončily běhy #73, #77 a #78 (sitemapa vrátila 403). U sitemapy proto čekáme déle
+// (celkem ~7 min), u jednotlivých článků stačí krátké pauzy (při chybě zůstanou minulé údaje).
+const CEKANI_SITEMAPA = [15, 45, 120, 240];
+const DOCASNA_CHYBA = (status) => status === 403 || status === 429 || status >= 500;
+
+async function stahni(url, pokusu = 3, cekani = null) {
   let posledniChyba;
+  if (cekani) pokusu = cekani.length + 1;
   for (let i = 0; i < pokusu; i++) {
     try {
       const odpoved = await fetch(url, {
@@ -115,7 +122,11 @@ async function stahni(url, pokusu = 3) {
     } catch (chyba) {
       posledniChyba = chyba;
       if (chyba.status === 404 || chyba.status === 410) break;
-      if (i < pokusu - 1) await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+      if (i < pokusu - 1) {
+        const pauza = cekani && (!chyba.status || DOCASNA_CHYBA(chyba.status)) ? cekani[i] * 1000 : 1500 * (i + 1);
+        if (cekani) console.log(`Stažení ${url} se nepovedlo (${chyba.message}), pokus ${i + 1}/${pokusu}, další za ${pauza / 1000} s.`);
+        await new Promise((r) => setTimeout(r, pauza));
+      }
     }
   }
   throw posledniChyba;
@@ -129,7 +140,7 @@ function hodnotyLoc(xml) {
 async function nactiSitemapu(url, navstivene = new Set()) {
   if (navstivene.has(url)) return [];
   navstivene.add(url);
-  const xml = await stahni(url);
+  const xml = await stahni(url, 3, process.env.CEKANI_SITEMAPA === '0' ? null : CEKANI_SITEMAPA);
   if (/<sitemapindex[\s>]/i.test(xml)) {
     const deti = hodnotyLoc(xml);
     console.log(`Sitemap index ${url}: ${deti.length} dílčích sitemap`);
