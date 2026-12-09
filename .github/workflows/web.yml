@@ -24,6 +24,7 @@ name: Zveřejnění webu
 on:
   schedule:
     - cron: "23 1 * * *"     # každou noc v 1:23 UTC (2:23 v zimě, 3:23 v létě)
+    - cron: "47 11 * * *"    # druhý běh v poledne (12:47 v zimě) – když Shoptet v noci dočasně odmítne GitHub (HTTP 403), data se doplní týž den
     - cron: "17 5 * * 4"     # každý čtvrtek ráno v 5:17 UTC (6:17 v zimě, 7:17 v létě) – kostra na víkend
     - cron: "41 18 * * 3"    # každou středu večer v 18:41 UTC (19:41 v zimě, 20:41 v létě) – newsletter
   workflow_dispatch:           # ruční spuštění: Actions → Zveřejnění webu → Run workflow
@@ -70,7 +71,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30          # při dočasném 403 ze Shoptetu čekají produkty ~6 min a sitemapa ~7 min
     permissions:
       contents: write          # uložení kalendar/akce.json zpět do repozitáře
     outputs:
