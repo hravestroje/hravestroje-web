@@ -202,6 +202,50 @@ test('JSON-LD na skutečném akce.json', () => {
   }
 });
 
+test('počty u krajů podle ostatních filtrů (leden + Plzeňský kraj)', () => {
+  const data = { akce: [
+    { id: 'p1', nazev: 'Plzeň leden', zacatek: '2027-01-10', kraj: 'Plzeňský kraj', typy: ['vlaky'] },
+    { id: 'p2', nazev: 'Plzeň prosinec', zacatek: '2026-12-12', kraj: 'Plzeňský kraj', typy: ['vlaky'] },
+    { id: 'p3', nazev: 'Plzeň únor', zacatek: '2027-02-14', kraj: 'Plzeňský kraj', typy: ['traktory'] },
+    { id: 'z1', nazev: 'Zubačka', zacatek: '2027-01-02', kraj: 'Liberecký kraj', typy: ['vlaky'] },
+  ] };
+  const ted = new Date(2026, 11, 9, 10);
+  const akce = L.pripravAkce(data, ted);
+  const stav = Object.assign(L.prazdnyStav(), { mesic: '2027-01', kraj: 'Plzeňský kraj' });
+  const pocitane = L.filtruj(akce, K.stavBez(stav, 'kraj'), ted);
+  const kraje = K.seradKraje(akce, stav.kraj, pocitane);
+  assert.deepEqual(kraje.map((k) => k.nazev + ' ' + k.pocet), ['Plzeňský kraj 1', 'Liberecký kraj 1']);
+  // bez třetího parametru = všechny akce (zpětně kompatibilní)
+  assert.equal(K.seradKraje(akce, '')[0].pocet, 3);
+  // hledání mimo filtry: „zubačka“ v lednu v Plzeňském kraji nic, bez filtrů 1
+  const hledani = Object.assign({}, stav, { q: 'zubačka' });
+  assert.equal(L.filtruj(akce, hledani, ted).length, 0);
+  assert.equal(L.filtruj(akce, Object.assign(L.prazdnyStav(), { q: 'zubačka' }), ted).length, 1);
+  // popis zvolených filtrů
+  assert.deepEqual(K.popisFiltru(hledani, ted).map((p) => p.klic + ':' + p.text),
+    ['q:hledám „zubačka“', 'datum:leden 2027', 'kraj:Plzeňský kraj']);
+  assert.deepEqual(K.popisFiltru(Object.assign(L.prazdnyStav(), { typ: 'vlaky', kdy: 'mesic' }), ted).map((p) => p.text), ['Vlaky', 'Tento měsíc']);
+  assert.deepEqual(K.popisFiltru(Object.assign(L.prazdnyStav(), { od: '2026-12-11', do: '2026-12-13' }), ted).map((p) => p.text), ['11. 12. 2026 – 13. 12. 2026']);
+});
+
+test('náhled měsíce: dny s akcemi, dlouhodobé akce se nepočítají', () => {
+  const data = { akce: [
+    { id: 'a', nazev: 'Jednodenní', zacatek: '2027-01-10', typy: ['vlaky'] },
+    { id: 'b', nazev: 'Víkend', zacatek: '2027-01-16', konec: '2027-01-17', typy: ['vlaky'] },
+    { id: 'c', nazev: 'Sezóna', zacatek: '2026-12-01', konec: '2027-03-31', typy: ['vlaky'] },
+    { id: 'd', nazev: 'Soboty', zacatek: '2027-01-01', konec: '2027-01-31', dny_v_tydnu: ['so'], typy: ['vlaky'] },
+  ] };
+  const ted = new Date(2026, 11, 9, 10);
+  const dny = K.dnyMesice(L.pripravAkce(data, ted), 2027, 0);
+  assert.equal(dny.length, 31);
+  const s = (d) => dny[d - 1].pocet;
+  assert.equal(s(10), 1);
+  assert.equal(s(16), 2); // víkend + sobota
+  assert.equal(s(17), 1);
+  assert.equal(s(9), 1);  // sobota
+  assert.equal(s(11), 0); // sezóna se nepočítá
+});
+
 test('kostra: žádné cookies, žádné cizí skripty', () => {
   const zdroj = require('node:fs').readFileSync(path.join(__dirname, '..', 'kalendar', 'hs-kalendar.js'), 'utf8');
   assert.ok(!/document\.cookie|localStorage|sessionStorage/.test(zdroj));
