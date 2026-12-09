@@ -22,6 +22,8 @@
   var skript = document.currentScript;
   var parametry = location.search;
 
+  if (window.__hsDarkyNacteno) return; // skript vložený v článku i v zápatí → stačí jednou
+  window.__hsDarkyNacteno = true;
   if (/[?&]hs-darky=vypnout/.test(parametry)) return; // pro porovnání se statickým obsahem
   if (!window.JSON || !document.querySelectorAll || ![].forEach) return;
 
@@ -325,7 +327,71 @@
     box.setAttribute('data-hs-hotovo', '1');
   }
 
+  // ---- AUTOMATICKY NA CELÉM WEBU (9. 12. 2026) ------------------------------
+  // Skript v HTML kódech (zápatí) s data-auto="1": v článcích Kalendáře, Kam s dětmi
+  // a Pro rodiče najde pod nadpisem „Tipy na dárky…“ statickou mřížku produktů
+  // (.hs-pdf-karty nebo .hs-grid s odkazy do e-shopu) a obalí ji <div class="hs-darky">.
+  // Statická mřížka zůstává uvnitř jako záloha. Vypnutí: data-auto="0" v zápatí,
+  // v jednom článku třída hs-darky-ne na mřížce, pro test ?hs-darky=vypnout.
+  var RUBRIKY = /^\/(kalendar-dopravnich-akci[^\/]*|kam-s-detmi[^\/]*|pro-rodice[^\/]*)\/[^\/]+\/?$/;
+  var NE_PRODUKT = /^\/(kalendar|kam-s-detmi|pro-rodice|nez-vyrazite|ke-stazeni|akce-pro-deti|hracky|tipy-na-darky|kontakt|admin|kosik|pruvodce)/;
+
+  function autoZapnuto() {
+    var s = document.querySelectorAll('script[src*="hs-darky.js"]');
+    for (var i = 0; i < s.length; i++) if (s[i].getAttribute('data-auto') === '1') return true;
+    return false;
+  }
+
+  function odkazyDoEshopu(el) {
+    var n = 0, a = el.querySelectorAll('a[href]');
+    for (var i = 0; i < a.length; i++) {
+      var u = a[i].pathname || '';
+      if ((!a[i].host || a[i].host === location.host) && /^\/[^\/]+\/$/.test(u) && !NE_PRODUKT.test(u)) n++;
+    }
+    return n;
+  }
+
+  function temaClanku() {
+    var h1 = document.querySelector('.news-item-detail h1, h1');
+    var t = ((h1 ? h1.textContent : '') + ' ' + decodeURIComponent(location.pathname.replace(/\/$/, '').split('/').pop())).toLowerCase(); // jen název článku, ne rubrika
+    var tem = [];
+    if (/vlak|vláč|vlač|lokomotiv|železni|zeleznic|zubačk|zubac|drezín|drezin|motorák|motorak|úzkokolej|uzkokolej|nádraží|nadrazi|kolejiš|kolejis|tramvaj|metro|parní|parni|mašink|masink/.test(t)) tem.push('vlaky');
+    if (/traktor|zeměděl|zemedel|kombajn|farm/.test(t)) tem.push('traktory');
+    if (/\baut[aoy]?\b|autíč|auticek|veterán|veteran|hasič|hasic|autobus|bagr|kamion|tatra|nákladn|nakladn|dopravní hřiště|dopravni-hriste|trolejbus/.test(t)) tem.push('auta');
+    if (/vánoč|vanoc|advent|mikuláš|mikulas|čert|cert-|betlém|betlem|silvestr/.test(t)) tem.push('vanoce');
+    return tem.join(' ');
+  }
+
+  function obalMrizky() {
+    if (!autoZapnuto() || !RUBRIKY.test(location.pathname)) return;
+    var text = document.querySelector('.news-item-detail .text') || document.querySelector('.news-item-detail');
+    if (!text) return;
+    var tema = temaClanku();
+    [].forEach.call(text.querySelectorAll('h2'), function (h) {
+      if (!(h.querySelector('img[src*="darek"]') || /dárk/i.test(h.textContent))) return;
+      for (var e = h.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling) {
+        var g = e.matches && e.matches('.hs-pdf-karty, .hs-grid') ? e : (e.querySelector && e.querySelector('.hs-pdf-karty, .hs-grid'));
+        if (!g) continue;
+        if (g.closest('.hs-darky') || g.closest('.hs-darky-ne') || /hs-darky-ne/.test(g.className)) return;
+        var karet = odkazyDoEshopu(g);
+        if (karet < 2) continue;
+        var pocet = g.children.length || 6;
+        pocet = Math.max(4, Math.min(8, pocet));
+        if (pocet % 2) pocet++;
+        var box = document.createElement('div');
+        box.className = 'hs-darky';
+        if (tema) box.setAttribute('data-tema', tema);
+        box.setAttribute('data-pocet', String(pocet));
+        box.setAttribute('data-auto', '1');
+        g.parentNode.insertBefore(box, g);
+        box.appendChild(g);
+        return;
+      }
+    });
+  }
+
   function start() {
+    try { obalMrizky(); } catch (e) { /* bez obalení zůstane statická mřížka */ }
     var boxy = document.querySelectorAll('div.hs-darky');
     if (!boxy.length) return;
     nactiData(function (data) {
