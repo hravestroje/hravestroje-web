@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-09T14:22:08.466Z",
+ "aktualizovano": "2026-12-10T07:55:41.564Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 259,
+ "pocet": 260,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -1539,7 +1539,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zeleznice-spojuje-vystava-most/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zeleznice-spojuje-vystava-most-og.jpg",
-   "popis": ""
+   "popis": "Oblastní muzeum a galerie v Mostě připravilo výstavu Železnice spojuje – Moldavská / Freiberská horská dráha v proměnách času. Potrvá do 28. února 2027 a hodí se i na výlet mezi svátky nebo o jarních prázdninách."
   },
   {
    "id": "c65a12981a88",
@@ -2140,6 +2140,22 @@
    "popis": "Mikulášská jízda vlakem Vimperk – Volyně a zpět."
   },
   {
+   "id": "c5cda33aa936",
+   "nazev": "Vánoční autovláček – Kladenské Vánoce 2026",
+   "zacatek": "2026-11-29T16:00:00+01:00",
+   "konec": "2026-12-27T20:00:00+01:00",
+   "misto": "náměstí Starosty Pavla",
+   "adresa": "Kladno",
+   "obec": "Kladno",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-autovlacek-kladno/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-autovlacek-kladno-og.jpg",
+   "popis": "Vánoční autovláček na Kladenských Vánocích, denně 16–20 h, 24. 12. nejede."
+  },
+  {
    "id": "d8849930a36b",
    "nazev": "Advent v Muzeu dopravy ve Strašicích – Rozsvícení vánoční tramvaje",
    "zacatek": "2026-11-29T16:30:00+01:00",
@@ -2362,22 +2378,6 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-vlaky-svobodne-hermanice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-svobodne-hermanice-plakat.jpg",
    "popis": "Zvláštní mikulášské vlaky z Opavy východ do Svobodných Heřmanic a zpět, ve vlaku prochází Mikulášská družina a rozdává dětem balíčky."
-  },
-  {
-   "id": "a28a8c057836",
-   "nazev": "Dopoledne otevřených dveří Muzea TT modelů Choceň",
-   "zacatek": "2026-12-05T09:00:00+01:00",
-   "konec": "2026-12-05T13:00:00+01:00",
-   "misto": "Muzeum TT modelů, nádraží Choceň, 1A nástupiště",
-   "adresa": "Pernerova 400, Choceň",
-   "obec": "Choceň",
-   "kraj": "Pardubický kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-otevrenych-dveri-muzeum-tt-modelu-chocen/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/dopoledne-otevrenych-dveri-muzeum-tt-modelu-chocen-5-12-2026.jpg",
-   "popis": "Mikulášské Dopoledne otevřených dveří v Muzeu TT modelů v Chocni: expozice muzea a modelová kolejiště v provozu v předvánoční atmosféře."
   },
   {
    "id": "cdb4c19f4e89",
@@ -3386,11 +3386,11 @@
    "obec": "Oderwitz",
    "kraj": null,
    "typy": [
-    "ostatni"
+    "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/weihnachtszauber-modelleisenbahnland-oderwitz/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/weihnachtszauber-modelleisenbahnland-oderwitz-og.jpg",
-   "popis": ""
+   "popis": "Od 25. do 30. prosince 2026 zve spolek Modelleisenbahnland Oderwitz na Weihnachtszauber im Modelleisenbahnland Oderwitz – vánoční otevření velkého vytápěného kolejiště H0 v saském Oderwitz nedaleko Žitavy. Otevřeno je denně od 13 do 17 hodin."
   },
   {
    "id": "5f2bcc85ff62",
@@ -3555,11 +3555,11 @@
    "obec": "Hrušovany nad Jevišovkou",
    "kraj": "Jihomoravský kraj",
    "typy": [
-    "ostatni"
+    "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-hrusovany-hevlin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-hrusovany-hevlin-og.jpg",
-   "popis": ""
+   "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
   },
   {
    "id": "0a96a63218e3",
@@ -3672,6 +3672,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vyslap-na-rozhlednu-zdenicka-zdounky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vyslap-zdenicka-zdounky-2027-ilustrace.jpg",
    "popis": "Tradiční jízda zvláštního vlaku Kroměřížské dráhy do Zdounek s výšlapem na rozhlednu Zdenička."
+  },
+  {
+   "id": "0ab6d87f28d3",
+   "nazev": "Den otevřených dveří v Muzeu TT modelů Choceň",
+   "zacatek": "2027-01-09T10:00:00+01:00",
+   "konec": "2027-01-09T16:00:00+01:00",
+   "misto": "Muzeum TT modelů, nádraží Choceň, 1A nástupiště",
+   "adresa": "Pernerova 400, Choceň",
+   "obec": "Choceň",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-otevrenych-dveri-muzeum-tt-modelu-chocen/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-otevrenych-dveri-muzeum-tt-modelu-chocen-9-1-2027-og.jpg",
+   "popis": "První den otevřených dveří Muzea TT modelů v Chocni v roce 2027: zahájení sezonní výstavy „Technologický pokrok v modelové železnici za 70 let“, expozice muzea a provozní kolejiště, do jejichž provozu se mohou zapojit i návštěvníci."
   },
   {
    "id": "18478032be0b",
@@ -3861,11 +3877,11 @@
    "obec": "Litomyšl",
    "kraj": "Pardubický kraj",
    "typy": [
-    "ostatni"
+    "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/czech-classic-litomysl/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/czech-classic-litomysl-og.jpg",
-   "popis": ""
+   "popis": "V pátek 4. a v sobotu 5. června 2027 pořádá PJ Agency v Litomyšli V. Czech Classic – Na setinu přesně, setinovou rallye historických vozů. Start i cíl jsou na Smetanově náměstí, kde se dají auta prohlédnout."
   },
   {
    "id": "67ea143dc3cb",
