@@ -16,7 +16,7 @@
   var NASTAVENI = {
     akce: '',            // adresa akce.json; prázdné = ../kalendar/akce.json vedle tohoto skriptu
     souradnice: '',      // adresa souradnice.json; prázdné = ../akce-v-okoli/souradnice.json vedle skriptu
-    kalendar: '',        // odkaz „Všechny akce v kalendáři“; prázdné = ../kalendar/
+    kalendar: 'https://www.hravestroje.cz/kalendar-dopravnich-akci/', // odkaz „Všechny akce v kalendáři“ (kalendář na webu)
     // Leaflet z cdnjs – pevná verze a kontrolní součet (integrity). Při změně verze změňte i součty.
     leafletJs: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js',
     leafletJsIntegrity: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH',
@@ -156,6 +156,7 @@
         url: url,
         nazev: String(a.nazev),
         obec: String(a.obec || ''),
+        obrazek: bezpecnaUrl(a.obrazek || '') || '',
         zacatek: zacatek,
         konec: konec,
         razeni: zacatek < dnes ? dnes : zacatek, // probíhající akce se řadí jako „dnes“
@@ -269,6 +270,12 @@
     return n + ' ' + (n === 1 ? 'místo' : n >= 2 && n <= 4 ? 'místa' : 'míst');
   }
 
+  // Náhledový obrázek akce (plakát / úvodní obrázek článku); bez obrázku ikonka typu
+  function nahled(p, trida) {
+    if (p.obrazek) return '<span class="hsm-nahled ' + trida + '"><img src="' + esc(p.obrazek) + '" alt="" loading="lazy" decoding="async"></span>';
+    return '<span class="hsm-karta-typ" title="' + esc(TYPY[p.typ]) + '">' + ikona(p.typ) + '</span>';
+  }
+
   // Karta po kliknutí na bod: místo, (vzdálenost) a akce s datem, názvem a odkazem na článek
   function htmlKarty(bod, ted) {
     var hlavicka = [bod.obce.join(', '), textVzdalenosti(bod.km)].filter(Boolean).join(' · ');
@@ -276,7 +283,7 @@
       (hlavicka ? '<p class="hsm-karta-misto">' + ikona('misto') + '<span>' + esc(hlavicka) + '</span></p>' : '') +
       '<ul class="hsm-karta-akce">' + bod.polozky.map(function (p) {
         return '<li class="hsm-karta-polozka">' +
-          '<span class="hsm-karta-typ" title="' + esc(TYPY[p.typ]) + '">' + ikona(p.typ) + '</span>' +
+          nahled(p, 'hsm-nahled-karta') +
           '<span class="hsm-karta-text">' +
             '<span class="hsm-datum">' + esc(textData(p, ted)) + '</span>' +
             '<a class="hsm-karta-nazev" href="' + esc(p.url) + '">' + esc(p.nazev) + '</a>' +
@@ -373,6 +380,10 @@
     S + ' .hsm-polozka{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;background:#fff;border:1px solid var(--hsm-okraj);border-radius:12px;list-style:none}' +
     S + ' .hsm-polozka::before,' + S + ' .hsm-polozka::marker{content:none;display:none}' +
     S + ' .hsm-polozka .hsm-karta-typ{width:38px;height:38px}' +
+    S + ' .hsm-nahled{flex:none;display:block;overflow:hidden;border-radius:8px;background:var(--hsm-zelena-svetla)}' +
+    S + ' .hsm-nahled img{display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border:0}' +
+    S + ' .hsm-nahled-polozka{width:84px;height:84px}' +
+    S + ' .hsm-nahled-karta{width:56px;height:56px}' +
     S + ' .hsm-polozka-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}' +
     S + ' a.hsm-polozka-nazev{font-weight:700;color:var(--hsm-text);text-decoration:none}' +
     S + ' a.hsm-polozka-nazev:hover{color:var(--hsm-zelena);text-decoration:underline}' +
@@ -591,7 +602,7 @@
           seznam.innerHTML = polozky.slice(0, stav.zobrazeno).map(function (x) {
             var misto = [x.p.obec, x.p.kraj, textVzdalenosti(x.b.km)].filter(Boolean).join(' · ');
             return '<li class="hsm-polozka">' +
-              '<span class="hsm-karta-typ" title="' + esc(TYPY[x.p.typ]) + '">' + ikona(x.p.typ) + '</span>' +
+              nahled(x.p, 'hsm-nahled-polozka') +
               '<span class="hsm-polozka-text">' +
                 '<span class="hsm-datum">' + esc(textData(x.p, dnes)) + '</span>' +
                 '<a class="hsm-polozka-nazev" href="' + esc(x.p.url) + '">' + esc(x.p.nazev) + '</a>' +

@@ -49,7 +49,7 @@ async function stranka(browser, viewport, adresa) {
   const page = await context.newPage();
   const cizi = [];
   const chyby = [];
-  page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) cizi.push(r.url()); });
+  page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1|https:\/\/cdn\.myshoptet\.com\/usr\/www\.hravestroje\.cz\/|data:|blob:)/.test(r.url())) cizi.push(r.url()); });
   page.on('pageerror', (e) => chyby.push(String(e)));
   await page.route('**/kalendar/akce.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(AKCE) }));
   await page.route('**/produkty/produkty.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(PRODUKTY) }));
@@ -137,10 +137,8 @@ const STYL_SABLONY = () => {
       if (snimky) await page.locator('#hs-kalendar').screenshot({ path: path.join(snimky, `hs-kalendar-${nazev}-cely.png`) });
 
       // 2) klik na filtr → adresa ?kdy=…, cizí parametr zůstane
-      if (nazev === 'mobil') {
-        await page.click('[data-hs-kal="prepinac"]');
-        ok(await page.isVisible('[data-hs-kal="panel"] [data-kdy="vikend"]'), 'mobil: panel filtrů se má otevřít');
-      }
+      // filtry jsou vidět hned i v mobilu (žádné rozbalování, schváleno 11. 12. 2026)
+      ok(await page.isVisible('[data-hs-kal="panel"] [data-kdy="vikend"]'), `${nazev}: filtry mají být vidět hned`);
       await page.click('[data-kdy="vikend"]');
       await page.waitForTimeout(100);
       const url1 = new URL(page.url());
@@ -148,7 +146,7 @@ const STYL_SABLONY = () => {
       const nV = ocekavanyPocet('?kdy=vikend');
       const karetV = await page.locator('#hs-kalendar article.hs-kal-karta').count();
       ok(karetV === nV, `${nazev}: víkend – čekám ${nV}, je ${karetV}`);
-      await page.selectOption('[data-hs-kal="kraj"]', 'Zlínský kraj');
+      await page.click('[data-kraj-cip="Zlínský kraj"]');
       const url2 = new URL(page.url());
       ok(url2.searchParams.get('kraj') === 'Zlínský kraj' && url2.searchParams.get('kdy') === 'vikend', `${nazev}: adresa po kraji ${page.url()}`);
       if (nazev === 'mobil') await page.click('[data-hs-kal="hotovo"]');

@@ -11,9 +11,12 @@ def rep(a, b, n=1):
     s = s.replace(a, b)
 
 rep("/*! hs-kalendar.js – celý kalendář", "/*! hs-kalendar-nahled.js – ZKUŠEBNÍ podoba (vygenerováno scripts/vytvor-nahled.py, needitovat ručně)\n * Původní popis: celý kalendář")
-rep("var ID_KORENE = 'hs-kalendar';", "var ID_KORENE = 'hs-kalendar-nahled';")
-rep("document.getElementById('hs-kal-styly')", "document.getElementById('hs-kal-nahled-styly')")
-rep("styl.id = 'hs-kal-styly';", "styl.id = 'hs-kal-nahled-styly';")
+import sys
+OSTRY = '--ostry' in sys.argv
+if not OSTRY:
+    rep("var ID_KORENE = 'hs-kalendar';", "var ID_KORENE = 'hs-kalendar-nahled';")
+    rep("document.getElementById('hs-kal-styly')", "document.getElementById('hs-kal-nahled-styly')")
+    rep("styl.id = 'hs-kal-styly';", "styl.id = 'hs-kal-nahled-styly';")
 
 # Ilustrace typů (stejné jako v rubrice Podle druhu techniky)
 IMG = "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/"
@@ -50,6 +53,42 @@ rep('id="hs-kal-popisek-typ">Typ</p>', 'id="hs-kal-popisek-typ">Co chcete vidět
 rep('id="hs-kal-popisek-kdy">Kdy</p>', 'id="hs-kal-popisek-kdy">Kdy?</p>')
 rep('<span class="hs-kal-popisek">Kraj</span>', '<span class="hs-kal-popisek">Kde?</span>')
 
+# Kraje jako tlačítka (Renča 11. 12.: ať je všechno tlačítka, ne rozbalovací seznam)
+rep("""          '<div class="hs-kal-skupina">' +
+            '<label class="hs-kal-vyber"><span class="hs-kal-popisek">Kde?</span>' +
+              '<select data-hs-kal="kraj"><option value="">Všechny kraje</option></select></label>' +
+          '</div>' +""",
+"""          '<div class="hs-kal-skupina">' +
+            '<p class="hs-kal-popisek" id="hs-kal-popisek-kraj">Kde?</p>' +
+            '<div class="hs-kal-cipy hs-kal-cipy-kraj" role="group" aria-labelledby="hs-kal-popisek-kraj" data-hs-kal="cipy-kraj"></div>' +
+            '<select data-hs-kal="kraj" hidden aria-hidden="true" tabindex="-1"><option value="">Všechny kraje</option></select>' +
+          '</div>' +""")
+rep("      mimo: prvek('mimo'), minikal: prvek('minikal')\n", "      mimo: prvek('mimo'), minikal: prvek('minikal'), cipyKraj: prvek('cipy-kraj')\n")
+rep("""      el.kraj.value = stav.kraj;
+    }
+
+    function nastavPocetCipu""", """      el.kraj.value = stav.kraj;
+      var kratce = function (k) { return k.replace(/^Hlavní město /, '').replace(/^Kraj /, '').replace(/ kraj$/, ''); };
+      el.cipyKraj.innerHTML = cip('data-kraj-cip', '', '<span>Celá ČR</span>') + K.seradKraje(akce, stav.kraj, pocitane).map(function (k) {
+        return cip('data-kraj-cip', k.nazev, '<span>' + esc(kratce(k.nazev)) + '</span>');
+      }).join('');
+      el.cipyKraj.querySelectorAll('[data-kraj-cip]').forEach(function (b) {
+        var k = b.getAttribute('data-kraj-cip');
+        b.setAttribute('aria-pressed', String(k === (stav.kraj || '')));
+        nastavPocetCipu(b, k ? pocitane.filter(function (a) { return a.kraj === k; }).length : pocitane.length);
+      });
+    }
+
+    function nastavPocetCipu""")
+rep("""    el.kraj.addEventListener('change', function () { stav.kraj = el.kraj.value; zmena(); });""",
+"""    el.kraj.addEventListener('change', function () { stav.kraj = el.kraj.value; zmena(); });
+    el.cipyKraj.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kraj-cip]');
+      if (!b) return;
+      stav.kraj = b.getAttribute('data-kraj-cip');
+      zmena();
+    });""")
+
 NOVE_CSS = r"""
     // ---- ZKUŠEBNÍ PODOBA (náhled 11. 12. 2026) ----
     // Typy jako dlaždice s ilustracemi
@@ -62,6 +101,7 @@ NOVE_CSS = r"""
     S + ' .hs-kal-cip-obr img{display:block;max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}',
     S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip-pocet{font-size:13px}',
     S + ' .hs-kal-popisek{font-size:18px}',
+    S + ' .hs-kal-cipy-kraj .hs-kal-cip{min-height:40px;padding:4px 12px;font-size:15px}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(1){order:1}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(3){order:2}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(2){order:3}',
@@ -73,7 +113,7 @@ NOVE_CSS = r"""
     '@container hs-kal (max-width: 599px){' +
       S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"]{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}' +
       S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip{flex:0 0 96px;scroll-snap-align:start}' +
-      S + ' [data-hs-kal="cipy-kdy"]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}' +
+      S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}' +
       S + ' .hs-kal-minikal{display:none}' +
       S + ' .hs-kal-tlacitko-hotovo{position:sticky;bottom:10px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '}',
@@ -88,7 +128,8 @@ NOVE_CSS = r"""
       S + ' .hs-kal-datum-oblast{grid-template-columns:1fr!important}' +
       S + ' .hs-kal-minikal{max-width:none}' +
       S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"]{grid-template-columns:repeat(3,1fr)}' +
-      S + ' [data-hs-kal="cipy-kdy"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+      S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+      S + ' .hs-kal-cipy-kraj .hs-kal-cip{justify-content:center;width:100%;padding:4px 6px;font-size:14px}' +
       S + ' [data-hs-kal="cipy-kdy"] .hs-kal-cip{justify-content:center;width:100%;min-height:40px;padding:4px 8px;font-size:15px}' +
       S + ' .hs-kal-tlacitko-hotovo{display:none}' +
       S + ' .hs-kal-mrizka{grid-template-columns:repeat(2,minmax(0,1fr))!important}' +
@@ -99,6 +140,6 @@ NOVE_CSS = r"""
     '}',"""
 rep("    '@media (prefers-reduced-motion: no-preference){'", NOVE_CSS.strip('\n') + "\n    '@media (prefers-reduced-motion: no-preference){'")
 
-out = zdroj.parent / 'hs-kalendar-nahled.js'
+out = zdroj.parent / ('hs-kalendar-ostry.js' if OSTRY else 'hs-kalendar-nahled.js')
 out.write_text(s, encoding='utf8')
 print('hotovo', out, len(s))

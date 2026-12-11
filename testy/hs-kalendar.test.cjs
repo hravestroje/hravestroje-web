@@ -252,7 +252,7 @@ test('kostra: žádné cookies, žádné cizí skripty', () => {
   assert.ok(zdroj.includes("credentials: 'omit'"));
   const adresy = [...zdroj.matchAll(/https?:\/\/[^'"\s)]+/g)].map((m) => m[0]);
   for (const u of adresy) {
-    assert.ok(/^https:\/\/(hravestroje\.github\.io|schema\.org|www\.booking\.com)|^http:\/\/www\.w3\.org\/2000\/svg/.test(u) || u.includes("w3.org"), 'neočekávaná adresa ' + u);
+    assert.ok(/^https:\/\/(hravestroje\.github\.io|cdn\.myshoptet\.com\/usr\/www\.hravestroje\.cz\/user\/|schema\.org|www\.booking\.com)|^http:\/\/www\.w3\.org\/2000\/svg/.test(u) || u.includes("w3.org"), 'neočekávaná adresa ' + u);
   }
 });
 
