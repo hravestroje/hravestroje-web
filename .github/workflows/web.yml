@@ -175,6 +175,8 @@ jobs:
           cp kalendar/index.html kalendar/styles.css kalendar/logika.js kalendar/zarizeni.js kalendar/app.js kalendar/akce.json \
              kalendar/monetizace.json kalendar/manifest.webmanifest kalendar/sw.js \
              kalendar/hs-kalendar.js kalendar/hs-kalendar-demo.html _site/kalendar/
+          # zkušební podoba kalendáře (náhled 11. 12. 2026) – jen když soubor existuje
+          if [ -f kalendar/hs-kalendar-nahled.js ]; then cp kalendar/hs-kalendar-nahled.js kalendar/hs-kalendar-nahled-demo.html _site/kalendar/; fi
           cp kalendar/screenshots/*.png _site/kalendar/screenshots/
           # Ověření aplikace z Google Play (TWA) – zveřejní se, až bude v souboru skutečný otisk klíče
           if [ -f .well-known/assetlinks.json ] && ! grep -q DOPLNTE .well-known/assetlinks.json; then
