@@ -125,13 +125,13 @@ jobs:
       - name: Kalendář – uložit akce.json do repozitáře
         if: steps.akce.outcome == 'success' && github.ref == 'refs/heads/main'
         run: |
-          if git diff --quiet -- kalendar/akce.json; then
+          if git diff --quiet -- kalendar/akce.json kalendar/prehledy.json && [ -z "$(git status --porcelain -- kalendar/prehledy.json)" ]; then
             echo "akce.json se nezměnil."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kalendar/akce.json
+          git add kalendar/akce.json kalendar/prehledy.json
           git commit -q -m "Aktualizace akcí $(date -u +%Y-%m-%d)"
           git push -q origin HEAD:main || echo "::warning::akce.json se nepodařilo uložit do repozitáře (mezitím přibyl jiný commit). Web se přesto zveřejní."
 
@@ -175,6 +175,8 @@ jobs:
           cp kalendar/index.html kalendar/styles.css kalendar/logika.js kalendar/zarizeni.js kalendar/app.js kalendar/akce.json \
              kalendar/monetizace.json kalendar/manifest.webmanifest kalendar/sw.js \
              kalendar/hs-kalendar.js kalendar/hs-kalendar-demo.html _site/kalendar/
+          # víkendové přehledy pro kalendář (Renča 11. 12. 2026) – jen když soubor existuje
+          if [ -f kalendar/prehledy.json ]; then cp kalendar/prehledy.json _site/kalendar/; fi
           # zkušební podoba kalendáře (náhled 11. 12. 2026) – jen když soubor existuje
           if [ -f kalendar/hs-kalendar-nahled.js ]; then cp kalendar/hs-kalendar-nahled.js kalendar/hs-kalendar-nahled-demo.html _site/kalendar/; fi
           cp kalendar/screenshots/*.png _site/kalendar/screenshots/

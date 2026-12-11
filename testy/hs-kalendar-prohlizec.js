@@ -113,7 +113,7 @@ const STYL_SABLONY = () => {
       });
       const n = ocekavanyPocet('');
       ok(r.karet === n, `${nazev}: čekám ${n} karet, je ${r.karet}`);
-      ok(r.reklam === Math.floor((n - 1) / 8), `${nazev}: míst pro reklamu ${r.reklam}, čekám ${Math.floor((n - 1) / 8)}`);
+      ok(r.reklam === Math.floor((n - 1) / 12), `${nazev}: míst pro reklamu ${r.reklam}, čekám ${Math.floor((n - 1) / 12)}`);
       ok(r.vyplnenych === r.reklam, `${nazev}: událost hs-kalendar:vykresleno nepředala všechna místa (${r.vyplnenych}/${r.reklam})`);
       ok(r.produktu >= 1, `${nazev}: chybí dlaždice e-shopu`);
       ok(r.souhrn === 'Nadcházející akce: ' + n, `${nazev}: souhrn ${r.souhrn}`);

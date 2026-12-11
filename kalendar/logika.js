@@ -15,7 +15,9 @@
     auta: { nazev: 'Auta' },
     lode: { nazev: 'Lodě' },
     letadla: { nazev: 'Letadla' },
-    ostatni: { nazev: 'Ostatní' }
+    ostatni: { nazev: 'Ostatní' },
+    // víkendové přehledy „Co se děje o víkendu“ (prehledy.json) – jen ve „Vše“, bez vlastního filtru
+    prehled: { nazev: 'Víkendový přehled' }
   };
   var PORADI_TYPU = ['vlaky', 'traktory', 'auta', 'lode', 'letadla', 'ostatni'];
 
@@ -31,6 +33,7 @@
       '<path d="M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.7-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/>',
     letadla: '<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6l-2 1.7V22l3.5-1 3.5 1v-1.5l-2-1.7v-3.6l7.5 2.3z"/>',
     ostatni: '<path d="M5 21V4"/><path d="M5 4.5h11.5l-2.2 4 2.2 4H5"/>',
+    prehled: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h4M7.5 17h9"/>',
     misto: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     kalendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
     sdilet: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',

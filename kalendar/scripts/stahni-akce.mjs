@@ -25,6 +25,7 @@ const SITEMAP_URL = process.env.SITEMAP_URL || 'https://www.hravestroje.cz/sitem
 const PREFIX = process.env.PREFIX || '/kalendar-dopravnich-akci';
 const VYSTUP = path.resolve(KOREN, process.env.VYSTUP || 'akce.json');
 const DOPLNKY = path.resolve(KOREN, process.env.DOPLNKY || 'doplnky.json');
+const VYSTUP_PREHLEDU = path.resolve(KOREN, process.env.VYSTUP_PREHLEDU || path.join(path.dirname(VYSTUP), 'prehledy.json'));
 const SOUBEZNE = 4;
 const USER_AGENT = 'HraveStroje-KalendarAkci/1.0 (+https://www.hravestroje.cz)';
 const V_GITHUB = !!process.env.GITHUB_ACTIONS;
@@ -373,7 +374,109 @@ export function obrazekAkce(ev, html, clanekUrl) {
   return absolutniUrl(ogImage(html), clanekUrl) || absolutniUrl(obrazek(ev.image), clanekUrl);
 }
 
-export function prevedEvent(ev, clanekUrl, html, doplnek = {}) {
+// Oficiální plakát pořadatele pro dlaždici v kalendáři (Renča 11. 12. 2026: lidé akci poznají
+// podle plakátu, ne podle naší ilustrace). Plakát = obrázek, jehož adresa nebo alt obsahuje
+// „plakát“ / „plakat“ / „poster“. Hledá se jen v obsahu článku (od H1 po první blok s kartami
+// jiných článků, PDF nebo produkty), aby se nevzal plakát jiné akce z „Kam dál“.
+const KONEC_OBSAHU = ['class="hs-karty', 'class="hs-dalsi', 'class="hs-pdf-karty', 'class="hs-grid', 'class="hs-stays'];
+const JE_PLAKAT = /plak[aá]t|plak&aacute;t|poster/i;
+export function plakatyVClanku(html, clanekUrl) {
+  const h = String(html || '');
+  const zacatek = Math.max(0, h.search(/<h1[\s>]/i));
+  const konce = KONEC_OBSAHU.map((s) => h.indexOf(s, zacatek)).filter((i) => i > 0);
+  const obsah = h.slice(zacatek, konce.length ? Math.min(...konce) : h.length);
+  const vysledek = [];
+  for (const tag of obsah.match(/<img\b[^>]*>/gi) || []) {
+    const atr = (nazev) => {
+      const m = tag.match(new RegExp(`\\b${nazev}\\s*=\\s*"([^"]*)"`, 'i')) || tag.match(new RegExp(`\\b${nazev}\\s*=\\s*'([^']*)'`, 'i'));
+      return m ? dekodujEntity(m[1]) : '';
+    };
+    const src = atr('data-src') || atr('src');
+    if (!src || /\/user\/shop\//.test(src)) continue;
+    if (!JE_PLAKAT.test(src) && !JE_PLAKAT.test(atr('alt')) && !JE_PLAKAT.test(atr('title'))) continue;
+    const url = absolutniUrl(src, clanekUrl);
+    if (url && !vysledek.includes(url)) vysledek.push(url);
+  }
+  return vysledek;
+}
+
+// Plakát pro jednu akci: článek s jednou akcí → první plakát v obsahu; článek s víc akcemi →
+// jen obrázek z JSON-LD Event, pokud je to plakát (jinak by se akcím přiřadil cizí plakát).
+export function plakatAkce(ev, html, clanekUrl, pocetAkci = 1) {
+  const zLd = absolutniUrl(obrazek(ev && ev.image), clanekUrl);
+  if (zLd && JE_PLAKAT.test(zLd)) return zLd;
+  if (pocetAkci > 1) return null;
+  return plakatyVClanku(html, clanekUrl)[0] || null;
+}
+
+// Víkendové přehledy „Co se děje o víkendu …“ nemají Event JSON-LD – do kalendáře jdou zvlášť
+// (soubor prehledy.json), aby je nebraly akce pro mapu, piny ani kostru dalšího přehledu.
+const MESICE_URL = ['ledna', 'unora', 'brezna', 'dubna', 'kvetna', 'cervna', 'cervence', 'srpna', 'zari', 'rijna', 'listopadu', 'prosince'];
+export function jePrehledVikendu(url) {
+  try {
+    return /\/co-se-deje-o-vikendu-[^/]+\/?$/.test(new URL(url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+// Termín z adresy: …-18-20-prosince-2026, …-30-rijna-1-listopadu-2026, …-31-12-2026-3-1-2027 apod.
+export function terminPrehledu(url) {
+  const m = /co-se-deje-o-vikendu-([^/]+)/.exec(String(url));
+  if (!m) return null;
+  const tokeny = m[1].split('-');
+  const rok = Number(tokeny.filter((t) => /^\d{4}$/.test(t)).pop());
+  if (!rok) return null;
+  const dny = []; // { den, mesic? }
+  for (const t of tokeny) {
+    if (/^\d{4}$/.test(t)) continue;
+    const mi = MESICE_URL.indexOf(t);
+    if (mi >= 0) { dny.filter((d) => d.mesic == null).forEach((d) => { d.mesic = mi; }); continue; }
+    if (/^\d{1,2}$/.test(t)) {
+      const n = Number(t);
+      dny.push({ den: n });
+    }
+  }
+  if (!dny.length) return null;
+  const posledniMesic = [...dny].reverse().find((d) => d.mesic != null);
+  dny.forEach((d) => { if (d.mesic == null) d.mesic = posledniMesic ? posledniMesic.mesic : null; });
+  const z = dny[0], k = dny[dny.length - 1];
+  if (z.mesic == null || k.mesic == null) return null;
+  const rokZ = z.mesic > k.mesic ? rok - 1 : rok;
+  const iso = (r, mes, den) => `${r}-${String(mes + 1).padStart(2, '0')}-${String(den).padStart(2, '0')}`;
+  const zacatek = iso(rokZ, z.mesic, z.den), konec = iso(rok, k.mesic, k.den);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(zacatek) || konec < zacatek) return null;
+  return { zacatek, konec };
+}
+
+function metaObsah(html, vzor) {
+  for (const tag of String(html || '').match(/<meta\b[^>]*>/gi) || []) {
+    if (!vzor.test(tag)) continue;
+    const m = tag.match(/\bcontent\s*=\s*"([^"]*)"/i) || tag.match(/\bcontent\s*=\s*'([^']*)'/i);
+    if (m) return dekodujEntity(m[1]);
+  }
+  return '';
+}
+
+export function prevedPrehled(url, html) {
+  const termin = terminPrehledu(url);
+  if (!termin) return null;
+  const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(String(html || ''));
+  const nazev = dekodujEntity((h1 ? h1[1] : '').replace(/<[^>]+>/g, ' ')) ||
+    dekodujEntity(metaObsah(html, /\bproperty\s*=\s*["']og:title["']/i)).replace(/\s*\|.*$/, '');
+  return {
+    id: 'prehled-' + createHash('sha1').update(url).digest('hex').slice(0, 10),
+    prehled: true,
+    nazev: nazev || 'Co se děje o víkendu',
+    zacatek: termin.zacatek,
+    konec: termin.konec,
+    url,
+    obrazek: absolutniUrl(ogImage(html), url),
+    popis: metaObsah(html, /\bname\s*=\s*["']description["']/i).slice(0, 300),
+  };
+}
+
+export function prevedEvent(ev, clanekUrl, html, doplnek = {}, pocetAkci = 1) {
   const zacatek = datum(ev.startDate);
   if (!zacatek) return null;
   const konec = datum(ev.endDate) || zacatek;
@@ -399,6 +502,7 @@ export function prevedEvent(ev, clanekUrl, html, doplnek = {}) {
     typy: typyAkce,
     url: clanekUrl,
     obrazek: obrazekAkce(ev, html, clanekUrl),
+    ...((() => { const p = plakatAkce(ev, html, clanekUrl, pocetAkci); return p ? { plakat: p } : {}; })()),
     popis,
     ...(m.geo ? { geo: m.geo } : {}),
     ...(/Cancelled/i.test(stav) ? { zruseno: true } : {}),
@@ -441,13 +545,14 @@ async function main() {
   const bezJsonLd = [];
   const chyby = [];
   const akce = [];
+  const prehledy = [];
 
   await poJednom(clanky, SOUBEZNE, async (url) => {
     let html;
     try {
       html = await stahni(url);
     } catch (chyba) {
-      chyby.push({ url, duvod: chyba.message });
+      chyby.push({ url, duvod: chyba.message, status: chyba.status });
       // Článek se nepodařilo stáhnout – necháme akce z minulého běhu, ať nezmizí kvůli výpadku.
       // Smazaný článek (404/410) ale vyřadíme.
       if (chyba.status !== 404 && chyba.status !== 410) {
@@ -456,9 +561,15 @@ async function main() {
       }
       return;
     }
+    if (jePrehledVikendu(url)) {
+      const p = prevedPrehled(url, html);
+      if (p) { prehledy.push(p); console.log(`✓ ${url} → víkendový přehled`); }
+      else console.log(`${V_GITHUB ? '::warning::' : ''}Víkendový přehled bez rozpoznaného termínu: ${url}`);
+      return;
+    }
     const eventy = vytahniJsonLd(html).flatMap(najdiEventy);
     const prevedene = eventy
-      .map((ev) => prevedEvent(ev, url, html, najdiDoplnek(doplnky, url)))
+      .map((ev) => prevedEvent(ev, url, html, najdiDoplnek(doplnky, url), eventy.length))
       .filter(Boolean);
     if (!prevedene.length) {
       bezJsonLd.push(url);
@@ -499,6 +610,15 @@ async function main() {
     akce: unikatni,
   };
   await writeFile(VYSTUP, JSON.stringify(vystup, null, 1) + '\n');
+  // víkendové přehledy: při výpadku stahování ponechat minulé (ať nezmizí), nové podle termínu
+  const minulePrehledy = (await nactiJson(VYSTUP_PREHLEDU, { prehledy: [] })).prehledy || [];
+  const noveUrl = new Set(prehledy.map((p) => p.url));
+  const chybneUrl = new Set(chyby.filter((c) => c.status !== 404).map((c) => c.url));
+  const vsechnyPrehledy = [...prehledy, ...minulePrehledy.filter((p) => !noveUrl.has(p.url) && chybneUrl.has(p.url))]
+    .sort((a, b) => a.zacatek.localeCompare(b.zacatek));
+  await writeFile(VYSTUP_PREHLEDU, JSON.stringify({ aktualizovano: vystup.aktualizovano, pocet: vsechnyPrehledy.length, prehledy: vsechnyPrehledy }, null, 1) + '\n');
+  console.log(`Uloženo ${vsechnyPrehledy.length} víkendových přehledů do ${path.basename(VYSTUP_PREHLEDU)}.`);
+  console.log(`Akcí s plakátem pořadatele: ${unikatni.filter((a) => a.plakat).length} z ${unikatni.length}.`);
   console.log(`\nUloženo ${unikatni.length} akcí do ${path.relative(process.cwd(), VYSTUP) || VYSTUP}.`);
 
   if (process.env.GITHUB_STEP_SUMMARY) {

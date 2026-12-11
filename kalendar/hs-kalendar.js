@@ -20,7 +20,12 @@
   // ---- NASTAVENÍ ---------------------------------------------------------
   var VYCHOZI_ZAKLAD = 'https://hravestroje.github.io/hravestroje-web/kalendar/';
   var ID_KORENE = 'hs-kalendar';
-  var REKLAMA_KAZDA = 8;      // prázdné místo pro reklamu po každé N-té kartě (atribut data-reklama-kazda, 0 = vypnout)
+  var REKLAMA_KAZDA = 12;     // místo pro reklamu po každé N-té kartě (atribut data-reklama-kazda, 0 = vypnout);
+                              // 11. 12. 2026: 12 = na PC po 4 řadách (~1 800 px), e-shopová dlaždice uprostřed mezi nimi
+  // AdSense do míst pro reklamu (in-article, stejná jednotka jako v článcích). Vloží se jen tam, kde
+  // stránka knihovnu AdSense načítá (hs-ads-load v HTML kódech Shoptetu); data-adsense="0" = nevkládat.
+  var ADSENSE_KLIENT = 'ca-pub-7613649100975149';
+  var ADSENSE_SLOT = '5100816184';
   var MAX_JSONLD = 200;       // nejvýš tolik akcí v JSON-LD
   // ------------------------------------------------------------------------
 
@@ -188,7 +193,7 @@
 
     // Všechny nadcházející akce (bez ohledu na filtry), seřazené jako v kalendáři.
     function jsonLd(akce, ted, nazev, adresaStranky) {
-      var c = L.rozdelAkce(akce, ted);
+      var c = L.rozdelAkce(akce.filter(function (a) { return !a.prehled; }), ted);
       var vse = c.probiha.concat(c.nadchazejici).slice(0, MAX_JSONLD);
       var ld = {
         '@context': 'https://schema.org',
@@ -250,7 +255,10 @@
       var konkretniDen = L.maKonkretniDny(a) && !p.dlouhodoba;
       var typ = L.hlavniTyp(a);
       var url = odkazWebu(a.url, typ, 'clanek', kontext.hostitel);
-      var img = L.obrazekAkce(a);
+      // Oficiální plakát pořadatele má na dlaždici přednost před naší ilustrací (Renča 11. 12. 2026);
+      // plakát bývá na výšku, proto celý (contain) na rozmazaném podkladu z téhož obrázku.
+      var plakat = a.plakat ? L.bezpecnaUrl(a.plakat) : '';
+      var img = plakat || L.obrazekAkce(a);
       var misto = [a.misto, a.obec && (a.misto || '').indexOf(a.obec) < 0 ? a.obec : ''].filter(Boolean).join(', ');
 
       var stitky = [];
@@ -260,13 +268,15 @@
       if (p.dlouhodoba) stitky.push('<li class="hs-kal-obdobi">' + esc(L.stitekOdDo(a, ted)) + '</li>');
       if (p.dalsiDen) stitky.push('<li class="hs-kal-obdobi">další termín ' + esc(L.formatDenKonani(p.dalsiDen, ted)) + '</li>');
       a._typy.forEach(function (t) {
-        stitky.push('<li>' + (t === 'ostatni' ? '' : ikona(t)) + TYPY[t].nazev + '</li>');
+        stitky.push('<li' + (t === 'prehled' ? ' class="hs-kal-stitek-prehled"' : '') + '>' + (t === 'ostatni' ? '' : ikona(t)) + TYPY[t].nazev + '</li>');
       });
       if (a.kraj) stitky.push('<li>' + esc(a.kraj) + '</li>');
 
-      return '<article class="hs-kal-karta' + (a.zruseno ? ' hs-kal-zrusena' : '') + (trida ? ' ' + trida : '') + '"' + (sId ? ' id="' + esc(idKarty(a)) + '"' : '') + '>' +
-        '<div class="hs-kal-karta-obrazek" data-typ="' + typ + '">' +
-          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : zastupny(typ)) +
+      return '<article class="hs-kal-karta' + (a.zruseno ? ' hs-kal-zrusena' : '') + (a.prehled ? ' hs-kal-karta-prehled' : '') + (trida ? ' ' + trida : '') + '"' + (sId ? ' id="' + esc(idKarty(a)) + '"' : '') + '>' +
+        '<div class="hs-kal-karta-obrazek' + (plakat ? ' hs-kal-s-plakatem' : '') + '" data-typ="' + typ + '">' +
+          (plakat ? '<img class="hs-kal-plakat-pozadi" src="' + esc(plakat) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+            '<img class="hs-kal-plakat" src="' + esc(plakat) + '" alt="Plakát: ' + esc(a.nazev) + '" loading="lazy" decoding="async">'
+          : img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : zastupny(typ)) +
           datumBadge(a, p, ted) +
         '</div>' +
         '<div class="hs-kal-karta-telo">' +
@@ -276,12 +286,12 @@
           (misto ? '<p class="hs-kal-misto">' + ikona('misto') + '<span>' + esc(misto) + '</span></p>' : '') +
           (stitky.length ? '<ul class="hs-kal-stitky">' + stitky.join('') + '</ul>' : '') +
           '<div class="hs-kal-karta-akce">' +
-            (url ? '<a class="hs-kal-tlacitko" href="' + esc(url) + '">Více o akci</a>' : '') +
-            '<div class="hs-kal-male-akce">' +
+            (url ? '<a class="hs-kal-tlacitko" href="' + esc(url) + '">' + (a.prehled ? 'Všechny akce víkendu' : 'Více o akci') + '</a>' : '') +
+            (a.prehled ? '' : '<div class="hs-kal-male-akce">' +
               '<button type="button" class="hs-kal-male" data-hs-kal-akce="ics" data-id="' + esc(a.id) + '">' + ikona('kalendar') + '<span>Přidat do kalendáře</span></button>' +
               '<button type="button" class="hs-kal-male" data-hs-kal-akce="sdilet" data-id="' + esc(a.id) + '">' + ikona('sdilet') + '<span>Sdílet</span></button>' +
-            '</div>' +
-            komercniPrvek(a, kontext) +
+            '</div>') +
+            (a.prehled ? '' : komercniPrvek(a, kontext)) +
           '</div>' +
         '</div>' +
       '</article>';
@@ -326,6 +336,9 @@
 
       function produktPo(a, poradi) {
         if (!kazda || poradi % kazda !== 0 || poradi >= celkem + seznam.dlouhodobe.length) return null;
+        // reklama a dlaždice e-shopu nikdy hned za sebou – kde je reklama, produkt se vynechá
+        var rk = kontext.reklamaKazda | 0;
+        if (rk > 0 && poradi % rk === 0 && poradi < celkem) return null;
         var typ = L.hlavniTyp(a);
         var p = L.vyberProdukt(kontext.produkty, typ, a.id || a.nazev, pouziteProdukty);
         if (p) pouziteProdukty[p.url] = true;
@@ -560,6 +573,12 @@
     S + ' .hs-kal-mrizka{display:grid;gap:14px}',
     S + ' .hs-kal-mrizka + .hs-kal-reklama,' + S + ' .hs-kal-reklama + .hs-kal-mrizka{margin-top:14px}',
     S + ' .hs-kal-reklama{display:block;clear:both;width:100%;overflow:hidden;text-align:center}',
+    S + ' .hs-kal-reklama-adsense{margin:18px 0;padding-top:6px;border-top:1px solid #e3e3e3}',
+    S + ' .hs-kal-reklama-stitek{margin:0 0 4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}',
+    S + ' .hs-kal-s-plakatem{overflow:hidden;background:#2f3b33}',
+    S + ' .hs-kal-s-plakatem img.hs-kal-plakat-pozadi{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(14px) brightness(.75);transform:scale(1.05)}',
+    S + ' .hs-kal-s-plakatem img.hs-kal-plakat{position:relative;object-fit:contain}',
+    S + ' .hs-kal-stitek-prehled{font-weight:700}',
     S + ' .hs-kal-karta{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#fff;border-radius:var(--hs-kal-radius);box-shadow:var(--hs-kal-stin);scroll-margin-top:90px}',
     S + ' .hs-kal-karta.hs-kal-zvyraznena{outline:3px solid var(--hs-kal-cihlova);outline-offset:2px}',
     S + ' .hs-kal-karta-obrazek{position:relative;aspect-ratio:16/9;background:var(--hs-kal-zelena-svetla)}',
@@ -1141,12 +1160,36 @@
         udalost.initCustomEvent('hs-kalendar:vykresleno', true, false, { reklamy: reklamy, pocet: vysledek.length });
       }
       koren.dispatchEvent(udalost);
+      vlozAdsense(reklamy);
+    }
+
+    function vlozAdsense(reklamy) {
+      if (!reklamy.length || koren.getAttribute('data-adsense') === '0') return;
+      var knihovna = document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+      if (!knihovna) return;
+      var klient = koren.getAttribute('data-adsense-klient') || ADSENSE_KLIENT;
+      var slot = koren.getAttribute('data-adsense-slot') || ADSENSE_SLOT;
+      reklamy.forEach(function (misto) {
+        if (misto.querySelector('ins.adsbygoogle')) return;
+        misto.classList.add('hs-kal-reklama-adsense');
+        misto.innerHTML = '<p class="hs-kal-reklama-stitek">Reklama</p>' +
+          '<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"' +
+          ' data-ad-client="' + esc(klient) + '" data-ad-slot="' + esc(slot) + '"></ins>';
+        try { (okno.adsbygoogle = okno.adsbygoogle || []).push({}); } catch (e) { /* blokátor reklam apod. */ }
+      });
     }
 
     // Nefunkční obrázek → jednotný zástupný obrázek s ikonou typu
     el.seznam.addEventListener('error', function (e) {
       var img = e.target;
       if (!img || img.tagName !== 'IMG') return;
+      if (img.classList.contains('hs-kal-plakat-pozadi')) { img.remove(); return; }
+      if (img.classList.contains('hs-kal-plakat')) {
+        var ram = img.parentNode;
+        ram.classList.remove('hs-kal-s-plakatem');
+        var poz = ram.querySelector('.hs-kal-plakat-pozadi');
+        if (poz) poz.remove();
+      }
       var obal = img.closest('[data-typ]');
       var typ = obal ? obal.getAttribute('data-typ') : 'ostatni';
       var div = document.createElement('div');
@@ -1324,8 +1367,15 @@
       ]);
     });
 
-    nactiJson(zdrojAkci)
-      .then(function (data) {
+    Promise.all([nactiJson(zdrojAkci), koren.getAttribute('data-prehledy') === '0' ? null : volitelne(zaklad + 'prehledy.json')])
+      .then(function (vysledky) {
+        var data = vysledky[0];
+        var prehledy = vysledky[1] && Array.isArray(vysledky[1].prehledy) ? vysledky[1].prehledy : [];
+        if (prehledy.length) {
+          data = Object.assign({}, data, { akce: (data.akce || []).concat(prehledy.map(function (p) {
+            return Object.assign({}, p, { prehled: true, typy: ['prehled'] });
+          })) });
+        }
         akce = L.pripravAkce(data, dnes());
         podleId = {};
         akce.forEach(function (a) { podleId[a.id] = a; });

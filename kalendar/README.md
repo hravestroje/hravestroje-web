@@ -13,7 +13,7 @@ Navíc oproti samostatné stránce:
   kalendář rovnou s filtry. Ostatní parametry adresy (např. `utm_source` z Facebooku) zůstanou.
 - **Data pro Google (JSON-LD)** – do stránky vloží seznam nadcházejících akcí
   (`ItemList` s `Event`: název, termín, místo, kraj, obrázek, odkaz, zrušeno/přesunuto).
-- **Místo pro reklamu** – po každé 8. kartě prázdný `<div class="hs-kal-reklama"></div>`
+- **Reklama AdSense** – po každé 12. kartě místo `<div class="hs-kal-reklama"></div>`, do kterého skript sám vloží reklamu AdSense (in-article, slot 5100816184), pokud stránka knihovnu AdSense načítá. Dlaždice z e-shopu je mezi reklamami (po 6., 18., 30. kartě) – nikdy hned vedle reklamy
   (nikdy za úplně poslední kartou). Viz [kapitola 3](#3-reklama-adsense).
 - Odkazy na články a produkty na hravestroje.cz se otevírají ve stejném okně a **bez UTM**
   (interní UTM by v Google Analytics přepsaly, odkud návštěvník přišel). Odkazy na partnery
@@ -114,7 +114,24 @@ a zvýrazní ji.
 
 ## 3. Reklama (AdSense)
 
-Po každé 8. kartě je v kalendáři prázdné místo `<div class="hs-kal-reklama"></div>`
+**Od 11. 12. 2026 skript reklamu vkládá sám** (žádný kód v Shoptetu není potřeba): když je na stránce
+načtená knihovna `adsbygoogle.js` (na rubrikách ji načítá skript `hs-ads-load` v HTML kódech), vloží do
+každého místa štítek „Reklama“ a jednotku in-article `ca-pub-7613649100975149` / slot `5100816184`.
+Jiná jednotka: `data-adsense-slot="…"`, vypnutí: `data-adsense="0"`. Rozestup `data-reklama-kazda`
+(výchozí 12). Níže popsaný ruční posluchač události zůstává možný (místo s už vloženou reklamou se přeskočí).
+
+### Plakáty a víkendové přehledy (11. 12. 2026)
+
+- **Plakát pořadatele na dlaždici** – `stahni-akce.mjs` hledá v obsahu článku obrázek s „plakát/plakat/poster“
+  v adrese, altu nebo title (jen mezi H1 a prvním blokem karet jiných článků). U článku s víc akcemi se
+  bere jen plakát z `image` v Event JSON-LD. Uloží se jako `plakat` vedle `obrazek` (og:image zůstává pro
+  JSON-LD, mapu a piny). Na dlaždici se plakát ukáže celý na rozmazaném podkladu. Aby akce plakát měla,
+  stačí ho v článku pojmenovat (`…-plakat-2026.jpg`) nebo mu dát alt „Plakát …“.
+- **Víkendové přehledy** – články `/kalendar-dopravnich-akci/co-se-deje-o-vikendu-…/` nemají Event JSON-LD;
+  skript z adresy vyčte termín a uloží je do `prehledy.json`. Kalendář je ukazuje jen ve „Vše“ a bez
+  filtru kraje (nejsou v `akce.json`, takže je nebere mapa, piny ani kostra dalšího přehledu).
+
+Po každé 12. kartě je v kalendáři místo `<div class="hs-kal-reklama"></div>`
 přes celou šířku (karty kolem něj zůstanou v úplných řadách).
 
 Kalendář se při každé změně filtru **překreslí** a místa pro reklamu vzniknou znovu prázdná.
