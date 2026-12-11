@@ -682,8 +682,8 @@
       S + ' .hs-kal-skupina{grid-column:1!important;grid-row:auto!important}' +
       S + ' .hs-kal-datum-oblast{grid-template-columns:1fr!important}' +
       S + ' .hs-kal-minikal{max-width:none}' +
-      S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"]{grid-template-columns:repeat(3,1fr)}' +
-      S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+      S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"]{grid-template-columns:repeat(3,minmax(0,1fr))}' + S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip{font-size:14px;padding:6px 4px}' +
+      S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}' +
       S + ' .hs-kal-cipy-kraj .hs-kal-cip{justify-content:center;width:100%;padding:4px 6px;font-size:14px}' +
       S + ' [data-hs-kal="cipy-kdy"] .hs-kal-cip{justify-content:center;width:100%;min-height:40px;padding:4px 8px;font-size:15px}' +
       S + ' .hs-kal-tlacitko-hotovo{display:none}' +
