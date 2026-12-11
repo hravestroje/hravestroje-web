@@ -156,6 +156,7 @@
         '.hs-nabidky-karta{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e3e3;border-radius:8px;overflow:hidden}' +
     '.hs-nabidky-obr{display:block;aspect-ratio:16/9;background:#e9efe9}' +
     '.hs-nabidky-obr img{width:100%;height:100%;object-fit:cover;display:block;margin:0}' +
+    '.hs-nabidky-obr img[src*="/sections/images/"]{object-fit:contain;padding:10px;box-sizing:border-box}' +
     '.hs-nabidky-telo{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}' +
     '.hs-nabidky-zdroj{font-size:.75em;color:#6b6b6b;margin-bottom:4px}' +
     '.hs-nabidky-nazev{font-weight:700;line-height:1.3;color:' + ZELENA + ';text-decoration:none}' +
