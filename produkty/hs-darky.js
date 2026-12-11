@@ -27,6 +27,20 @@
   if (/[?&]hs-darky=vypnout/.test(parametry)) return; // pro porovnání se statickým obsahem
   if (!window.JSON || !document.querySelectorAll || ![].forEach) return;
 
+  // Doplňkové styly webu (11. 12. 2026): rozbalovací „Obsah článku“ musí na první pohled vypadat
+  // jako tlačítko, ať čtenáře napadne na něj kliknout. (HTML kódy Shoptetu jsou u limitu znaků.)
+  (function stylObsahu() {
+    if (document.getElementById('hs-obsah-styl')) return;
+    var st = document.createElement('style');
+    st.id = 'hs-obsah-styl';
+    st.textContent =
+      'details.hs-obsah>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}' +
+      'details.hs-obsah>summary::-webkit-details-marker{display:none}' +
+      'details.hs-obsah>summary::after{content:"Zobrazit \\25BE";flex:0 0 auto;padding:5px 14px;font-size:.9em;font-weight:700;color:#fff;background:#1f6f3d;border-radius:999px;white-space:nowrap}' +
+      'details.hs-obsah[open]>summary::after{content:"Skrýt \\25B4";color:#1f6f3d;background:#e6f1ea}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
   function adresaDat() {
     if (typeof window.HS_DARKY_DATA === 'string') return window.HS_DARKY_DATA;
     if (NASTAVENI.data) return NASTAVENI.data;
