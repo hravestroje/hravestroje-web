@@ -656,6 +656,15 @@
     S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip-pocet{font-size:13px}',
     S + ' .hs-kal-popisek{font-size:18px}',
     S + ' .hs-kal-cipy-kraj .hs-kal-cip{min-height:40px;padding:4px 12px;font-size:15px}',
+    // Sbalitelné skupiny Kdy? a Kde? (Renča 11. 12.: ať to není tak dlouhé)
+    S + ' .hs-kal-sbal{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:10px 14px;font:inherit;color:var(--hs-kal-text);text-align:left;background:#fff;border:2px solid var(--hs-kal-okraj);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    S + ' .hs-kal-sbal:hover{border-color:var(--hs-kal-zelena)}',
+    S + ' .hs-kal-sbal .hs-kal-popisek{margin:0}',
+    S + ' .hs-kal-sbal-hodnota{margin-left:auto;font-weight:700;color:var(--hs-kal-zelena);text-align:right}',
+    S + ' .hs-kal-sbal-sipka::after{content:"\\25BE";font-size:18px;color:var(--hs-kal-zelena)}',
+    S + ' .hs-kal-sbal[aria-expanded="true"] .hs-kal-sbal-sipka::after{content:"\\25B4"}',
+    S + ' .hs-kal-sbal-obsah{padding-top:10px}',
+    S + ' .hs-kal-panel > .hs-kal-skupina,' + S + ' .hs-kal-sbal-obsah,' + S + ' .hs-kal-cipy{min-width:0;max-width:100%}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(1){order:1}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(3){order:2}',
     S + ' .hs-kal-panel > .hs-kal-skupina:nth-child(2){order:3}',
@@ -669,6 +678,7 @@
       S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip{flex:0 0 96px;scroll-snap-align:start}' +
       S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}' +
       S + ' .hs-kal-minikal{display:none}' +
+      S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"],' + S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:28px}' +
       S + ' .hs-kal-tlacitko-hotovo{position:sticky;bottom:10px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '}',
     // PC: filtry vlevo (sloupec 320 px, drží se při posouvání), akce vpravo
@@ -710,7 +720,10 @@
             '<div class="hs-kal-cipy" role="group" aria-labelledby="hs-kal-popisek-typ" data-hs-kal="cipy-typ"></div>' +
           '</div>' +
           '<div class="hs-kal-skupina">' +
-            '<p class="hs-kal-popisek" id="hs-kal-popisek-kdy">Kdy?</p>' +
+            '<button type="button" class="hs-kal-sbal" data-hs-kal="sbal-kdy" aria-expanded="false" aria-controls="hs-kal-obsah-kdy">' +
+              '<span class="hs-kal-popisek" id="hs-kal-popisek-kdy">Kdy?</span>' +
+              '<span class="hs-kal-sbal-hodnota" data-hs-kal="hodnota-kdy"></span><span class="hs-kal-sbal-sipka" aria-hidden="true"></span></button>' +
+            '<div class="hs-kal-sbal-obsah" id="hs-kal-obsah-kdy" data-hs-kal="obsah-kdy" hidden>' +
             '<div class="hs-kal-cipy" role="group" aria-labelledby="hs-kal-popisek-kdy" data-hs-kal="cipy-kdy"></div>' +
             '<div class="hs-kal-datum-oblast">' +
               '<div class="hs-kal-radek-datum">' +
@@ -722,10 +735,15 @@
               '</div>' +
               '<div class="hs-kal-minikal" data-hs-kal="minikal" aria-label="Náhled měsíce"></div>' +
             '</div>' +
+            '</div>' +
           '</div>' +
           '<div class="hs-kal-skupina">' +
-            '<p class="hs-kal-popisek" id="hs-kal-popisek-kraj">Kde?</p>' +
+            '<button type="button" class="hs-kal-sbal" data-hs-kal="sbal-kraj" aria-expanded="false" aria-controls="hs-kal-obsah-kraj">' +
+              '<span class="hs-kal-popisek" id="hs-kal-popisek-kraj">Kde?</span>' +
+              '<span class="hs-kal-sbal-hodnota" data-hs-kal="hodnota-kraj"></span><span class="hs-kal-sbal-sipka" aria-hidden="true"></span></button>' +
+            '<div class="hs-kal-sbal-obsah" id="hs-kal-obsah-kraj" data-hs-kal="obsah-kraj" hidden>' +
             '<div class="hs-kal-cipy hs-kal-cipy-kraj" role="group" aria-labelledby="hs-kal-popisek-kraj" data-hs-kal="cipy-kraj"></div>' +
+            '</div>' +
             '<select data-hs-kal="kraj" hidden aria-hidden="true" tabindex="-1"><option value="">Všechny kraje</option></select>' +
           '</div>' +
           '<button type="button" class="hs-kal-tlacitko hs-kal-tlacitko-hotovo" data-hs-kal="hotovo">Zobrazit akce</button>' +
@@ -805,7 +823,8 @@
       panel: prvek('panel'), pocetFiltru: prvek('pocet-filtru'), hotovo: prvek('hotovo'), seznam: prvek('seznam'),
       pocet: prvek('pocet'), zrusit: prvek('zrusit'), aktualizace: prvek('aktualizace'), partnerske: prvek('partnerske'),
       oznameni: prvek('oznameni'), souhrn: prvek('souhrn'), pocetPozn: prvek('pocet-pozn'), vybrano: prvek('vybrano'),
-      mimo: prvek('mimo'), minikal: prvek('minikal'), cipyKraj: prvek('cipy-kraj')
+      mimo: prvek('mimo'), minikal: prvek('minikal'), cipyKraj: prvek('cipy-kraj'),
+      sbalKdy: prvek('sbal-kdy'), sbalKraj: prvek('sbal-kraj'), hodnotaKdy: prvek('hodnota-kdy'), hodnotaKraj: prvek('hodnota-kraj')
     };
 
     // „Dnes“ jde pro test přepsat: data-dnes="2026-12-01" nebo ?hs-kal-dnes=2026-12-01
@@ -897,6 +916,10 @@
         var aktivni = k === 'vlastni' ? vlastni : k === '' ? !L.filtrujeSeDatem(stav) && !vlastni : k === stav.kdy;
         b.setAttribute('aria-pressed', String(aktivni));
       });
+      var vybranyKdy = el.cipyKdy.querySelector('[aria-pressed="true"]');
+      el.hodnotaKdy.textContent = stav.mesic && el.mesic.selectedIndex > 0 ? el.mesic.options[el.mesic.selectedIndex].text
+        : vybranyKdy ? (vybranyKdy.firstChild && vybranyKdy.firstChild.nodeType === 3 ? vybranyKdy.firstChild.nodeValue : vybranyKdy.textContent).replace(/\(\d+\)/, '').trim() : 'Kdykoli';
+      el.hodnotaKraj.textContent = stav.kraj ? stav.kraj.replace(/^Hlavní město /, '').replace(/^Kraj /, '').replace(/ kraj$/, '') : 'Celá ČR';
       var n = pocetAktivnich();
       el.pocetFiltru.hidden = !n;
       el.pocetFiltru.textContent = n;
@@ -1208,6 +1231,13 @@
       el.souhrn.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     el.kraj.addEventListener('change', function () { stav.kraj = el.kraj.value; zmena(); });
+    [[el.sbalKdy, 'obsah-kdy'], [el.sbalKraj, 'obsah-kraj']].forEach(function (x) {
+      x[0].addEventListener('click', function () {
+        var otevrit = x[0].getAttribute('aria-expanded') !== 'true';
+        x[0].setAttribute('aria-expanded', String(otevrit));
+        prvek(x[1]).hidden = !otevrit;
+      });
+    });
     el.cipyKraj.addEventListener('click', function (e) {
       var b = e.target.closest('[data-kraj-cip]');
       if (!b) return;

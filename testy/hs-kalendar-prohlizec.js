@@ -137,8 +137,10 @@ const STYL_SABLONY = () => {
       if (snimky) await page.locator('#hs-kalendar').screenshot({ path: path.join(snimky, `hs-kalendar-${nazev}-cely.png`) });
 
       // 2) klik na filtr → adresa ?kdy=…, cizí parametr zůstane
-      // filtry jsou vidět hned i v mobilu (žádné rozbalování, schváleno 11. 12. 2026)
-      ok(await page.isVisible('[data-hs-kal="panel"] [data-kdy="vikend"]'), `${nazev}: filtry mají být vidět hned`);
+      // Kdy? a Kde? jsou sbalené (Renča 11. 12. 2026) – po kliknutí na nadpis se otevřou
+      ok(!(await page.isVisible('[data-kdy="vikend"]')), `${nazev}: Kdy má být sbalené`);
+      await page.click('[data-hs-kal="sbal-kdy"]');
+      ok(await page.isVisible('[data-hs-kal="panel"] [data-kdy="vikend"]'), `${nazev}: po rozbalení má být Kdy vidět`);
       await page.click('[data-kdy="vikend"]');
       await page.waitForTimeout(100);
       const url1 = new URL(page.url());
@@ -146,6 +148,8 @@ const STYL_SABLONY = () => {
       const nV = ocekavanyPocet('?kdy=vikend');
       const karetV = await page.locator('#hs-kalendar article.hs-kal-karta').count();
       ok(karetV === nV, `${nazev}: víkend – čekám ${nV}, je ${karetV}`);
+      await page.click('[data-hs-kal="sbal-kdy"]');
+      await page.click('[data-hs-kal="sbal-kraj"]');
       await page.click('[data-kraj-cip="Zlínský kraj"]');
       const url2 = new URL(page.url());
       ok(url2.searchParams.get('kraj') === 'Zlínský kraj' && url2.searchParams.get('kdy') === 'vikend', `${nazev}: adresa po kraji ${page.url()}`);

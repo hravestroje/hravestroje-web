@@ -253,6 +253,7 @@ async function testVlozeni(browser, nazevZarizeni, zarizeni, port) {
   ok(!info.sirka, 'vodorovné posouvání');
   if (snimky) await page.screenshot({ path: path.join(snimky, `hs-kalendar-kraj-${nazevZarizeni}.png`) });
   // „Všechny kraje“ → v adrese kraj= (po obnovení zůstane), Zrušit filtry → zpět na předvolbu
+  await page.click('[data-hs-kal="sbal-kraj"]');
   await page.click('[data-kraj-cip=""]');
   let po = await page.evaluate(() => ({ adresa: location.search, karty: document.querySelectorAll('#hs-kalendar article').length,
     zrusit: document.querySelector('[data-hs-kal="zrusit"]').hidden }));
