@@ -172,6 +172,7 @@
     function eventLd(a) {
       var url = L.bezpecnaUrl(a.url);
       var img = L.obrazekAkce(a);
+      var plakatLd = a.plakat ? L.bezpecnaUrl(a.plakat) : '';
       var adresa = { '@type': 'PostalAddress', addressCountry: 'CZ' };
       if (a.obec || a.adresa) adresa.addressLocality = a.obec || a.adresa;
       if (a.kraj) adresa.addressRegion = a.kraj;
@@ -186,7 +187,7 @@
         location: { '@type': 'Place', name: String(a.misto || a.obec || a.adresa || a.kraj || 'Česká republika'), address: adresa }
       };
       if (a.popis) ev.description = String(a.popis);
-      if (img) ev.image = [img];
+      if (img) ev.image = plakatLd && plakatLd !== img ? [img, plakatLd] : [img]; // náš obrázek první (Discover, sítě), plakát jako další
       if (url) ev.url = url;
       return ev;
     }
