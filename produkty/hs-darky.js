@@ -404,7 +404,51 @@
     });
   }
 
+  // Tipy na výlet (reklama) – blok hs-nabidky.js se sám vloží do článků v rubrikách výletů a akcí
+  // (Renča 11. 12. 2026: „určitě dát“). Kraj z boxu Akce v okolí, jinak z textu „v kostce“.
+  // Místo: před Ubytování, jinak před Časté otázky, jinak před Tipy na dárky / Sledujte nás.
+  // Když pro kraj a typ nic není, hs-nabidky.js blok skryje – v článku nezůstane prázdné místo.
+  var KRAJE_TIPY = ['Hlavní město Praha', 'Středočeský kraj', 'Jihočeský kraj', 'Plzeňský kraj', 'Karlovarský kraj',
+    'Ústecký kraj', 'Liberecký kraj', 'Královéhradecký kraj', 'Pardubický kraj', 'Kraj Vysočina', 'Jihomoravský kraj',
+    'Olomoucký kraj', 'Zlínský kraj', 'Moravskoslezský kraj'];
+  function tipyNaVylet() {
+    var b = document.body;
+    if (!b || !/\btype-post\b/.test(b.className)) return;
+    if (!/\bin-(kalendar-dopravnich-akci|kam-s-detmi-za-vlaky-traktory-a-dalsimi-stroji)\b/.test(b.className)) return;
+    if (document.querySelector('div.hs-nabidky')) return;
+    var h2 = [].slice.call(document.querySelectorAll('main h2'));
+    if (h2.length < 2) return;
+    function najdi(re) { for (var i = 1; i < h2.length; i++) if (re.test(h2[i].textContent)) return h2[i]; return null; }
+    var pred = najdi(/Ubytov/i) || najdi(/Časté otázky|Často se ptáte/i) || najdi(/Tipy na dárky|Sledujte nás/i);
+    var kraj = '';
+    var okoli = document.querySelector('.hs-akce-v-okoli[data-kraj]');
+    if (okoli) kraj = okoli.getAttribute('data-kraj');
+    if (!kraj) {
+      var t = '', el = h2[0].nextElementSibling, n = 0;
+      while (el && el.tagName !== 'H2' && n++ < 6) { t += ' ' + el.textContent; el = el.nextElementSibling; }
+      var nalezene = KRAJE_TIPY.filter(function (k) { return t.indexOf(k) >= 0 || (k === 'Hlavní město Praha' && /\bPraha\b/.test(t) && t.indexOf(' kraj') < 0); });
+      if (nalezene.length === 1) kraj = nalezene[0]; // víc krajů = přehledový článek → jen celostátní nabídky
+    }
+    var titulek = (document.querySelector('h1') || {}).textContent || '';
+    var typ = /traktor|zemědělsk|orba|dožínk/i.test(titulek) ? 'traktory'
+      : /letad|letec|letišt|balón|vrtulník/i.test(titulek) ? 'letadla'
+      : /\blod|parník|plavb|přívoz/i.test(titulek) ? 'lode'
+      : /\baut|veterán|autobus|tramvaj|trolejbus|kamion|truck|bagr|hasič/i.test(titulek) ? 'auta' : 'vlaky';
+    var box = document.createElement('div');
+    box.className = 'hs-nabidky';
+    if (kraj) box.setAttribute('data-kraj', kraj);
+    box.setAttribute('data-typ', typ);
+    box.setAttribute('data-pocet', '4');
+    if (pred) pred.parentNode.insertBefore(box, pred);
+    else h2[h2.length - 1].parentNode.appendChild(box);
+    var sc = document.createElement('script');
+    sc.src = 'https://hravestroje.github.io/hravestroje-web/nabidky/hs-nabidky.js';
+    sc.defer = true;
+    document.body.appendChild(sc);
+  }
+
   function start() {
+    try { tipyNaVylet(); } catch (e) { /* bez tipů */ }
     try { obalMrizky(); } catch (e) { /* bez obalení zůstane statická mřížka */ }
     var boxy = document.querySelectorAll('div.hs-darky');
     if (!boxy.length) return;
