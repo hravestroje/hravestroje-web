@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-12T07:32:26.036Z",
+ "aktualizovano": "2026-12-12T15:41:26.391Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 261,
+ "pocet": 267,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -3294,6 +3294,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/predvanocni-kolejiste-nazivo-praha-4/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/predvanocni-kolejiste-nazivo-praha-4-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/predvanocni-kolejiste-nazivo-praha-4.jpg",
    "popis": "Vánoční provoz velkého klubového kolejiště KŽM Praha 4, děti si vyzkouší řízení vlaků. Vstup jen s rezervací."
   },
   {
@@ -3360,6 +3361,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/adventni-drazdany-vlak-z-prahy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/adventni-drazdany-vlak-z-prahy-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/adventni-drazdany-vlak-praha.jpg",
    "popis": "Zvláštní vlak z Prahy na adventní trhy do Drážďan s lokomotivou Siemens Vectron."
   },
   {
@@ -3460,7 +3462,26 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-setkani-na-uzkokolejce-jindrichuv-hradec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-setkani-na-uzkokolejce-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-setkani-na-uzkokolejce-jindrichuv-hradec-plakat-2026.jpg",
    "popis": "Adventní odpoledne na nádraží úzkokolejky v Jindřichově Hradci: andělé ve vyzdobeném vagonu, dopis Ježíškovi, koledy, sbor ZŠ a MŠ Lomnice nad Lužnicí a Saxy Kvartet. Bez jízdy vlakem."
+  },
+  {
+   "id": "63d89b8bc626",
+   "nazev": "Vánočním vlakem na představení",
+   "zacatek": "2026-12-19T15:28:00+01:00",
+   "konec": "2026-12-19T18:33:00+01:00",
+   "misto": "Železniční stanice Třemešná ve Slezsku",
+   "adresa": "Třemešná",
+   "obec": "Třemešná",
+   "kraj": "Moravskoslezský kraj",
+   "typy": [
+    "vlaky",
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocnim-vlakem-na-predstaveni-osoblaha/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocnim-vlakem-na-predstaveni-osoblaha-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocnim-vlakem-na-predstaveni-osoblaha-plakat-2026.jpg",
+   "popis": "Vánočním vlakem na představení po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: vystoupení dětí ve vánočním kamionu, Vánoční příběh tří Santů, něco na zahřátí."
   },
   {
    "id": "356c28caf8a6",
@@ -3545,10 +3566,10 @@
    "popis": "Zvláštní vánoční vlaky mezi Otrokovicemi, Zlínem a Vizovicemi."
   },
   {
-   "id": "f9bfbb9d9d59",
+   "id": "1ca43bcf0912",
    "nazev": "Zimní poježdění na Zlínce",
-   "zacatek": "2026-12-27T07:00:00+01:00",
-   "konec": "2026-12-27T19:00:00+01:00",
+   "zacatek": "2026-12-27T07:55:00+01:00",
+   "konec": "2026-12-27T21:33:00+01:00",
    "misto": "Trať Otrokovice – Zlín – Vizovice",
    "adresa": "Otrokovice",
    "obec": "Otrokovice",
@@ -3558,6 +3579,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-pojezdeni-na-zlince/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-1019.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-pojezdeni-na-zlince-2026.jpg",
    "popis": "Zvláštní vlaky s historickými motorovými vozy Hurvínek a Osmsetdesítka s vánoční výzdobou mezi Otrokovicemi, Zlínem a Vizovicemi."
   },
   {
@@ -3631,6 +3653,23 @@
    }
   },
   {
+   "id": "92f8d58afb99",
+   "nazev": "Vánoční vlaky na Jemnické dráze",
+   "zacatek": "2026-12-27T10:00:00+01:00",
+   "konec": "2026-12-27T10:00:00+01:00",
+   "misto": "Železniční stanice Jemnice",
+   "adresa": "Jemnice",
+   "obec": "Jemnice",
+   "kraj": "Kraj Vysočina",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vlaky-jemnicka-draha/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlaky-jemnicka-draha.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/vanocni-vlaky-jemnicka-draha-plakat-2026.jpg",
+   "popis": "Vánoční vlaky na Jemnické dráze mezi Jemnicí a Moravskými Budějovicemi, otevřené Muzeum Jemnické dráhy s koledami, svařákem a horkým čajem."
+  },
+  {
    "id": "6aac32ee5fb1",
    "nazev": "Zimní modelářská výstava 2026 Hořice",
    "zacatek": "2026-12-27T10:00:00+01:00",
@@ -3662,6 +3701,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizda-posazavsky-pacifik/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-posazavsky-pacifik-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocni-jizda-posazavim.jpg",
    "popis": "Vánoční jízda zvláštního rychlíku s lokomotivou 749.107 Bardotka z Prahy údolím Sázavy do Světlé nad Sázavou a zpět přes Kolín."
   },
   {
@@ -3678,6 +3718,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-pecky-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-368.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-pecky-plakat-2026.jpg",
    "popis": "Výstava modelových kolejišť v provozu ve velikostech 0, H0, TT, N a Z, hrací zóna s dřevěnými vláčky, prodejna a občerstvení.",
    "geo": {
     "lat": 50.08893,
@@ -3767,6 +3808,22 @@
    "popis": "Výletní rychlík Valenta Rail s motorovým vozem 854 Hydra z Prahy přes Mladou Boleslav na Jedlovou v Lužických horách a zpět."
   },
   {
+   "id": "5db0b97e4e59",
+   "nazev": "Novoroční jízda Mladějov",
+   "zacatek": "2027-01-01T12:00:00+01:00",
+   "konec": "2027-01-01T15:00:00+01:00",
+   "misto": "Úzkorozchodné nádraží Mladějov na Moravě",
+   "adresa": "Mladějov na Moravě",
+   "obec": "Mladějov na Moravě",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prazdninovy-parni-provoz-mladejov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mladejovska-uzkokolejka-parni-vlak.jpg",
+   "popis": ""
+  },
+  {
    "id": "6e6dbbc4a390",
    "nazev": "Novoroční jízda Mladějovské průmyslové dráhy",
    "zacatek": "2027-01-01T12:00:00+01:00",
@@ -3847,6 +3904,39 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-a-kolejist-zbiroh-sdileni.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat.jpg",
    "popis": "Modelová kolejiště H0e, H0 a G, modely TT a z papíru, hrací koutek s 3D vláčky, malý strojvedoucí. Vstupné dobrovolné."
+  },
+  {
+   "id": "92722f0a3564",
+   "nazev": "Chemnitzer Modelltage (Chemnitzer Modell- und Spieletage 2027)",
+   "zacatek": "2027-01-30T10:00:00+01:00",
+   "konec": "2027-01-31T17:00:00+01:00",
+   "misto": "Messe Chemnitz",
+   "adresa": "Chemnitz",
+   "obec": "Chemnitz",
+   "kraj": null,
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/chemnitzer-modell-und-spieletage/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/chemnitzer-modelltage-scena.jpg",
+   "popis": "Výstava modelů a modelových drah Chemnitzer Modelltage se souběžnými Chemnitzer Spieletage v Messe Chemnitz, 30.–31. 1. 2027. Sobota 10–18 h, neděle 10–17 h, děti do 6 let zdarma."
+  },
+  {
+   "id": "2c669e5fdfa7",
+   "nazev": "21. Erlebnis Modellbahn",
+   "zacatek": "2027-02-05T10:00:00+01:00",
+   "konec": "2027-02-07T18:00:00+01:00",
+   "misto": "Messe Dresden",
+   "adresa": "Messering 6, 01067 Dresden",
+   "obec": "Dresden",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/erlebnis-modellbahn-drazdany/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/erlebnis-modellbahn-dresden-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/erlebnis-modellbahn-drazdany-plakat-2027.jpg",
+   "popis": "Výstava modelové železnice v Messe Dresden, 5.–7. 2. 2027, denně 10–18 h. Dospělí 14 €, děti 4–15 let 6 €, rodiny 30 €, jen hotově."
   },
   {
    "id": "06bf50e87499",
@@ -4043,6 +4133,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/aviaticka-pout-hradec-kralove/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-659.jpg",
    "popis": "35. ročník letecké akce Aviatická pouť na letišti Hradec Králové."
+  },
+  {
+   "id": "f65fb43434e8",
+   "nazev": "Sraz přátel značky Jawa v Ledcích 2027",
+   "zacatek": "2027-06-12",
+   "konec": "2027-06-12",
+   "misto": "Ledce u Hradce Králové",
+   "adresa": "Ledce",
+   "obec": "Ledce",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-pratel-znacky-jawa-ledce/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-pratel-znacky-jawa-ledce-scena.jpg",
+   "popis": "Sraz přátel značky Jawa v Ledcích u Hradce Králové, v rodišti zakladatele značky Jawa Františka Janečka. Termín 12. 6. 2027 uvádí pořadatel na úvodní stránce knnledce.cz, další podrobnosti zatím nezveřejnil."
   },
   {
    "id": "d71b7f823b5f",
@@ -4283,6 +4389,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteran-tour-pivovar-rohozec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteran-tour-pivovar-rohozec-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/veteran-tour-pivovar-rohozec.jpg",
    "popis": "VI. ročník pohodové orientační jízdy historických vozidel po Turnovsku a Českém ráji, start a cíl v Pivovaru Rohozec."
   },
   {
