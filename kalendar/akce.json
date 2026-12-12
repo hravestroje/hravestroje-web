@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-11T16:34:27.334Z",
+ "aktualizovano": "2026-12-12T07:32:26.036Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 260,
+ "pocet": 261,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -65,6 +65,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce/oslava-nadrazi-martinice-krkonose-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/martinice-nadrazi-a-kolejiste.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/kalendar-dopravnich-akci-2026/vlaky/6-7-6/oslava-nadrazi-martinice.jpg",
    "popis": "Oslava 10 let památkové ochrany nádraží: historický parní vlak do Rokytnice nad Jizerou, koncerty na peróně a živé obrazy."
   },
   {
@@ -131,6 +132,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/festival-parnich-lokomotiv-benesov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/festival-parnich-lokomotiv-benesov-2026.png",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/festival-parnich-lokomotiv-benesov-parni-lokomotiva.jpg",
    "popis": "Sedmý ročník festivalu v depu Benešov: parní lokomotivy, přes čtyřicet zvláštních vlaků, točna, malodráha a kinovůz s pohádkami."
   },
   {
@@ -148,6 +150,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/150-let-kraslicke-drahy-sokolov-kraslice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/150-let-kraslicke-drahy-plakat-poradatele.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/150-let-kraslicke-drahy-plakat-poradatele.jpg",
    "popis": "Oslava 150 let trati Sokolov – Kraslice: dva páry zvláštních vlaků, motorové vlaky z Adorfu, přehlídka drážních vozidel, historický autobus Škoda RTO a komentované prohlídky hradu Hartenberg."
   },
   {
@@ -180,6 +183,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podzimni-prace-muzeum-zemedelskych-stroju-hostice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podzimni-prace-hostice-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/podzimni-prace-hostice-plakat-2026.jpg",
    "popis": "Ukázky podzimních polních prací: vyorávka brambor, sklizeň řepy a kukuřice, orba koňmi a traktory a výmlat mlátičkou."
   },
   {
@@ -212,6 +216,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/hornicke-slavnosti-zastavka-vlacky-zbysov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hornicke-slavnosti-zastavka-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/hornicke-slavnosti-zastavka-plakat-2026.jpg",
    "popis": "Hornické slavnosti s programem pro rodiny a jízdami historických vláčků Zbýšov – Babice u Rosic – Zastávka u Brna."
   },
   {
@@ -228,6 +233,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ploutvobrani-muzeum-americkych-veteranu-jk-classics-luzna/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ploutvobrani-jk-classics-luzna-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/ploutvobrani-jk-classics-luzna-plakat-2026.jpg",
    "popis": "Podzimní setkání veteránů v Muzeu amerických veteránů JK CLASSICS v Lužné u Rakovníka s programem pro rodiny."
   },
   {
@@ -277,6 +283,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/140-let-trati-velke-mezirici-studenec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/140-let-trati-velke-mezirici-studenec-plakat-2026-1.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/140-let-trati-velke-mezirici-studenec-plakat-2026-1.jpg",
    "popis": ""
   },
   {
@@ -341,6 +348,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/130-let-jemnicke-drahy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/130-let-jemnicke-drahy-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/130-let-jemnicke-drahy-plakat-2026.jpg",
    "popis": ""
   },
   {
@@ -357,6 +365,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/repankovy-slavnosti-kolinska-reparska-drazka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/repankovy-slavnosti-kolinska-reparska-drazka-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/repankovy-slavnosti-kolinska-reparska-drazka-plakat-2026.jpg",
    "popis": "Víkend s parním provozem, přepadením vlaku kovboji, řepánky a dětským parkem v Býchorech."
   },
   {
@@ -457,6 +466,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/svet-malych-vlacku-cernosice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/svet-malych-vlacku-cernosice-plakat.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/svet-malych-vlacku-cernosice-plakat.jpg",
    "popis": "Modelové kolejiště H0, papírové modely lokomotiv a komiksy o trati 171 v černošické knihovně."
   },
   {
@@ -489,6 +499,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podorlicka-parni-sobota-letohrad/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podorlicka-parni-sobota-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podorlicka-parni-sobota-plakat-2026.jpg",
    "popis": "Celodenní setkání dvanácti historických lokomotiv v železničním depu Letohrad, jízdy parních vlaků po podorlických tratích, přehlídka lokomotiv ve 12:00, jízdy pákovou drezínou a historický jídelní vůz Ringhoffer."
   },
   {
@@ -505,6 +516,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/regionalni-den-zeleznice-bohumin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/regionalni-den-zeleznice-bohumin-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/regionalni-den-zeleznice-bohumin-2026-plakat.jpg",
    "popis": ""
   },
   {
@@ -553,6 +565,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/pardubice-historicke-motoraky-trolejbusy-na-konicky-motorackem/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/pardubice-motoracky-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/pardubice-motoracky-plakat.jpg",
    "popis": "Zvláštní historické motorové vlaky Pardubice centrum – Rosice nad Labem a okružní jízdy historických trolejbusů 10. 10. 2026, jízdy Na koníčky motoráčkem na závodiště 11. 10. 2026."
   },
   {
@@ -569,6 +582,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/modelarska-vystava-ohnistany/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/modelarska-vystava-ohnistany-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/modelarska-vystava-ohnistany-2026-plakat.jpg",
    "popis": "Modelová železnice, RC modely, 3D tisk, papírové modely, retro hračky a LEGO městečko."
   },
   {
@@ -585,6 +599,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rajnochovicka-lesni-zeleznice-pojezdeni/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rajnochovice-podzimni-pojezdeni-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rajnochovice-podzimni-pojezdeni-2026-plakat.jpg",
    "popis": "Jízdy historickým úzkorozchodným vláčkem kolem pasoucích se koníků, Stezka poznání, fotokoutek a dětské hřiště v Rajnochovicích."
   },
   {
@@ -601,6 +616,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/traktoriada-zlate-ceske-rucicky-caslav/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/traktoriada-caslav-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/traktoriada-caslav-plakat.jpg",
    "popis": "Přehlídka traktorů domácí výroby, spanilá jízda, soutěže a program pro děti v Národním zemědělském muzeu Čáslav."
   },
   {
@@ -633,6 +649,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnim-vlakem-z-krnova-do-glucholaz/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parni-vlak-krnov-glucholazy-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parni-vlak-krnov-glucholazy-plakat.jpg",
    "popis": "Jízda historického parního vlaku Českých drah po přeshraniční trati z Krnova do polských Głuchołaz a zpět, s doprovodným programem na nádraží v Głuchołazech."
   },
   {
@@ -665,6 +682,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zazijte-skanzen-v-noci-solvayovy-lomy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zazijte-skanzen-v-noci-solvayovy-lomy-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zazijte-skanzen-v-noci-solvayovy-lomy-2026-plakat-web.jpg",
    "popis": "Noční jízdy parní lokomotivy Bronhilda a noční prohlídky muzea a štoly."
   },
   {
@@ -681,6 +699,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/regionalni-den-zeleznice-liberec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/regionalni-den-zeleznice-liberec-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/regionalni-den-zeleznice-liberec-2026-plakat.jpg",
    "popis": "Parní a motorové zvláštní vlaky, výstava vozidel, modelové kolejiště a jízdy do depa."
   },
   {
@@ -697,6 +716,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vlakem-na-vylov-hradeckeho-rybnika-tovacov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vlakem-na-vylov-tovacov-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vlakem-na-vylov-tovacov-2026-plakat.jpg",
    "popis": "Zvláštní vlaky Kroměřížské dráhy s Brejlovcem a Osmsetdesítkou na slavnostní výlov Hradeckého rybníka."
   },
   {
@@ -713,6 +733,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/libebona-vystava-modelu-libeznice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/libebona-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/libebona-2026-plakat.jpg",
    "popis": "Výstava železničních modelů, RC modelů a 3D tisku s dětským koutkem a jízdami na zahradní železnici."
   },
   {
@@ -745,6 +766,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-modelove-zeleznice-ceska-skalice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-vlacku-ceska-skalice-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-vlacku-ceska-skalice-plakat.jpg",
    "popis": "18. ročník výstavy modelové železnice: domácí kolejiště, práce dětského kroužku, papírové a plastikové modely, hrací stolky pro děti."
   },
   {
@@ -761,6 +783,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-putovani-sternberskou-historii/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/posazavsky-pacifik-sternberk-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/posazavsky-pacifik-sternberk-2026-plakat.jpg",
    "popis": "Zvláštní motorový rychlík s lokomotivou T 478 z Benešova do Kácova, zastávka pod hradem Český Šternberk."
   },
   {
@@ -793,6 +816,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vlaky-vlacky-modely-ostrava/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vlaky-vlacky-modely-ostrava-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vlaky-vlacky-modely-ostrava-2026-plakat.jpg",
    "popis": "Výstava modelové železnice se segmentovým kolejištěm H0, úzkokolejkou H0e a herní zónou pro děti."
   },
   {
@@ -825,6 +849,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podzimni-nechalovska-traktoriada/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/nechalovska-traktoriada-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/nechalovska-traktoriada-2026.jpg",
    "popis": "Závody malotraktorů s pohonem jedné či obou náprav a traktorů tovární výroby na trati v Důni u Nechálova.",
    "geo": {
     "lat": 50.6124478,
@@ -845,6 +870,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/charitativni-jizda-svestkovou-drahou/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/charitativni-jizda-svestkova-draha-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/charitativni-jizda-svestkova-draha-2026-plakat.jpg",
    "popis": "Charitativní jízda po Švestkové dráze s návštěvou pálírny AŽD v Libčevsi, výtěžek pro útulek AniDef."
   },
   {
@@ -909,6 +935,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zvlastni-vlak-trutnov-zacler-28-rijna/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vlakem-pod-rychory-28-rijna-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vlakem-pod-rychory-28-rijna-2026.jpg",
    "popis": "Zvláštní vlaky Kolej-klubu Trutnov – Královec – Žacléř a zpět ve státní svátek 28. října 2026."
   },
   {
@@ -925,6 +952,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/halloween-na-zubacce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/halloween-na-zubacce-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/halloween-na-zubacce-2026.jpg",
    "popis": "Jízdy s ozubnicovou lokomotivou se strašidelným vozem, halloweenská výzdoba, promítání pohádek po staru a malování na obličej v Kořenově."
   },
   {
@@ -958,6 +986,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-stredoceskeho-kraje-mayrau/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-stredoceskeho-kraje-mayrau-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/den-stredoceskeho-kraje-mayrau-2026-plakat.jpg",
    "popis": "Přehlídka veteránů, jízdy důlním i Poldi vlakem, kovárna a program pro děti."
   },
   {
@@ -990,6 +1019,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-kzm-liberec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/kzm-liberec-vystava-zeleznicnich-modelu-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/kzm-liberec-vystava-zeleznicnich-modelu-2026.jpg",
    "popis": "Výstava železničních modelů a kolejiště H0 v areálu depa Liberec, denně 11–17 h."
   },
   {
@@ -1022,6 +1052,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-trutnov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-trutnov.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-trutnov-2026.jpg",
    "popis": ""
   },
   {
@@ -1038,6 +1069,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/modulovka-1-32-dolni-radechova/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/modulovka-1-32-dolni-radechova-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/modulovka-1-32-dolni-radechova-2026.jpg",
    "popis": "Výstava největšího kolejiště velikosti 1 (1:32) v ČR, vstupné dobrovolné."
   },
   {
@@ -1054,6 +1086,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/halloweenska-jizda-ustecka-draha-moldava/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/halloweenska-jizda-ustecka-draha-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/halloweenska-jizda-ustecka-draha-2026.jpg",
    "popis": "Halloweenská zážitková jízda motorovým vlakem z Teplic a Mostu do Moldavy se soutěží o nejkrásnější masku."
   },
   {
@@ -1134,6 +1167,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/halloweensky-expres-osoblazska-uzkokolejka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/halloweensky-expres-osoblaha.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/halloweensky-expres-osoblaha-2026.jpg",
    "popis": "Tematická večerní jízda motorovým vlakem na lince S16 z Osoblahy do Třemešné ve Slezsku a zpět s doprovodným programem."
   },
   {
@@ -1166,6 +1200,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/derniera-podripskeho-motoracku/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podripsky-motoracek-derniera-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/podripsky-motoracek-derniera-2026-plakat.jpg",
    "popis": "Poslední den provozu Podřipského motoráčku Roudnice nad Labem – Libochovice, posílené soupravy a barový vůz Bixovna."
   },
   {
@@ -1198,6 +1233,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-kmz-brno-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-kmz-brno-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-brno-2026.jpg",
    "popis": "Provoz modelového kolejiště H0 ve čtyřech historických obdobích, možnost řízení stanice, prodej modelů."
   },
   {
@@ -1234,6 +1270,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenska-lokalka-vystava-modelu-techmania/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenska-lokalka-vystava-zeleznicnich-modelu-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/plzenska-lokalka-vystava-zeleznicnich-modelu-2026.jpg",
    "popis": "Výstava železničních modelů v Techmanii Plzeň."
   },
   {
@@ -1250,6 +1287,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnim-vlakem-na-svatomartinske-hody-osoblaha/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plakat-parnim-vlakem-na-svatomartinske-hody-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/plakat-parnim-vlakem-na-svatomartinske-hody-2026.jpg",
    "popis": "Parní vlak Osoblažské úzkokolejky z Třemešné ve Slezsku na Svatomartinské hody do Bohušova: svatý Martin na bílém koni, průvod, požehnání mladého vína, program a svatomartinské menu."
   },
   {
@@ -1266,6 +1304,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/jizdy-parostrojni-zeleznice-brasy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/brasy-jizdy-7-listopadu-2026-letak.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/brasy-plakat.jpg?1790191855",
    "popis": ""
   },
   {
@@ -1282,6 +1321,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/halloweenska-jizda-detska-zeleznice-hradec-kralove/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/halloweenska-jizda-detska-zeleznice-hradec-kralove.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/halloweenska-jizda-detska-zeleznice-hradec-kralove-2026.jpg",
    "popis": "Tradiční Halloweenská jízda na Dětské železnici v Hradci Králové: vyzdobený a rozsvícený park, malá sladkost pro děti, masky vítány."
   },
   {
@@ -1314,6 +1354,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/svatomartinsky-vlak-svobodne-hermanice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/svatomartinsky-vlak-svobodne-hermanice-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/svatomartinsky-vlak-svobodne-hermanice-2026.jpg",
    "popis": "Zvláštní spěšný vlak z Ostravy-Svinova přes Opavu do Svobodných Heřmanic a zpět, na nádraží Svatomartinská slavnost."
   },
   {
@@ -1330,6 +1371,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-modeloveho-kolejiste-kzm-prerov-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modeloveho-kolejiste-kzm-prerov-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vystava-modeloveho-kolejiste-kzm-prerov-2026.jpg",
    "popis": "Výstava klubového modelového kolejiště s vozidly z devadesátých let 20. století a prodejem modelů."
   },
   {
@@ -1346,6 +1388,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-modelu-zeleznic-hradec-kralove-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modelu-zeleznic-hradec-kralove-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-modelu-zeleznic-hradec-kralove-2026.jpg",
    "popis": "41. ročník výstavy modelů železnic s mezinárodní účastí: kolejiště H0 Vysočina, TT Kamenice, zimní kolejiště N, SouthWest USA, ukázka zahradní železnice."
   },
   {
@@ -1362,6 +1405,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-plzen-skvrnany-2026/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modelu-plzen-skvrnany-sdileni.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-plzen-skvrnany-2026.jpg",
    "popis": "Modelové kolejiště H0 na 150 m², ukázky modelářské práce, o víkendech prodej modelů a prezentace firem."
   },
   {
@@ -1379,6 +1423,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-jicin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-jicin.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vystava-zeleznicnich-modelu-jicin.jpg",
    "popis": "Výstava železničních modelů a modelů RC kamionů, kterou pořádá Spolek železničních modelářů Jičín s městem Jičín a ZŠ Jednička."
   },
   {
@@ -1395,6 +1440,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-modulove-kolejiste-kzm-praha-bubny/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modulove-kolejiste-kzm-praha-bubny-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-modulove-kolejiste-kzm-praha-bubny-2026.jpg",
    "popis": "Veřejné jízdy na modulovém kolejišti H0, vstupné dobrovolné."
   },
   {
@@ -1411,6 +1457,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podzimni-modelarske-setkani-kzm-ostrava/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podzimni-modelarske-setkani-kzm-ostrava-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/podzimni-modelarske-setkani-kzm-ostrava-2026.jpg",
    "popis": "Výstava modelových kolejišť H0, H0e a G a papírových modelů."
   },
   {
@@ -1427,6 +1474,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/modelove-vlacky-ceske-budejovice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/modelove-vlacky-ceske-budejovice.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/modelove-vlacky-ceske-budejovice.jpg",
    "popis": "Výstava modelových kolejišť Klubu železničních modelářů České Budějovice, vstupné dobrovolné."
   },
   {
@@ -1443,6 +1491,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zazitkova-jizda-usteckou-drahou-do-vejprt/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zazitkova-jizda-do-vejprt-21-11-2026-plakat-sud.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/zazitkova-jizda-do-vejprt-21-11-2026-plakat-sud.jpg",
    "popis": "Zážitková jízda motorovými vozy z Teplic přes Bílinu, Most a Chomutov do Vejprt s prohlídkou Výtopny Křimov a zastávkou v Kovářské."
   },
   {
@@ -1459,6 +1508,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto-2026.jpg",
    "popis": "Výstava modelové železnice železničních modelářů Kujebina ve Vysokém Mýtě, oba dny 9–16 hodin."
   },
   {
@@ -1475,6 +1525,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-modelove-zeleznice-mohelnice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modelove-zeleznice-mohelnice-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-modelove-zeleznice-mohelnice-2026.jpg",
    "popis": "Výstava modelové železnice v DDM Magnet Mohelnice a tělocvičně Střední školy technické: modulová kolejiště, RC modely a tematické workshopy."
   },
   {
@@ -1491,6 +1542,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/advent-mezi-traktory-caslav/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/advent-mezi-traktory-caslav-2026-plakat-nzm.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/advent-mezi-traktory-caslav-2026-plakat-nzm.jpg",
    "popis": "Zakončení sezóny v adventním duchu: průvod a výstava vánočně ozdobených traktorů, adventní trhy a koncert v Národním zemědělském muzeu Čáslav."
   },
   {
@@ -1507,6 +1559,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-express-safari-park-dvur-kralove/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-express-safari-park-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-express-safari-park-2026.jpg",
    "popis": "Historický vlak z Prahy do Safari Parku Dvůr Králové na Vánoční jarmark s rozsvícením baobabu, v ceně jízdenky vstupenka do zoo."
   },
   {
@@ -1523,6 +1576,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zvonkovy-vlak-ceske-budejovice-netolice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zvonkovy-vlak.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/zvonkovy-vlak-netolice-plakat-2026.jpg",
    "popis": "Zvonkový vlak Českých drah z Českých Budějovic do Netolic na jarmark s příjezdem Paní Zimy a příletem anděla."
   },
   {
@@ -1555,6 +1609,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/adventni-plavby-na-labi-kolesovy-parnik/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/adventni-plavby-labe-sdileni.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/adventni-plavby-na-labi-kolesovym-parnikem-2026.jpg",
    "popis": "Plavby historickým kolesovým parníkem na lince T91 Ústí nad Labem – Litoměřice vždy od středy do neděle, za běžné jízdné DÚK."
   },
   {
@@ -1667,6 +1722,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce-vlaky/mikulasske-jizdy-cyklohracku/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/certohracek-2026-mikulasske-jizdy-cyklohracku.jpg",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/plakat-predvanocni-jizdy-s-certohrackem-2026.jpg",
    "popis": "Výletní vlak Cyklohráček se o víkendu 28. a 29. listopadu 2026 promění v Čertohráček a vyjede po Praze s mikulášskou družinou. Jízdy začínají a končí na nádraží Praha-Braník, jezdí do Vraného nad Vltavou, Říčan, Horních Počernic, Radotína, na Karlštejn a do Měšic u Prahy. Platí jízdné PID, ČD nebo OneTicket."
   },
   {
@@ -1683,6 +1739,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-expres-na-trhy-do-trencina/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-expres-trencin-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-expres-trencin-2026.jpg",
    "popis": "Jízda vlakem z Bylnice do Trenčína na vánoční trhy Čaro Vianoc pod hradom a zpět v sobotu 28. a v neděli 29. listopadu 2026."
   },
   {
@@ -1699,6 +1756,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/predvanocni-liberec-vlakem-z-kolina/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/predvanocni-liberec-vlak-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/predvanocni-liberec-vlak-plakat.jpg",
    "popis": "Zvláštní vlak Kolín – Liberec na adventní trhy."
   },
   {
@@ -1715,6 +1773,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zvlastni-vlak-t478-1004-60-let-praha-tanvald/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/do-tanvaldu-t478-1004-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/do-tanvaldu-t478-1004-plakat-2026.jpg",
    "popis": "Zvláštní vlak Výtopny Dolní Lipka s lokomotivou T478.1004 k jejímu 60. výročí: Praha hl. n. 8:22 – Tanvald 11:38, zpět Tanvald 13:12 – Praha hl. n. 16:46."
   },
   {
@@ -1731,6 +1790,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plnou-parou-s-mikulasem-chocen-litomysl/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plnou-parou-s-mikulasem-chocen-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/plnou-parou-s-mikulasem-chocen-plakat-2026.jpg",
    "popis": "Mikulášské jízdy historického vlaku s parní lokomotivou Skaličák (433.001) mezi Chocní, Vysokým Mýtem a Litomyšlí. Ve vlaku Mikuláš, anděl a čerti, drobné dárky pro hodné děti a bufetový vůz."
   },
   {
@@ -1747,6 +1807,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-otevrenych-dveri-modelari-nova-paka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/nova-paka-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/den-otevrenych-dveri-modelari-nova-paka-2026.jpg",
    "popis": "Modeláři Nová Paka zvou na den otevřených dveří na modelovém kolejišti s výstavou modelů, hosté SŽM Liptákov z Chuchelny u Semil."
   },
   {
@@ -1779,6 +1840,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnim-vlakem-do-krystofova-udoli/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-do-krystofova-udoli-plakat-1.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-do-krystofova-udoli-plakat-1.jpg",
    "popis": "Zimní jízdy parním vlakem s Mikulášskou družinou na trase Liberec – Kryštofovo údolí – Křižany a zpět."
   },
   {
@@ -1795,6 +1857,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certovsky-vlak-do-zaclere/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/certovsky-vlak-do-zaclere-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/certovsky-vlak-do-zaclere-2026-plakat-kolejklub-web.jpg",
    "popis": "Zvláštní vlaky z Trutnova do Žacléře s mikulášskou družinou a čerty a pekelnou tratí s čerty podél kolejí; na nádraží v Žacléři peklo s Luciferem, dílnička pro děti a opékání špekáčků. Pořádá Kolej-klub a město Žacléř."
   },
   {
@@ -1811,6 +1874,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-vlaky-pardubice-praskacka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-pardubice-praskacka-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-pardubice-praskacka-plakat.jpg",
    "popis": "Dva páry historických motorových vlaků Pardubice – Praskačka a zpět s Mikulášem a čertem, v cíli program v Museu bednářství Jaroslava Tománka a čertovská nadílka. Pořádá Pardubický spolek historie železniční dopravy."
   },
   {
@@ -1827,6 +1891,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-parni-vlak-veseli-nad-moravou-straznice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-parni-vlak-veseli-nad-moravou-straznice-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulassky-parni-vlak-veseli-nad-moravou-straznice-2026-web.jpg",
    "popis": "Mikulášská jízda historického vlaku s parní lokomotivou z Veselí nad Moravou přes Zarazice a Vnorovy do Strážnice a zpět, s mikulášskou družinou a nadílkou pro děti."
   },
   {
@@ -1843,6 +1908,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/jizdy-mikulasskym-vlakem-pribram-rozmital/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/jizdy-mikulasskym-vlakem-pribram.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/jizdy-mikulasskym-vlakem-pribram-2026.jpg",
    "popis": "Historický motorový vlak s malou mikulášskou nadílkou z Příbrami do Březnice a Rožmitálu pod Třemšínem a zpět."
   },
   {
@@ -1875,6 +1941,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-expresy-detska-zeleznica-kosice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-expres-detska-zeleznica-kosice-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulassky-expres-detska-zeleznica-kosice-plakat-2026.jpg",
    "popis": "Mikulášské jízdy historickými vlaky Detské železnice Košice se svatým Mikulášem, andělem a čertem."
   },
   {
@@ -1907,6 +1974,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/adventni-plavby-lod-kral-jiri-podebrady/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/adventni-plavby-kral-jiri-sdileni.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/adventni-plavby-lod-kral-jiri-podebrady.jpg",
    "popis": "Adventní plavby s koledami a svařákem každý adventní víkend z Poděbrad, odjezdy 10:00, 11:30, 13:30 a 15:00."
   },
   {
@@ -1924,6 +1992,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/bavorsko-ceske-dny-modelove-zeleznice-neuenmarkt/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/bavorsko-ceske-dny-modelove-zeleznice.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/bavorsko-ceske-dny-modelove-zeleznice-neuenmarkt-2026.jpg",
    "popis": "Kolejiště v různých měřítkách, historické modely Märklin, parní vláček a výstavy v Německém muzeu parních lokomotiv. V neděli 29. 11. zvláštní autobus z Chebu pro registrované."
   },
   {
@@ -1940,6 +2009,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/otevreni-expozice-zeleznicni-modelari-lhota-opava/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zm-lhota-otevreni-expozice-opava-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/zm-lhota-otevreni-expozice-opava-plakat-2026.jpg",
    "popis": "Jízdy na modelovém kolejišti pro veřejnost s vánočním vlakem a rozsvícením vánočního stromečku v Opavě-Kateřinkách."
   },
   {
@@ -1956,6 +2026,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-nyrany/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-nyrany-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-nyrany-2026.jpg",
    "popis": "Tradiční výstava železničních modelů a kolejišť Železničních modelářů Nýřany, provoz kolejišť a výstava modelů, dobrovolné vstupné.",
    "geo": {
     "lat": 49.7122969,
@@ -1992,6 +2063,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-nadilka-na-vlacku-stary-plzenec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-nadilka-na-vlacku-stary-plzenec-og.jpg",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/mikulasska-nadilka-na-vlacku-stary-plzenec.jpg",
    "popis": "Jízdy úzkorozchodným vláčkem za Mikulášem, zápis dětí na nadílku, výtvarná dílnička a drobné občerstvení v areálu Pionýrské skupiny Starý Plzenec."
   },
   {
@@ -2041,6 +2113,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-autobus-v-zatci/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-1388.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-autobus-v-zatci-plakat-2026.jpg",
    "popis": "Vánočně osvětlený autobus na pravidelné lince MHD Žatec, mikulášská nadílka 4. 12. 2026."
   },
   {
@@ -2057,6 +2130,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnim-vlakem-na-adventni-trhy-hradek-nad-nisou/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parnim-vlakem-na-adventni-trhy-hradek-nad-nisou-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/parnim-vlakem-na-adventni-trhy-hradek-nad-nisou-2026.jpg",
    "popis": "Historický parní vlak z Liberce a Chrastavy na adventní trhy a rozsvícení vánočního stromu v Hrádku nad Nisou."
   },
   {
@@ -2089,6 +2163,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasskym-parnim-vlakem-po-letohradsku/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parnim-vlakem-s-mikulasem-letohrad-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/parnim-vlakem-s-mikulasem-letohrad-plakat-2026.jpg",
    "popis": "Mikulášský vlak s parní lokomotivou Skaličák z Letohradu přes Jablonné nad Orlicí a Lichkov do Dolní Lipky a zpět, s Mikulášem, andělem a čerty."
   },
   {
@@ -2105,6 +2180,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-motorak-vlaky-plzenskeho-kraje/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-motorak-vpk-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/mikulassky-motorak-vpk-plakat-2026.jpg",
    "popis": "Mikulášský motorák Vlaků Plzeňského kraje po trasách Plzeň hl. n. – Vejprnice – Nýřany a Plzeň hl. n. – Plzeň-Křimice – Vochov – Kozolupy. Povinná rezervace místa."
   },
   {
@@ -2169,6 +2245,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rozsviceni-vanocni-tramvaje-strasice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rozsviceni-vanocni-tramvaje-strasice-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/rozsviceni-vanocni-tramvaje-strasice-2026-plakat.jpg",
    "popis": "Zpívání koled s lidovou muzikou, rozsvícení vánoční tramvaje a vánoční občerstvení v Muzeu dopravy ve Strašicích."
   },
   {
@@ -2185,6 +2262,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikolajkowy-express-jaworzyna-slaska/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikolajkowy-express-jaworzyna-sdileni.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikolajkowy-express-jaworzyna-2026.jpg",
    "popis": "Vánoční stanice svatého Mikuláše v železničním muzeu: setkání s Mikulášem, poštovní vůz, vánoční dílny a venkovní hra."
   },
   {
@@ -2201,6 +2279,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-a-vanocni-vlacky-ostrava-frydek-mistek/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-1160.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/szs-mikulasske-vlacky-ostrava-plakat-2026.jpg",
    "popis": "Vyzdobené Mikulášské a Vánoční vláčky z Frýdku-Místku, Ostravy, Karviné, Havířova a Ostravice s Mikulášskou družinou a koledami."
   },
   {
@@ -2217,6 +2296,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/advent-se-sergejem/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/advent-se-sergejem-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/advent-se-sergejem-2026.jpg",
    "popis": "Zážitková adventní jízda s lokomotivou 781 592-1 Sergej z Prahy přes Benešov a Tábor do Českých Budějovic a zpět, s prohlídkou lokomotivy s výkladem."
   },
   {
@@ -2233,6 +2313,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnych-modelov-komarno/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnych-modelov-komarno-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/vystava-zeleznicnych-modelov-komarno-plakat-2026.jpg",
    "popis": "Výstava železničních modelů a kolejišť v Komárně."
   },
   {
@@ -2249,6 +2330,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/modularske-stretnutie-zeleznicnych-modelarov-trnava/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/modularske-stretnutie-trnava-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/modularske-stretnutie-trnava-plakat-2026.jpg",
    "popis": "Setkání železničních modelářů s modulovým kolejištěm v tělocvičně SPŠ dopravnej v Trnavě, vstup zdarma."
   },
   {
@@ -2265,6 +2347,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulas-v-doubledeckeru-decin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulas-v-doubledeckeru-decin-2026-plakat-dpmd.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulas-v-doubledeckeru-decin-2026-plakat-dpmd.jpg",
    "popis": "Mikuláš a anděl v dvoupatrovém autobusu DPMD na Husově a Masarykově náměstí v Děčíně, sladká nadílka pro děti za básničku nebo písničku."
   },
   {
@@ -2313,6 +2396,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jazda-dvojprudovkami-zilina/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jazda-dvojprudovkami-zilina-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/mikulasska-jazda-dvojprudovkami-zilina-plakat-2026.jpg",
    "popis": "Mikulášský vlak ALBATROS klubu z Bratislavy do Žiliny a zpět s lokomotivami ES 499.0001 a 350.008."
   },
   {
@@ -2329,6 +2413,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlak-ceske-budejovice-krivoklat/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-ceske-budejovice-krivoklat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-krivoklat-plakat-2026.jpg",
    "popis": "Vánočně vyzdobený vlak s retro vozy a jídelním vozem z Českých Budějovic přes Písek, Příbram a Beroun na Křivoklát, s Mikulášem, andělem a čertem."
   },
   {
@@ -2361,6 +2446,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-na-krivoklatsky-advent/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-na-krivoklatsky-advent-2026-mikulassky-vlak-2.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-krivoklat-plakat-2026.jpg",
    "popis": "Mikulášský vlak s lokomotivou Brejlovec z Plzně přes Rokycany a Beroun na adventní jarmark na hradě Křivoklát."
   },
   {
@@ -2377,6 +2463,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-vlaky-svobodne-hermanice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-svobodne-hermanice-plakat.jpg",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/mikulasske-vlaky-svobodne-hermanice-plakat.jpg",
    "popis": "Zvláštní mikulášské vlaky z Opavy východ do Svobodných Heřmanic a zpět, ve vlaku prochází Mikulášská družina a rozdává dětem balíčky."
   },
   {
@@ -2393,6 +2480,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-tramvaji-olomouc/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-tramvaji-olomouc-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasska-jizda-tramvaji-olomouc-plakat-2026.jpg",
    "popis": "Mikulášská jízda historickou tramvají ev. č. 223 s vlečným vozem po Olomouci, pro rodiče s dětmi zdarma, dárky pro děti a focení s Mikulášem."
   },
   {
@@ -2493,6 +2581,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/andelske-parni-projizdky-martinice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/andelske-parni-projizdky-martinice-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/andelske-parni-projizdky-martinice-plakat-2026.jpg",
    "popis": "Parní vlak s lokomotivou 423.094 Velký bejček z Martinic v Krkonoších do Rokytnice nad Jizerou, první dvě jízdy s Mikulášem, andělem a čertovskou kapelou."
   },
   {
@@ -2509,6 +2598,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnim-vlakem-za-mikulasem-a-certem-turnov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parnim-vlakem-za-mikulasem-a-certem-turnov-letak-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/parnim-vlakem-za-mikulasem-a-certem-turnov-letak-2026.jpg",
    "popis": "Zimní jízdy parním vlakem s Mikulášskou družinou z Turnova do Malé Skály a do Mnichova Hradiště a zpět."
   },
   {
@@ -2525,6 +2615,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/s-fantaziou-a-okuliarnikmi-na-mikulasa-svit-podolinec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/s-fantaziou-a-okuliarnikmi-na-mikulasa-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/s-fantaziou-a-okuliarnikmi-na-mikulasa-plakat-2026.jpg",
    "popis": "Mikulášská jízda historickými motorovými lokomotivami Okuliarnik mezi Svitem a Podolíncem."
   },
   {
@@ -2557,6 +2648,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulas-vo-vlaku-bratislava-rusovce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulas-vo-vlaku-bratislava-rusovce-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/mikulas-vo-vlaku-bratislava-rusovce-plakat-2026.jpg",
    "popis": "Mikulášská jízda s parní lokomotivou 555.3008 Mazutka z Bratislavy-Rače do Rusovců a zpět."
   },
   {
@@ -2573,6 +2665,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-brno-mikulov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-brno-mikulov-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasska-jizda-brno-mikulov-2026.jpg",
    "popis": "Vánoční expres s historickým vlakem a mikulášskou posádkou z Brna dolního nádraží do Mikulova na vánoční trhy a zpět."
   },
   {
@@ -2605,6 +2698,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/parnym-vlakom-s-mikulasom-do-dobrej-nivy-zvolen/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/parnym-vlakom-s-mikulasom-do-dobrej-nivy-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/parnym-vlakom-s-mikulasom-do-dobrej-nivy-plakat-2026.jpg",
    "popis": "Mikulášské jízdy s parní lokomotivou 433.023 Skaličák a historickými dřevěnými vozy ze Zvolena do Dobré Nivy a zpět, tři vlaky, dobrovolné vstupné."
   },
   {
@@ -2637,6 +2731,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-parni-jizda-jindrichuv-hradec-kamenice-nad-lipou/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plakat-mikulasska-parni-jizda-kamenice-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/plakat-mikulasska-parni-jizda-kamenice-2026.jpg",
    "popis": "Mikulášská jízda parním vlakem Jindřichohradecké úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět, ve vlaku Mikuláš, anděl a čert a drobná odměna pro děti."
   },
   {
@@ -2653,6 +2748,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-parnim-vlakem-brno-ivancice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-brno-ivancice-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/plakat-mikulasska-jizda-brno-ivancice-2026.jpg",
    "popis": "Mikulášská jízda parní lokomotivou 213.901 s historickými vozy z Brna dolního nádraží do Ivančic a zpět, s mikulášskou družinou a sladkou odměnou pro děti."
   },
   {
@@ -2685,6 +2781,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlak-cheb/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-cheb-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulassky-vlak-cheb-2026-web.jpg",
    "popis": "Zvláštní mikulášský vlak po trase Cheb – Tršnice – Františkovy Lázně – Cheb s Mikulášem, čertem a andělem, bistro vůz."
   },
   {
@@ -2701,6 +2798,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlak-z-loun-do-slaneho/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-z-loun-do-slaneho-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulassky-vlak-z-loun-do-slaneho-2026.jpg",
    "popis": "Tradiční mikulášský vlak z Loun přes Zlonice do Slaného a zpět, který pořádá Dobrovolný svazek obcí Stodesítka a město Louny."
   },
   {
@@ -2733,6 +2831,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-sobota-muzeum-mhd-stresovice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-sobota-muzeum-mhd-2026-plakat-dpp.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasska-sobota-muzeum-mhd-2026-plakat-dpp.jpg",
    "popis": "Mikuláš, anděl a čert s dárečky pro děti mezi historickými vozy Muzea MHD ve Střešovicích."
   },
   {
@@ -2765,6 +2864,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/pekelna-sobota-v-turnovskem-depu/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/pekelna-sobota-v-turnovskem-depu-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/pekelna-sobota-v-turnovskem-depu-plakat.jpg",
    "popis": "Peklo a Lucifer, pekelné jízdy na úzkorozchodné železnici, modelové kolejiště, simulátor strojvedoucího a výstava vozidel v turnovském depu. Vstupné dobrovolné, vlak z nádraží Turnov každou hodinu. Pořádá Kolej-klub, NPŽ a NPS."
   },
   {
@@ -2781,6 +2881,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certoviny-na-mayrovce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/certoviny-mayrau-2026-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/certoviny-mayrau-2026-plakat.jpg",
    "popis": "Čertoviny v Hornickém skanzenu Mayrau: zkouška pekelná, Mikuláš s anděly a nadílka, vánoční jarmark, dílny a kovárna."
   },
   {
@@ -2797,6 +2898,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-autobusem-ceske-budejovice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-ceske-budejovice-2026-plakat-dpmcb.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasska-jizda-ceske-budejovice-2026-plakat-dpmcb.jpg",
    "popis": "Mikulášská jízda adventním autobusem DPMCB s Mikulášem, anděly a čertíky, zdarma s jízdenkou z předprodeje."
   },
   {
@@ -2813,6 +2915,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-vlaky-krasna-lipa-mikulasovice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-krasna-lipa-mikulasovice-plakat-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/mikulasske-vlaky-krasna-lipa-mikulasovice-plakat-2026.jpg",
    "popis": "Mikulášská jízda vlakem mezi Krásnou Lípou a Mikulášovicemi s Mikulášem, čertem a andělem, sladkou odměnou pro děti a programem ve stanicích."
   },
   {
@@ -2829,6 +2932,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlacek-z-pardubic/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlacek-z-pardubic-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulassky-vlacek-z-pardubic-plakat-2026.jpg",
    "popis": "Mikulášská jízda historickým motorovým vozem M 131.1228 s Mikulášem, andělem, čertem a nadílkou pro děti z Pardubic přes Praskačku, Chlumec nad Cidlinou a Nymburk do Poděbrad."
   },
   {
@@ -2861,6 +2965,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-hurvinek-rybniste-varnsdorf/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-hurvinek-rybniste-varnsdorf-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasska-jizda-hurvinek-rybniste-varnsdorf-plakat-2026.jpg",
    "popis": "Mikulášská jízda motorovým vozem M 131.1 Hurvínek z Rybniště do Varnsdorfu a zpět s Mikulášem, andělem a čertem, tři jízdy tam a tři zpět, rezervace předem."
   },
   {
@@ -2878,6 +2983,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-expres-osoblazska-uzkokolejka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-expres-osoblazska-uzkokolejka-plakat-2026-1.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulassky-expres-osoblazska-uzkokolejka-plakat-2026-1.jpg",
    "popis": "Mikulášský expres po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: mikulášská družina, vystoupení dětí ve vánočním kamionu, prodej řemeslných výrobků, mikulášský balíček 150 Kč."
   },
   {
@@ -2910,6 +3016,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasskym-vlakem-na-moldavu/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasskym-vlakem-na-moldavu-kapacita-naplnena-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/mikulasskym-vlakem-na-moldavu-kapacita-naplnena-2026.jpg",
    "popis": "Mikulášský historický vlak z Teplic a Mostu po Moldavské dráze na Moldavu v Krušných horách a zpět s doprovodným programem."
   },
   {
@@ -2990,6 +3097,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vystava-modelove-zeleznice-sokolov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vystava-modelove-zeleznice-sokolov-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-vystava-modelove-zeleznice-sokolov-plakat.jpg",
    "popis": "Tradiční adventní výstava železničních modelů s kolejištěm H0 v provozu v DDM Sokolov, vstupné dobrovolné."
   },
   {
@@ -3054,6 +3162,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/esmeraldou-naposledy-pres-kadansky-most/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/esmeraldou-pres-kadansky-most-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/esmeraldou-naposledy-pres-kadansky-most-plakat-2026.jpg",
    "popis": "Okružní zážitková jízda motorovým vozem Esmeralda z Teplic přes Most, Chomutov, Kadaň, Žatec, Louny a Zlonice zpět do Teplic, rozloučení s kadaňským mostem."
   },
   {
@@ -3086,6 +3195,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-expres-posazavskeho-pacifiku-pisek/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-expres-posazavsky-pacifik-pisek-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-expres-posazavskeho-pacifiku-pisek-plakat-2026.jpg",
    "popis": "Vánoční expres s historickou motorovou lokomotivou T478.2 Zamračená a retro vozy Baim z Čerčan a Benešova u Prahy na advent do Písku a zpět."
   },
   {
@@ -3118,6 +3228,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/svarak-ve-vytopne-korenov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/svarak-zubacka-korenov-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/svarak-na-zubacce-2026-plakat.jpg",
    "popis": "Poslední akce roku na Zubačce: historické vlaky Kořenov – Harrachov, historický motoráček z Tanvaldu a otevřené Muzeum ozubnicové dráhy."
   },
   {
@@ -3166,6 +3277,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ukazky-provozu-modeloveho-kolejiste-jamne/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ukazky-provozu-modeloveho-kolejiste-jamne-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/ukazky-provozu-modeloveho-kolejiste-jamne.jpg",
    "popis": "Ukázky provozu modelového kolejiště Konrádův Hradec v Jamném u Jihlavy, komentované ukázky každou lichou hodinu, vstupné dobrovolné."
   },
   {
@@ -3214,6 +3326,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/historickymi-vlaky-na-vanocni-trhy-olomouc/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-trhy-olomouc-historicke-vlaky-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/historickymi-vlaky-na-vanocni-trhy-olomouc-2026.jpg",
    "popis": "Zvláštní vlaky s historickými motoráčky Hurvínek a Osmsetdesítka z Kroměříže přes Prostějov na Vánoční trhy v Olomouci a jízdy kolem centra Olomouce."
   },
   {
@@ -3230,6 +3343,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizda-vytopna-slany/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-vytopna-slany-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizda-vytopna-slany-jedlova-2026.jpg",
    "popis": "Vánoční jízda Výtopny Slaný vozem Rybák ze Slaného do stanice Jedlová v Lužických horách."
   },
   {
@@ -3262,6 +3376,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retrovlakem-na-trutnovske-vanoce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retrovlak-trutnovske-vanoce-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/retrovlakem-na-trutnovske-vanoce.jpg",
    "popis": "Výletní jízda retrovlakem H&H železniční společnosti z Mladé Boleslavi přes Nymburk a Novou Paku na Trutnovské Vánoce a adventní řemeslné trhy na Krakonošově náměstí."
   },
   {
@@ -3278,6 +3393,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vlak-pro-betlemske-svetlo-jemnice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vlak-pro-betlemske-svetlo-jemnice-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vlak-pro-betlemske-svetlo-jemnice-1.jpg",
    "popis": "Zvláštní vlak s Betlémským světlem na trati Moravské Budějovice – Jemnice, plamínek ve všech zastávkách."
   },
   {
@@ -3294,6 +3410,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/hurvinkom-na-trhy-pod-telgartsky-viadukt/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hurvinkom-na-trhy-pod-telgartsky-viadukt-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/hurvinkom-na-trhy-pod-telgartsky-viadukt-plakat-2026.jpg",
    "popis": "Předvánoční jízda Detskej železnice Košice z Košic přes Margecany do Telgártu na vánoční trhy pod Telgártským viaduktem a zpět."
   },
   {
@@ -3326,7 +3443,24 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-setkani-traktoristu-okrisky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-setkani-traktoristu-okrisky-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-setkani-traktoristu-okrisky-plakat-2026.jpg",
    "popis": "Setkání traktoristů s osvětlenými traktory, v 17:00 spanilá jízda po okolí."
+  },
+  {
+   "id": "64cb4a911268",
+   "nazev": "Vánoční setkání na Úzkokolejce",
+   "zacatek": "2026-12-19T15:00:00+01:00",
+   "konec": "2026-12-19T19:00:00+01:00",
+   "misto": "Nádraží Jindřichohradeckých úzkokolejek",
+   "adresa": "Nádražní 203/II, 377 01 Jindřichův Hradec",
+   "obec": "Jindřichův Hradec",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-setkani-na-uzkokolejce-jindrichuv-hradec/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-setkani-na-uzkokolejce-og.jpg",
+   "popis": "Adventní odpoledne na nádraží úzkokolejky v Jindřichově Hradci: andělé ve vyzdobeném vagonu, dopis Ježíškovi, koledy, sbor ZŠ a MŠ Lomnice nad Lužnicí a Saxy Kvartet. Bez jízdy vlakem."
   },
   {
    "id": "356c28caf8a6",
@@ -3342,6 +3476,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/betlemsky-vlak-kolej-klub/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/betlemsky-vlak-kolej-klub-2026-vanocni-masinka.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/predvanocni-vlak-s-betlemskym-svetlem-2026-plakat.jpg",
    "popis": "Předvánoční vlak s Betlémským světlem: Turnov – Liberec – Tanvald – Stará Paka – Lomnice nad Popelkou – Turnov. Jízdné 100 Kč, děti 6–15 let 40 Kč."
   },
   {
@@ -3390,6 +3525,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/weihnachtszauber-modelleisenbahnland-oderwitz/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/weihnachtszauber-modelleisenbahnland-oderwitz-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/weihnachtszauber-modelleisenbahnland-oderwitz.jpg",
    "popis": "Od 25. do 30. prosince 2026 zve spolek Modelleisenbahnland Oderwitz na Weihnachtszauber im Modelleisenbahnland Oderwitz – vánoční otevření velkého vytápěného kolejiště H0 v saském Oderwitz nedaleko Žitavy. Otevřeno je denně od 13 do 17 hodin."
   },
   {
@@ -3438,6 +3574,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vlak-svobodne-hermanice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/vanocni-vlak-svobodne-hermanice-plakat-2026.jpg",
    "popis": "Pátý ročník Vánočního vlaku z Opavy východ do Svobodných Heřmanic s výstavou Vláčky stokrát jinak."
   },
   {
@@ -3454,6 +3591,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vlak-svobodne-hermanice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-2026.jpg",
+   "plakat": "https://www.hravestroje.cz/user/documents/upload/vystava-vlacky-stokrat-jinak-svobodne-hermanice-plakat-2026.jpg",
    "popis": "Výstava železničních modelů H0 a TT, LEGO modelů a modelu motorového vozu řady 810 v měřítku 1:11, fotokoutek pro děti. Vstupné dobrovolné."
   },
   {
@@ -3507,6 +3645,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-modelarska-vystava-horice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/horice-modelove-kolejiste-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-modelarska-vystava-horice-plakat-1.jpg",
    "popis": "Tradiční Zimní modelářská výstava Klubu železničních modelářů Hořice a DDM Hořice: modelová kolejiště H0, TT, N a Z, LEGO vláčky, modely letadel, motorek a formulí, papírové modely a 3D tisk."
   },
   {
@@ -3559,6 +3698,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-hrusovany-hevlin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-hrusovany-hevlin-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizdy-hrusovany-hevlin.jpg",
    "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
   },
   {
@@ -3607,6 +3747,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-obratanka-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovska-parni-jizda-120-let-obratanky-plakat-2026.jpg",
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
   },
   {
@@ -3687,6 +3828,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-otevrenych-dveri-muzeum-tt-modelu-chocen/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-otevrenych-dveri-muzeum-tt-modelu-chocen-9-1-2027-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/den-otevrenych-dveri-muzeum-tt-modelu-chocen-9-1-2027.jpg",
    "popis": "První den otevřených dveří Muzea TT modelů v Chocni v roce 2027: zahájení sezonní výstavy „Technologický pokrok v modelové železnici za 70 let“, expozice muzea a provozní kolejiště, do jejichž provozu se mohou zapojit i návštěvníci."
   },
   {
@@ -3703,6 +3845,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-a-kolejist-zbiroh/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-a-kolejist-zbiroh-sdileni.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat.jpg",
    "popis": "Modelová kolejiště H0e, H0 a G, modely TT a z papíru, hrací koutek s 3D vláčky, malý strojvedoucí. Vstupné dobrovolné."
   },
   {
@@ -3769,6 +3912,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/chrono-classic-rally-josefuv-dul/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/chrono-classic-rally-josefuv-dul-2027-scena-canva.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/chrono-classic-2027-plakat-hero.jpg",
    "popis": "Setinová rallye historických vozidel a youngtimerů v Jizerských horách a Krkonoších, start a cíl u Hutě Marie v Josefově Dole."
   },
   {
@@ -3817,6 +3961,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/lode-na-labi-nymburk/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/lode-na-labi-nymburk-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/lode-na-labi-nymburk-2027-plakat.jpg",
    "popis": "Festival vodní turistiky, lodí a zábavy Lodě na Labi v Nymburce, XV. ročník 6.–9. 5. 2027."
   },
   {
@@ -3945,6 +4090,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteransky-okruh-bakov-nad-jizerou/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteransky-okruh-bakov-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/veteransky-okruh-2027-plakat-hero.jpg",
    "popis": "Setkání a soutěž historických vozidel v Bakově nad Jizerou, vstup pro diváky zdarma, od 13:30 dětský den s úkoly."
   },
   {
@@ -4169,6 +4315,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retromestecko-pardubice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retromestecko-pardubice-scena.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/retromestecko-pardubice-2027-plakat-poradatele.jpg",
    "popis": "14. ročník setkání historické, veteránské, vojenské a hasičské techniky s ukázkami v hasičské aréně a na tankodromu."
   },
   {
