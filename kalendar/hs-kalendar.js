@@ -697,7 +697,7 @@
       S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"]{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}' +
       S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip{flex:0 0 96px;scroll-snap-align:start}' +
       S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}' +
-      S + ' .hs-kal-minikal{display:none}' +
+      S + ' .hs-kal-minikal{max-width:none;margin-top:8px}' + S + ' .hs-kal-minikal-den{height:42px}' +
       S + ' .hs-kal-cipy[data-hs-kal="cipy-typ"],' + S + ' [data-hs-kal="cipy-kdy"],' + S + ' .hs-kal-cipy-kraj{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:28px}' +
       S + ' .hs-kal-tlacitko-hotovo{position:sticky;bottom:10px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '}',

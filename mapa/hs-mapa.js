@@ -393,6 +393,7 @@
     S + ' button.hsm-ukazat:hover{background:var(--hsm-zelena-svetla);border-color:var(--hsm-zelena)}' +
     S + ' .hsm-dalsi-obal{margin:14px 0 0;text-align:center;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
     S + ' a.hsm-kalendar{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--hsm-zelena);color:#fff;font-weight:700;text-decoration:none}' +
+    S + ' .hsm-zpet{margin:0 0 12px}' + S + ' .hsm-zpet a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--hsm-zelena);border-radius:999px;color:var(--hsm-zelena);font-weight:700;text-decoration:none}' + S + ' .hsm-zpet a:hover{background:var(--hsm-zelena);color:#fff}' +
     S + ' a.hsm-kalendar:hover{background:var(--hsm-zelena-tmava);color:#fff}' +
     S + ' .hsm-poznamka{margin:12px 0 0;font-size:.82em;color:var(--hsm-tlumeny);text-align:center}' +
     S + ' .hsm-prazdno{padding:14px;border-radius:12px;background:#fff;border:1px dashed var(--hsm-okraj);color:var(--hsm-tlumeny);text-align:center}' +
@@ -508,6 +509,7 @@
           ikona(ik) + '<span>' + esc(text) + '</span></button>';
       };
       el.innerHTML =
+        '<p class="hsm-zpet"><a href="' + esc(kalendar) + '">\u2190 Zpět na kalendář akcí</a></p>' +
         '<div class="hsm-filtry">' +
           '<div class="hsm-skupina"><span class="hsm-popisek" id="hsm-p-typ">Typ</span>' +
             '<div class="hsm-radek hsm-typy" role="group" aria-labelledby="hsm-p-typ">' +
