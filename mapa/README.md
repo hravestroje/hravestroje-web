@@ -16,8 +16,9 @@ samostatná stránka i jako blok vložený do stránky na Shoptetu.
   letadlo, vlaječka = ostatní).
 - **Akce na stejném místě jsou jeden bod**: červené kolečko na špendlíku ukazuje počet akcí.
   Po kliknutí se otevře **karta** se všemi akcemi z místa: datum, název a odkaz „Detail akce“ na článek.
-- **Filtry**: typ (Vše, Vlaky, Traktory, Auta, Lodě, Letadla, Ostatní), kraj a „kdy“
-  (Tento víkend, Tento měsíc, Vše). Víkend se počítá stejně jako v kalendáři: v pracovní den
+- **Filtry** ve stejné podobě jako v kalendáři: typ jako dlaždice s našimi ilustracemi (Vše, Vlaky,
+  Traktory, Auta, Lodě, Letadla, Ostatní), „Kdy?“ (Kdykoli, Dnes, Zítra, Tento týden, Tento víkend,
+  Příští víkend, Tento měsíc, Příští měsíc, Vlastní termín + výběr měsíce) a „Kde?“ (kraj). Víkend se počítá stejně jako v kalendáři: v pracovní den
   nadcházející sobota a neděle, o víkendu ten aktuální. Vícedenní akce se ukáže, když do období zasahuje.
 - **Moje poloha**: prohlížeč se zeptá na povolení polohy, pak se ukáže modrá tečka a seznam akcí
   pod mapou se seřadí **podle vzdálenosti** (vzdušnou čarou, „cca 25 km“). Poloha zůstane jen
@@ -69,7 +70,7 @@ Nepovinné atributy na `<div id="hs-mapa">`:
 | --- | --- |
 | `data-typ="vlaky"` | výchozí typ (`vlaky`, `traktory`, `auta`, `lode`, `letadla`, `ostatni`) |
 | `data-kraj="Zlínský kraj"` | výchozí kraj (přesně jako v kalendáři) |
-| `data-kdy="vikend"` | výchozí období: `vikend`, `mesic`, `vse` (výchozí) |
+| `data-kdy="vikend"` | výchozí období: `dnes`, `zitra`, `tyden`, `vikend`, `pristi-vikend`, `mesic`, `pristi-mesic`, měsíc `2027-01`, `vse` (výchozí) |
 | `data-adresa="ano"` | filtry se zapisují do adresy stránky (`?typ=lode&kraj=…&kdy=mesic`), takže jde poslat odkaz; zapnuté na samostatné stránce |
 | `data-kalendar="https://…"` | jiný odkaz „Všechny akce v kalendáři“ |
 
