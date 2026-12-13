@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-12T15:41:26.391Z",
+ "aktualizovano": "2026-12-13T03:22:34.819Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 267,
+ "pocet": 271,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -750,7 +750,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podzim-na-kolejich-depozitar-olomouc/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/podzim-na-kolejich-depozitar-olomouc-2026.jpg",
-   "popis": "Poslední letošní otevření železničního depozitáře v Olomouci: historické lokomotivy s průvodci, okružní jízdy historickým motorovým vozem a vizualizace budoucí expozice."
+   "popis": "Poslední otevření v roce 2026 železničního depozitáře v Olomouci: historické lokomotivy s průvodci, okružní jízdy historickým motorovým vozem a vizualizace budoucí expozice."
   },
   {
    "id": "d127f5f7a587",
@@ -3550,6 +3550,23 @@
    "popis": "Od 25. do 30. prosince 2026 zve spolek Modelleisenbahnland Oderwitz na Weihnachtszauber im Modelleisenbahnland Oderwitz – vánoční otevření velkého vytápěného kolejiště H0 v saském Oderwitz nedaleko Žitavy. Otevřeno je denně od 13 do 17 hodin."
   },
   {
+   "id": "2fae41d55625",
+   "nazev": "Štěpánská jízda 810 do Ostravice a zpět",
+   "zacatek": "2026-12-26",
+   "konec": "2026-12-26",
+   "misto": "Vsetín, vlakové nádraží",
+   "adresa": "Nádražní, 755 01 Vsetín",
+   "obec": "Vsetín",
+   "kraj": "Zlínský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/stepanska-jizda-810-ostravice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/stepanska-jizda-810-ostravice-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/stepanska-jizda-810-ostravice-vlarske-drahy-1.jpg",
+   "popis": "Sváteční jízda motorového vlaku řady 810 ze Vsetína přes Valašské Meziříčí do Ostravice a zpět, pořádá Spolek Vlárské Dráhy. Orientační odjezd kolem 9:00, návrat kolem 15:00."
+  },
+  {
    "id": "5f2bcc85ff62",
    "nazev": "Vánoční jízdy Kroměřížské dráhy – Otrokovice – Zlín – Vizovice",
    "zacatek": "2026-12-27",
@@ -3743,6 +3760,22 @@
    "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
   },
   {
+   "id": "cf5882196fbd",
+   "nazev": "Silvestrovská parní jízda a 120 let Obrataňky",
+   "zacatek": "2026-12-30T10:05:00+01:00",
+   "konec": "2026-12-30T15:17:00+01:00",
+   "misto": "Nádraží Jindřichův Hradec",
+   "adresa": "Jindřichův Hradec",
+   "obec": "Jindřichův Hradec",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-obratanka-scena.jpg",
+   "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
+  },
+  {
    "id": "0a96a63218e3",
    "nazev": "Silvestrovské jízdy na Kolínské řepařské drážce",
    "zacatek": "2026-12-31",
@@ -3788,8 +3821,23 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-obratanka-scena.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovska-parni-jizda-120-let-obratanky-plakat-2026.jpg",
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
+  },
+  {
+   "id": "0c6f652817b2",
+   "nazev": "Silvestrovská jízda s překvapením v Hornickém skanzenu Mayrau",
+   "zacatek": "2026-12-31T13:00:00+01:00",
+   "konec": "2026-12-31T13:00:00+01:00",
+   "misto": "Hornický skanzen Mayrau",
+   "adresa": "Vinařice 56, 273 07 Vinařice",
+   "obec": "Vinařice",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-jizda-mayrau/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1797132140",
+   "popis": "Silvestrovská jízda v Hornickém skanzenu Mayrau: welcome drink, jízdy oběma typy úzkorozchodných vlaků, hornické občerstvení, svařák a překvapení."
   },
   {
    "id": "e5b0bcc0528c",
@@ -3806,6 +3854,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-jizda-hydra-jedlova/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-jizda-hydra-jedlova-scena.jpg",
    "popis": "Výletní rychlík Valenta Rail s motorovým vozem 854 Hydra z Prahy přes Mladou Boleslav na Jedlovou v Lužických horách a zpět."
+  },
+  {
+   "id": "67e9779ca8c4",
+   "nazev": "Novoroční rychlík Kleť",
+   "zacatek": "2027-01-01T09:10:00+01:00",
+   "konec": "2027-01-01T15:22:00+01:00",
+   "misto": "Železniční stanice České Budějovice",
+   "adresa": "České Budějovice",
+   "obec": "České Budějovice",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-rychlik-klet/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-rychlik-klet-og.jpg",
+   "popis": "Zvláštní rychlík Kleť Českých drah z Českých Budějovic přes Holubov, Zlatou Korunu a Český Krumlov do Kájova a zpět, odjezd 9:10, zpět z Kájova ve 14:19."
   },
   {
    "id": "5db0b97e4e59",
@@ -4038,23 +4102,6 @@
    "popis": "Letecká show na letišti Plasy: akrobacie, historická i moderní letadla."
   },
   {
-   "id": "37aafcdf0b1d",
-   "nazev": "Lodě na Labi 2027 – XV. ročník",
-   "zacatek": "2027-05-06",
-   "konec": "2027-05-09",
-   "misto": "Nymburk",
-   "adresa": "Nymburk",
-   "obec": "Nymburk",
-   "kraj": "Středočeský kraj",
-   "typy": [
-    "lode"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/lode-na-labi-nymburk/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/lode-na-labi-nymburk-scena.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/lode-na-labi-nymburk-2027-plakat.jpg",
-   "popis": "Festival vodní turistiky, lodí a zábavy Lodě na Labi v Nymburce, XV. ročník 6.–9. 5. 2027."
-  },
-  {
    "id": "99b19b34ccdb",
    "nazev": "Truck Trial 2027 – Mohelnice",
    "zacatek": "2027-05-22",
@@ -4101,6 +4148,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce/den-deti-na-zubacce-korenov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-234.jpg",
    "popis": "Den dětí na ozubnicové trati Tanvald – Kořenov – Harrachov s ozubnicovou lokomotivou řady 715."
+  },
+  {
+   "id": "7915e2e865ee",
+   "nazev": "Schmalspurbahn-Festival entlang der Weißeritztalbahn",
+   "zacatek": "2027-05-29T10:00:00+02:00",
+   "konec": "2027-05-30T19:00:00+02:00",
+   "misto": "Freital a trať Weißeritztalbahn",
+   "adresa": "Freital",
+   "obec": "Freital",
+   "kraj": null,
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/schmalspurbahn-festival-weisseritztalbahn/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/schmalspurbahn-festival-weisseritztalbahn-scena-canva.jpg",
+   "popis": "Festival úzkokolejky Weißeritztalbahn ve Freitalu, 29.–30. 5. 2027, 10–19 h. Tři historické soupravy, děti v doprovodu platícího dospělého zdarma, denní jízdenka SDG 34,40 €."
   },
   {
    "id": "38e8a3098438",
