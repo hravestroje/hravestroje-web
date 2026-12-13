@@ -320,12 +320,14 @@ export function normalizujDnyVTydnu(x, url = '') {
 //   "obrazek": "https://…" → vlastní obrázek
 //   "dny": ["2026-11-07", "2026-11-08"]   → akce se koná jen v tyto dny (v kalendáři v každém z nich)
 //   "dny_v_tydnu": ["so", "ne"]            → jen tyto dny v týdnu mezi začátkem a koncem akce
+//   "pro_rodiny": true                    → štítek „Pro rodiny“ (akce s programem pro děti podle pořadatele)
 export function pouzijDoplnek(akce, doplnek = {}) {
   const a = { ...akce };
   const dny = normalizujDny(doplnek.dny, a.url);
   if (dny) a.dny = dny;
   const tyden = normalizujDnyVTydnu(doplnek.dny_v_tydnu, a.url);
   if (tyden) a.dny_v_tydnu = tyden;
+  if (doplnek.pro_rodiny === true) a.pro_rodiny = true;
   if (typeof doplnek.kraj === 'string' && doplnek.kraj.trim()) a.kraj = doplnek.kraj.trim();
   const typy = Array.isArray(doplnek.typy) ? doplnek.typy : doplnek.typ ? [doplnek.typ] : null;
   if (typy) {

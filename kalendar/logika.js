@@ -33,6 +33,7 @@
       '<path d="M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.7-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/>',
     letadla: '<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6l-2 1.7V22l3.5-1 3.5 1v-1.5l-2-1.7v-3.6l7.5 2.3z"/>',
     ostatni: '<path d="M5 21V4"/><path d="M5 4.5h11.5l-2.2 4 2.2 4H5"/>',
+    rodiny: '<circle cx="8" cy="5.5" r="2.3"/><path d="M4 21v-6.5a4 4 0 0 1 8 0V21"/><circle cx="17" cy="11" r="1.8"/><path d="M14.5 21v-4a2.5 2.5 0 0 1 5 0v4"/>',
     prehled: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h4M7.5 17h9"/>',
     misto: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     kalendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
@@ -173,8 +174,10 @@
         }
         a._typy = (a.typy || []).filter(function (t) { return TYPY[t]; });
         if (!a._typy.length) a._typy = ['ostatni'];
+        // štítek „Pro rodiny“ (z doplnky.json): akce s programem pro děti
+        a.pro_rodiny = a.pro_rodiny === true;
         a._hledat = bezDiakritiky([a.nazev, a.misto, a.adresa, a.obec, a.kraj, a.popis,
-          a._typy.map(function (t) { return TYPY[t].nazev; }).join(' ')].join(' '));
+          a._typy.map(function (t) { return TYPY[t].nazev; }).join(' '), a.pro_rodiny ? 'pro rodiny' : ''].join(' '));
         return a;
       })
       .filter(function (a) { return a && a._k >= dnes; });
@@ -383,6 +386,7 @@
     var dnes = zacatekDne(ted || new Date());
     return akce.filter(function (a) {
       if (stav.typ && a._typy.indexOf(stav.typ) < 0) return false;
+      if (stav.rodiny && !a.pro_rodiny) return false;
       if (stav.kraj && a.kraj !== stav.kraj) return false;
       if (maKonkretniDny(a)) {
         // jen dny konání od dneška (a ve zvoleném termínu)
@@ -411,7 +415,7 @@
 
   // ---------- Stav v adrese ----------
   function prazdnyStav() {
-    return { q: '', typ: '', kraj: '', kdy: '', mesic: '', od: '', do: '' };
+    return { q: '', typ: '', rodiny: '', kraj: '', kdy: '', mesic: '', od: '', do: '' };
   }
 
   function stavZAdresy(search) {
@@ -419,6 +423,7 @@
     var s = prazdnyStav();
     s.q = (p.get('q') || '').trim();
     s.typ = TYPY[p.get('typ')] ? p.get('typ') : '';
+    s.rodiny = p.get('rodiny') === '1' ? '1' : '';
     s.kraj = p.get('kraj') || '';
     var kdy = p.get('kdy') || (p.get('vikend') === '1' ? 'vikend' : '');
     if (KDY.some(function (k) { return k[0] === kdy; })) {
@@ -434,7 +439,7 @@
 
   function adresaZeStavu(s) {
     var p = new URLSearchParams();
-    ['q', 'typ', 'kraj', 'kdy', 'mesic', 'od', 'do'].forEach(function (k) {
+    ['q', 'typ', 'rodiny', 'kraj', 'kdy', 'mesic', 'od', 'do'].forEach(function (k) {
       if (s[k]) p.set(k, s[k]);
     });
     return p.toString();

@@ -26,7 +26,7 @@
   // ------------------------------------------------------------------------
 
   // Parametry adresy, které patří kalendáři (ostatní, např. utm_…, zůstanou beze změny).
-  var KLICE_FILTRU = ['q', 'typ', 'kraj', 'kdy', 'mesic', 'od', 'do'];
+  var KLICE_FILTRU = ['q', 'typ', 'rodiny', 'kraj', 'kdy', 'mesic', 'od', 'do'];
   var PORADI_KRAJU = [
     'Hlavní město Praha', 'Středočeský kraj', 'Jihočeský kraj', 'Plzeňský kraj',
     'Karlovarský kraj', 'Ústecký kraj', 'Liberecký kraj', 'Královéhradecký kraj',
@@ -263,6 +263,7 @@
       a._typy.forEach(function (t) {
         stitky.push('<li>' + (t === 'ostatni' ? '' : ikona(t)) + TYPY[t].nazev + '</li>');
       });
+      if (a.pro_rodiny) stitky.push('<li class="hs-kal-rodiny">' + ikona('rodiny') + 'Pro rodiny</li>');
       if (a.kraj) stitky.push('<li>' + esc(a.kraj) + '</li>');
 
       return '<article class="hs-kal-karta' + (a.zruseno ? ' hs-kal-zrusena' : '') + (trida ? ' ' + trida : '') + '"' + (sId ? ' id="' + esc(idKarty(a)) + '"' : '') + '>' +
@@ -413,6 +414,7 @@
       var vysledek = [];
       if (stav.q) vysledek.push({ klic: 'q', text: 'hledám „' + stav.q + '“' });
       if (stav.typ && TYPY[stav.typ]) vysledek.push({ klic: 'typ', text: TYPY[stav.typ].nazev });
+      if (stav.rodiny) vysledek.push({ klic: 'rodiny', text: 'Pro rodiny' });
       if (stav.kdy) {
         var k = L.KDY.filter(function (x) { return x[0] === stav.kdy; })[0];
         if (k) vysledek.push({ klic: 'datum', text: k[1] });
@@ -586,6 +588,8 @@
     S + ' .hs-kal-stitky li{display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px 10px;font-size:.82em;font-weight:600;line-height:1.45;' +
       'color:var(--hs-kal-zelena-tmava);background:var(--hs-kal-zelena-svetla);border-radius:999px}',
     S + ' .hs-kal-stitky .hs-kal-ikona{color:var(--hs-kal-zelena)}',
+    S + ' .hs-kal-stitky .hs-kal-rodiny{color:#7a4b00;background:#fff1cf}',
+    S + ' .hs-kal-stitky .hs-kal-rodiny .hs-kal-ikona{color:#b36b00}',
     S + ' .hs-kal-stitky .hs-kal-pozor{color:#fff;background:var(--hs-kal-cihlova)}',
     S + ' .hs-kal-stitky .hs-kal-probiha{color:var(--hs-kal-cihlova);background:var(--hs-kal-cihlova-svetla)}',
     S + ' .hs-kal-stitky .hs-kal-obdobi{color:var(--hs-kal-zelena-tmava);background:var(--hs-kal-zelena-svetla)}',
@@ -653,6 +657,7 @@
     S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip:hover{border-color:var(--hs-kal-zelena)}',
     S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip[aria-pressed="true"]{color:var(--hs-kal-zelena-tmava);background:var(--hs-kal-zelena-svetla);border-color:var(--hs-kal-zelena);box-shadow:0 0 0 1px var(--hs-kal-zelena)}',
     S + ' .hs-kal-cip-obr{display:grid;place-items:center;width:100%;height:56px}',
+    S + ' .hs-kal-cip-obr .hs-kal-ikona{width:44px;height:44px;color:var(--hs-kal-zelena);stroke-width:1.5}',
     S + ' .hs-kal-cip-obr img{display:block;max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}',
     S + ' [data-hs-kal="cipy-typ"] .hs-kal-cip-pocet{font-size:13px}',
     S + ' .hs-kal-popisek{font-size:18px}',
@@ -846,7 +851,7 @@
     }
     el.cipyTyp.innerHTML = cip('data-typ', '', obrazekTypu('') + '<span>Vše</span>') + L.PORADI_TYPU.map(function (t) {
       return cip('data-typ', t, obrazekTypu(t) + '<span>' + esc(TYPY[t].nazev) + '</span>');
-    }).join('');
+    }).join('') + cip('data-rodiny', '1', '<span class="hs-kal-cip-obr">' + K.ikona('rodiny') + '</span><span>Pro rodiny</span>');
     el.cipyKdy.innerHTML = cip('data-kdy', '', 'Kdykoli') + L.KDY.map(function (k) {
       return cip('data-kdy', k[0], esc(k[1]));
     }).join('') + cip('data-kdy', 'vlastni', 'Vlastní termín');
@@ -856,11 +861,11 @@
     el.od.min = el.do.min = L.isoDen(dnes());
 
     function pocetAktivnich() {
-      return (stav.typ ? 1 : 0) + (stav.kraj ? 1 : 0) + (L.filtrujeSeDatem(stav) ? 1 : 0);
+      return (stav.typ ? 1 : 0) + (stav.rodiny ? 1 : 0) + (stav.kraj ? 1 : 0) + (L.filtrujeSeDatem(stav) ? 1 : 0);
     }
     // předvolba stránky se nepočítá jako filtr (tlačítko „Zrušit filtry“ se kvůli ní neukazuje)
     function nejakyFiltr() {
-      return !!(stav.q || L.filtrujeSeDatem(stav) || stav.kraj !== pred.kraj || stav.typ !== pred.typ);
+      return !!(stav.q || L.filtrujeSeDatem(stav) || stav.kraj !== pred.kraj || stav.typ !== pred.typ || stav.rodiny);
     }
 
     function ulozDoAdresy() {
@@ -892,6 +897,9 @@
       el.vlastni.hidden = !vlastni;
       el.cipyTyp.querySelectorAll('[data-typ]').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-typ') === stav.typ));
+      });
+      el.cipyTyp.querySelectorAll('[data-rodiny]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(!!stav.rodiny));
       });
       el.cipyKdy.querySelectorAll('[data-kdy]').forEach(function (b) {
         var k = b.getAttribute('data-kdy');
@@ -942,6 +950,10 @@
       el.cipyTyp.querySelectorAll('[data-typ]').forEach(function (b) {
         var t = b.getAttribute('data-typ');
         nastavPocetCipu(b, t ? bezTypu.filter(function (a) { return a._typy.indexOf(t) >= 0; }).length : bezTypu.length);
+      });
+      var bezRodin = L.filtruj(akce, K.stavBez(stav, 'rodiny'), ted);
+      el.cipyTyp.querySelectorAll('[data-rodiny]').forEach(function (b) {
+        nastavPocetCipu(b, bezRodin.filter(function (a) { return a.pro_rodiny; }).length);
       });
       var bezData = K.stavBez(stav, 'datum');
       el.cipyKdy.querySelectorAll('[data-kdy]').forEach(function (b) {
@@ -1037,7 +1049,7 @@
         : '<span>všechny nadcházející akce</span>');
       // hledání: kolik akcí odpovídá textu mimo zvolené filtry
       var mimo = 0;
-      if (stav.q && (stav.typ || stav.kraj || L.filtrujeSeDatem(stav))) {
+      if (stav.q && (stav.typ || stav.rodiny || stav.kraj || L.filtrujeSeDatem(stav))) {
         var s = L.prazdnyStav();
         s.q = stav.q;
         mimo = L.filtruj(akce, s, ted).length - vysledek.length;
@@ -1216,6 +1228,12 @@
       zmena();
     });
     el.cipyTyp.addEventListener('click', function (e) {
+      var r = e.target.closest('[data-rodiny]');
+      if (r) {
+        stav.rodiny = stav.rodiny ? '' : '1';
+        zmena();
+        return;
+      }
       var b = e.target.closest('[data-typ]');
       if (!b) return;
       stav.typ = b.getAttribute('data-typ');

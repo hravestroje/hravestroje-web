@@ -2263,7 +2263,8 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikolajkowy-express-jaworzyna-slaska/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikolajkowy-express-jaworzyna-sdileni.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikolajkowy-express-jaworzyna-2026.jpg",
-   "popis": "Vánoční stanice svatého Mikuláše v železničním muzeu: setkání s Mikulášem, poštovní vůz, vánoční dílny a venkovní hra."
+   "popis": "Vánoční stanice svatého Mikuláše v železničním muzeu: setkání s Mikulášem, poštovní vůz, vánoční dílny a venkovní hra.",
+   "pro_rodiny": true
   },
   {
    "id": "eeac527942bf",
@@ -3379,7 +3380,8 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retrovlakem-na-trutnovske-vanoce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retrovlak-trutnovske-vanoce-scena.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/retrovlakem-na-trutnovske-vanoce.jpg",
-   "popis": "Výletní jízda retrovlakem H&H železniční společnosti z Mladé Boleslavi přes Nymburk a Novou Paku na Trutnovské Vánoce a adventní řemeslné trhy na Krakonošově náměstí."
+   "popis": "Výletní jízda retrovlakem H&H železniční společnosti z Mladé Boleslavi přes Nymburk a Novou Paku na Trutnovské Vánoce a adventní řemeslné trhy na Krakonošově náměstí.",
+   "pro_rodiny": true
   },
   {
    "id": "82af2a1eec05",
@@ -3481,7 +3483,8 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocnim-vlakem-na-predstaveni-osoblaha/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocnim-vlakem-na-predstaveni-osoblaha-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocnim-vlakem-na-predstaveni-osoblaha-plakat-2026.jpg",
-   "popis": "Vánočním vlakem na představení po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: vystoupení dětí ve vánočním kamionu, Vánoční příběh tří Santů, něco na zahřátí."
+   "popis": "Vánočním vlakem na představení po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: vystoupení dětí ve vánočním kamionu, Vánoční příběh tří Santů, něco na zahřátí.",
+   "pro_rodiny": true
   },
   {
    "id": "356c28caf8a6",
@@ -3967,7 +3970,8 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-a-kolejist-zbiroh/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-a-kolejist-zbiroh-sdileni.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat.jpg",
-   "popis": "Modelová kolejiště H0e, H0 a G, modely TT a z papíru, hrací koutek s 3D vláčky, malý strojvedoucí. Vstupné dobrovolné."
+   "popis": "Modelová kolejiště H0e, H0 a G, modely TT a z papíru, hrací koutek s 3D vláčky, malý strojvedoucí. Vstupné dobrovolné.",
+   "pro_rodiny": true
   },
   {
    "id": "92722f0a3564",
@@ -4147,7 +4151,8 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce/den-deti-na-zubacce-korenov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-234.jpg",
-   "popis": "Den dětí na ozubnicové trati Tanvald – Kořenov – Harrachov s ozubnicovou lokomotivou řady 715."
+   "popis": "Den dětí na ozubnicové trati Tanvald – Kořenov – Harrachov s ozubnicovou lokomotivou řady 715.",
+   "pro_rodiny": true
   },
   {
    "id": "7915e2e865ee",
@@ -4308,7 +4313,8 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce-vlaky/pohadkova-sobota-na-zubacce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-237.jpg",
-   "popis": "Tematická sobota pro rodiny s dětmi na ozubnicové dráze Tanvald – Kořenov – Harrachov s jízdami s ozubnicovou lokomotivou."
+   "popis": "Tematická sobota pro rodiny s dětmi na ozubnicové dráze Tanvald – Kořenov – Harrachov s jízdami s ozubnicovou lokomotivou.",
+   "pro_rodiny": true
   },
   {
    "id": "d30a2cc138bb",

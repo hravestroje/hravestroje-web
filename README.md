@@ -217,6 +217,7 @@ V `kalendar/doplnky.json` je u každého článku (klíč = **přesná adresa č
 | `"obrazek"` | `"https://…/novy-obrazek.jpg"` | použije vlastní obrázek místo obrázku z článku |
 | `"dny"` | `["2026-11-07", "2026-11-08", "2026-11-14"]` | akce se koná **jen v tyto dny** – v kalendáři bude v každém z nich (data ve tvaru RRRR-MM-DD) |
 | `"dny_v_tydnu"` | `["so", "ne"]` | akce se koná **jen v tyto dny v týdnu** mezi začátkem a koncem z článku (`po`, `ut`, `st`, `ct`, `pa`, `so`, `ne`) |
+| `"pro_rodiny"` | `true` | akce dostane štítek **„Pro rodiny“** (jen dopravní akce, které mají podle pořadatele program pro děti); v kalendáři jde podle něj filtrovat tlačítkem „Pro rodiny“ mezi typy (v adrese `?rodiny=1`) |
 
 **Konkrétní dny (`"dny"`, `"dny_v_tydnu"`)** se hodí pro akce, které mají v článku dlouhé
 období (např. „3. 10.–30. 12.“), ale jezdí jen v některé dny. Bez nich by byla akce mezi

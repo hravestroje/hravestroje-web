@@ -256,4 +256,21 @@ test('kostra: žádné cookies, žádné cizí skripty', () => {
   }
 });
 
+test('Pro rodiny: štítek na kartě, filtr v „Vybráno“, klíč v adrese', () => {
+  const data = [
+    { id: 'r1', nazev: 'Expres pro děti', zacatek: '2026-12-05', typy: ['vlaky'], kraj: 'Zlínský kraj', pro_rodiny: true, url: 'https://www.hravestroje.cz/kalendar-dopravnich-akci/r1/' },
+    { id: 'r2', nazev: 'Obyčejná jízda', zacatek: '2026-12-05', typy: ['vlaky'], kraj: 'Zlínský kraj', url: 'https://www.hravestroje.cz/kalendar-dopravnich-akci/r2/' },
+  ];
+  const akce = L.pripravAkce({ akce: data }, TED);
+  const html = K.seznamHtml(akce, { ted: TED, mon: null, reklamaKazda: 0 });
+  assert.equal((html.match(/<li class="hs-kal-rodiny">/g) || []).length, 1, 'štítek jen u akce pro rodiny');
+  assert.ok(/<li class="hs-kal-rodiny"><svg[^>]*class="[^"]*hs-kal-ikona[^"]*"[\s\S]*?<\/svg>Pro rodiny<\/li>/.test(html), 'štítek má ikonu a text');
+  const stav = Object.assign(L.prazdnyStav(), { rodiny: '1' });
+  assert.deepEqual(K.popisFiltru(stav, TED).map((p) => p.klic + ':' + p.text), ['rodiny:Pro rodiny']);
+  assert.equal(L.filtruj(akce, stav, TED).length, 1);
+  assert.equal(L.filtruj(akce, K.stavBez(stav, 'rodiny'), TED).length, 2, 'stavBez(rodiny) vrátí všechny akce');
+  assert.equal(H.adresaSFiltry('?rodiny=1&utm_source=x&typ=vlaky', 'kraj=Zl'), '?utm_source=x&kraj=Zl', 'rodiny je klíč filtrů kalendáře');
+  assert.equal(H.adresaSFiltry('?utm_source=x', L.adresaZeStavu(stav)), '?utm_source=x&rodiny=1');
+});
+
 console.log(`OK: ${pocet} testů vložitelného kalendáře (hs-kalendar.js)`);

@@ -190,6 +190,38 @@ test('stav v adrese: uložení a načtení (sdílení odkazu)', () => {
   assert.equal(L.adresaZeStavu(L.prazdnyStav()), '');
 });
 
+test('Pro rodiny: pro_rodiny z dat projde, filtr rodiny jde kombinovat s ostatními', () => {
+  const data = { akce: [
+    { id: 'r1', nazev: 'Mikulášský expres', zacatek: '2026-12-05', typy: ['vlaky'], kraj: 'Jihomoravský kraj', pro_rodiny: true },
+    { id: 'r2', nazev: 'Jízda pro dospělé', zacatek: '2026-12-05', typy: ['vlaky'], kraj: 'Jihomoravský kraj' },
+    { id: 'r3', nazev: 'Den dětí na zubačce', zacatek: '2026-12-06', typy: ['auta'], kraj: 'Zlínský kraj', pro_rodiny: true },
+    { id: 'r4', nazev: 'Špatná hodnota', zacatek: '2026-12-06', typy: ['auta'], pro_rodiny: 'ano' },
+  ] };
+  const akce = L.pripravAkce(data, TED);
+  assert.deepEqual(akce.map((a) => a.pro_rodiny), [true, false, true, false], 'jen přesné true');
+  const f = (s) => nazvy(L.filtruj(akce, Object.assign(L.prazdnyStav(), s), TED));
+  assert.deepEqual(f({}).length, 4);
+  assert.deepEqual(f({ rodiny: '1' }), ['Mikulášský expres', 'Den dětí na zubačce']);
+  assert.deepEqual(f({ rodiny: '1', typ: 'vlaky' }), ['Mikulášský expres']);
+  assert.deepEqual(f({ rodiny: '1', kraj: 'Zlínský kraj' }), ['Den dětí na zubačce']);
+  assert.deepEqual(f({ rodiny: '1', q: 'zubačce' }), ['Den dětí na zubačce']);
+  assert.deepEqual(f({ rodiny: '1', kdy: 'pristi-mesic', typ: 'auta' }), ['Den dětí na zubačce']);
+  assert.deepEqual(f({ rodiny: '1', kdy: 'vikend' }), [], 'termín se uplatní i s filtrem rodiny');
+  assert.deepEqual(f({ q: 'pro rodiny' }), ['Mikulášský expres', 'Den dětí na zubačce'], 'hledání „pro rodiny“');
+});
+
+test('Pro rodiny: stav v adrese (rodiny=1), ostatní parametry zůstanou', () => {
+  const s = Object.assign(L.prazdnyStav(), { typ: 'vlaky', rodiny: '1', kraj: 'Zlínský kraj' });
+  const qs = L.adresaZeStavu(s);
+  assert.ok(new URLSearchParams(qs).get('rodiny') === '1');
+  assert.deepEqual(L.stavZAdresy('?' + qs), s);
+  assert.equal(L.stavZAdresy('?rodiny=1').rodiny, '1');
+  assert.equal(L.stavZAdresy('?rodiny=0').rodiny, '', 'jen rodiny=1');
+  assert.equal(L.stavZAdresy('?typ=vlaky').rodiny, '');
+  assert.equal(L.adresaZeStavu(L.prazdnyStav()), '', 'bez filtru prázdná adresa');
+  assert.ok(L.ikona('rodiny').includes('currentColor') && L.ikona('rodiny').includes('<circle'), 'ikona rodiny je SVG s currentColor');
+});
+
 test('výběr měsíce: 12 měsíců dopředu přes přelom roku', () => {
   const m = L.mesiceDopredu(TED, 12);
   assert.equal(m.length, 12);

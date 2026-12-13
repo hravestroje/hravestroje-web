@@ -160,7 +160,10 @@ ok(ogImage(og('property="og:image" content="https://a/b.jpg"')) === 'https://a/b
 const a = { url: clanek, obrazek: 'https://cdn.example/novy-og.jpg' };
 ok(pouzijDoplnek(a, { obrazek: 'https://cdn.example/rucni.jpg' }).obrazek === 'https://cdn.example/rucni.jpg', 'doplnky.json: vlastní obrázek má přednost i před og:image');
 ok(pouzijDoplnek(a, { obrazek: 'zastupny' }).obrazek === null, 'doplnky.json: zastupny');
-console.log(`OK: ${pripady.length + 4} případů výběru obrázku (og:image → JSON-LD → doplnky.json)`);
+ok(pouzijDoplnek(a, { pro_rodiny: true }).pro_rodiny === true, 'doplnky.json: pro_rodiny true se přenese na akci');
+ok(!('pro_rodiny' in pouzijDoplnek(a, {})) && !('pro_rodiny' in pouzijDoplnek(a, { pro_rodiny: false })) && !('pro_rodiny' in pouzijDoplnek(a, { pro_rodiny: 'ano' })), 'doplnky.json: bez true se pole nepřidá');
+ok(pouzijDoplnek(a, { pro_rodiny: true, kraj: 'Zlínský kraj' }).kraj === 'Zlínský kraj', 'doplnky.json: pro_rodiny nepřekáží ostatním polím');
+console.log(`OK: ${pripady.length + 7} případů výběru obrázku (og:image → JSON-LD → doplnky.json)`);
 JS
 
 echo "== 2b) Typy podle klíčových slov"

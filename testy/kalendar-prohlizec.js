@@ -33,6 +33,7 @@ const DATA = {
     ['t6', 'Jízda motoráčkem', 20, 'Jihomoravský kraj', 'vlaky', 'Znojmo'],
   ].map(([id, nazev, posun, kraj, typ, obec]) => ({
     id, nazev, zacatek: den(posun), kraj, obec, typy: [typ],
+    ...(id === 't2' || id === 't5' ? { pro_rodiny: true } : {}), // štítek „Pro rodiny“
     url: 'https://www.hravestroje.cz/kalendar-dopravnich-akci/' + id + '/', obrazek: null,
   })),
 };
@@ -109,6 +110,42 @@ const falesnaInstalace = (vysledek) => {
       await p.click('#zrusit');
       ok((await p.$$('.karta')).length === 6, 'Zrušit filtry vypne i Moje oblíbené');
       ok((await ctx.cookies()).length === 0, 'žádné cookies');
+      await ctx.close();
+      n++;
+    }
+
+    // ---------- Pro rodiny ----------
+    {
+      const ctx = await novyKontext(browser);
+      const p = await otevri(ctx, ADR);
+      const panel = async (pg) => { if (!(await viditelny(pg, '[data-rodiny]'))) await pg.click('#prepinac-filtru'); }; // na mobilu sbalený panel filtrů
+      await panel(p);
+      ok(await p.$$eval('#cipy-typ .cip', (c) => c[c.length - 1].getAttribute('data-rodiny') === '1' && c[c.length - 1].textContent.trim() === 'Pro rodiny' && !!c[c.length - 1].querySelector('svg')),
+        'chip Pro rodiny je poslední v řádku typů a má ikonu');
+      ok(await p.$$eval('.karta .stitky .rodiny', (s) => s.length === 2 && s.every((x) => x.textContent.trim() === 'Pro rodiny' && !!x.querySelector('svg'))), 'štítek Pro rodiny jen u 2 akcí');
+      ok((await p.$$('.karta')).length === 6, 'bez filtru 6 akcí');
+      await panel(p);
+      await p.click('[data-rodiny]');
+      ok((await p.$$eval('.karta', (k) => k.map((x) => x.id))).join() === 'akce-t2,akce-t5', 'filtr Pro rodiny');
+      ok(await p.$eval('[data-rodiny]', (b) => b.getAttribute('aria-pressed')) === 'true', 'chip je aktivní');
+      ok(await p.$eval('[data-typ=""]', (b) => b.getAttribute('aria-pressed')) === 'true', 'Vše zůstává aktivní (druh techniky se nevybral)');
+      ok(new URL(p.url()).searchParams.get('rodiny') === '1', 'adresa má rodiny=1: ' + p.url());
+      ok(await viditelny(p, '#zrusit') && (await p.textContent('#pocet-filtru')) === '1', 'Zrušit filtry a počet filtrů');
+      await panel(p);
+      await p.click('[data-typ="auta"]');
+      ok((await p.$$eval('.karta', (k) => k.map((x) => x.id))).join() === 'akce-t5', 'Pro rodiny + typ auta');
+      await panel(p);
+      await p.click('[data-typ=""]');
+      await p.click('#zrusit');
+      ok((await p.$$('.karta')).length === 6 && !new URL(p.url()).searchParams.has('rodiny'), 'Zrušit filtry vypne Pro rodiny');
+      const p2 = await otevri(ctx, ADR + '?rodiny=1&typ=traktory');
+      ok((await p2.$$eval('.karta', (k) => k.map((x) => x.id))).join() === 'akce-t2', 'sdílený odkaz ?rodiny=1&typ=traktory');
+      await panel(p2);
+      ok(await p2.$eval('[data-rodiny]', (b) => b.getAttribute('aria-pressed')) === 'true', 'chip aktivní po načtení odkazu');
+      await panel(p2);
+      await p2.click('[data-rodiny]');
+      ok(!new URL(p2.url()).searchParams.has('rodiny') && new URL(p2.url()).searchParams.get('typ') === 'traktory', 'druhý klik chip vypne, typ zůstane');
+      ok(chybyStranky.length === 0, 'chyby JS: ' + chybyStranky.join(' | '));
       await ctx.close();
       n++;
     }

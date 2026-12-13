@@ -469,6 +469,8 @@ a { color: var(--zelena); }
   border-radius: 999px;
 }
 .stitky .ikona { color: var(--zelena); }
+.stitky .rodiny { color: #7a4b00; background: #fff1cf; }
+.stitky .rodiny .ikona { color: #b36b00; }
 .stitky .pozor { color: #fff; background: var(--cihlova); }
 .stitky .probiha { color: var(--cihlova); background: var(--cihlova-svetla); }
 .stitky .obdobi { color: var(--zelena-tmava); background: var(--zelena-svetla); }

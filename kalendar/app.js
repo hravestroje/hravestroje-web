@@ -71,7 +71,7 @@
 
   el.cipyTyp.innerHTML = cip('data-typ', '', 'Vše') + L.PORADI_TYPU.map(function (t) {
     return cip('data-typ', t, (t === 'ostatni' ? '' : L.ikona(t)) + '<span>' + esc(TYPY[t].nazev) + '</span>');
-  }).join('');
+  }).join('') + cip('data-rodiny', '1', L.ikona('rodiny') + '<span>Pro rodiny</span>');
   el.cipyKdy.innerHTML = cip('data-kdy', '', 'Kdykoli') + L.KDY.map(function (k) {
     return cip('data-kdy', k[0], esc(k[1]));
   }).join('') + cip('data-kdy', 'vlastni', 'Vlastní termín');
@@ -81,7 +81,7 @@
   el.od.min = el.do.min = L.isoDen(new Date());
 
   function pocetAktivnich() {
-    return (stav.typ ? 1 : 0) + (stav.kraj ? 1 : 0) + (L.filtrujeSeDatem(stav) ? 1 : 0);
+    return (stav.typ ? 1 : 0) + (stav.rodiny ? 1 : 0) + (stav.kraj ? 1 : 0) + (L.filtrujeSeDatem(stav) ? 1 : 0);
   }
 
   function nejakyFiltr() {
@@ -109,6 +109,9 @@
     el.vlastni.hidden = !vlastni;
     el.cipyTyp.querySelectorAll('[data-typ]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-typ') === stav.typ));
+    });
+    el.cipyTyp.querySelectorAll('[data-rodiny]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(!!stav.rodiny));
     });
     el.cipyKdy.querySelectorAll('[data-kdy]').forEach(function (b) {
       var k = b.getAttribute('data-kdy');
@@ -208,6 +211,7 @@
     a._typy.forEach(function (t) {
       stitky.push('<li>' + (t === 'ostatni' ? '' : L.ikona(t)) + TYPY[t].nazev + '</li>');
     });
+    if (a.pro_rodiny) stitky.push('<li class="rodiny">' + L.ikona('rodiny') + 'Pro rodiny</li>');
     if (a.kraj) stitky.push('<li>' + esc(a.kraj) + '</li>');
 
     var oblibena = zarizeni.jeOblibena(a.id);
@@ -470,6 +474,12 @@
   });
   el.kraj.addEventListener('change', function () { stav.kraj = el.kraj.value; zmena(); });
   el.cipyTyp.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-rodiny]');
+    if (r) {
+      stav.rodiny = stav.rodiny ? '' : '1';
+      zmena();
+      return;
+    }
     var b = e.target.closest('[data-typ]');
     if (!b) return;
     stav.typ = b.getAttribute('data-typ');

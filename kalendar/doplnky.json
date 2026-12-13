@@ -1,5 +1,5 @@
 {
- "_navod": "Ruční opravy pro jednotlivé články. Klíč = přesná adresa článku. Lze nastavit: \"kraj\" (název kraje), \"typy\" (seznam z: vlaky, traktory, auta, lode, letadla, ostatni) a \"obrazek\" (\"zastupny\" = skrýt obrázek článku a ukázat jednotný zástupný obrázek, nebo adresa vlastního obrázku https://…). Konkrétní dny konání: \"dny\" (seznam dat, např. [\"2026-11-07\", \"2026-11-08\"]) nebo \"dny_v_tydnu\" (např. [\"so\", \"ne\"] – jen tyto dny mezi začátkem a koncem akce); akce se pak v kalendáři ukáže v každý takový den. Řádky začínající podtržítkem se ignorují. Návod je v README v části Kalendář akcí.",
+ "_navod": "Ruční opravy pro jednotlivé články. Klíč = přesná adresa článku. Lze nastavit: \"kraj\" (název kraje), \"typy\" (seznam z: vlaky, traktory, auta, lode, letadla, ostatni) a \"obrazek\" (\"zastupny\" = skrýt obrázek článku a ukázat jednotný zástupný obrázek, nebo adresa vlastního obrázku https://…). Konkrétní dny konání: \"dny\" (seznam dat, např. [\"2026-11-07\", \"2026-11-08\"]) nebo \"dny_v_tydnu\" (např. [\"so\", \"ne\"] – jen tyto dny mezi začátkem a koncem akce); akce se pak v kalendáři ukáže v každý takový den. Štítek „Pro rodiny“: \\\"pro_rodiny\\\": true (jen akce, které mají podle pořadatele program pro děti; v kalendáři se ukáže štítek a jde podle něj filtrovat). Řádky začínající podtržítkem se ignorují. Návod je v README v části Kalendář akcí.",
  "https://www.hravestroje.cz/kalendar-dopravnich-akci-priklad/": {
   "kraj": "Jihomoravský kraj",
   "typy": [
@@ -83,5 +83,23 @@
  },
  "https://www.hravestroje.cz/kalendar-dopravnich-akci/rozsviceni-vanocni-tramvaje-strasice/": {
   "kraj": "Plzeňský kraj"
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikolajkowy-express-jaworzyna-slaska/": {
+  "pro_rodiny": true
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci/retrovlakem-na-trutnovske-vanoce/": {
+  "pro_rodiny": true
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocnim-vlakem-na-predstaveni-osoblaha/": {
+  "pro_rodiny": true
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-a-kolejist-zbiroh/": {
+  "pro_rodiny": true
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce/den-deti-na-zubacce-korenov/": {
+  "pro_rodiny": true
+ },
+ "https://www.hravestroje.cz/kalendar-dopravnich-akci-podle-akce-vlaky/pohadkova-sobota-na-zubacce/": {
+  "pro_rodiny": true
  }
 }

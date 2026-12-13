@@ -25,7 +25,8 @@ for (let i = 0; i < 20; i++) {
   AKCE.akce.push({
     id: 'x' + i, nazev: 'Testovací akce ' + i, zacatek: L.isoDen(d), typy: [TYPY[i % 5]], kraj: KRAJE[i % 3],
     obec: 'Obec ' + i, misto: 'Místo ' + i, url: 'https://www.hravestroje.cz/kalendar-dopravnich-akci/test-' + i + '/',
-    obrazek: i % 4 ? null : 'http://127.0.0.1/neexistuje-' + i + '.jpg', popis: 'Popis ' + i
+    obrazek: i % 4 ? null : 'http://127.0.0.1/neexistuje-' + i + '.jpg', popis: 'Popis ' + i,
+    ...(i % 6 === 2 ? { pro_rodiny: true } : {}) // x2, x8, x14: štítek „Pro rodiny“
   });
 }
 AKCE.akce.push({ id: 'prob', nazev: 'Probíhající výstava', zacatek: '2026-10-20', konec: '2026-11-30', typy: ['vlaky'], kraj: 'Zlínský kraj', obec: 'Zlín' });
@@ -52,6 +53,8 @@ async function stranka(browser, viewport, adresa) {
   page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1|https:\/\/cdn\.myshoptet\.com\/usr\/www\.hravestroje\.cz\/|data:|blob:)/.test(r.url())) cizi.push(r.url()); });
   page.on('pageerror', (e) => chyby.push(String(e)));
   await page.route('**/kalendar/akce.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(AKCE) }));
+  // víkendové přehledy z repozitáře (prehledy.json) by přidaly karty navíc – test počítá jen ukázková data
+  await page.route('**/kalendar/prehledy.json', (r) => r.fulfill({ contentType: 'application/json', body: '{"prehledy":[]}' }));
   await page.route('**/produkty/produkty.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(PRODUKTY) }));
   await page.route(/neexistuje/, (r) => r.fulfill({ status: 404, body: '' }));
   await page.goto(adresa);
@@ -176,6 +179,40 @@ const STYL_SABLONY = () => {
       ok(r3.kraje.every((t) => t.includes('Zlínský kraj')), `${nazev}: sdílený odkaz – jen Zlínský kraj`);
       ok(/^Nalezeno: /.test(r3.souhrn), `${nazev}: souhrn ${r3.souhrn}`);
       await s.context.close();
+
+      // 3b) Pro rodiny: chip s počtem, štítek na kartě, filtr v adrese, kombinace s krajem
+      const rod = await stranka(browser, viewport, `${demo}?hs-kal-dnes=${DNES}&utm_source=test`);
+      await cekejNaKarty(rod.page);
+      const nR = ocekavanyPocet('?rodiny=1');
+      ok(nR === 3, `${nazev}: čekám 3 akce pro rodiny, je ${nR}`);
+      const chip = await rod.page.evaluate(() => {
+        const c = [...document.querySelectorAll('#hs-kalendar [data-hs-kal="cipy-typ"] .hs-kal-cip')];
+        const posledni = c[c.length - 1];
+        return { posledni: posledni.getAttribute('data-rodiny'), text: posledni.textContent.replace(/\s+/g, ' ').trim(), ikona: !!posledni.querySelector('svg.hs-kal-ikona'),
+          stitku: document.querySelectorAll('#hs-kalendar .hs-kal-stitky .hs-kal-rodiny').length, ikonaVelka: posledni.querySelector('svg').getBoundingClientRect().width };
+      });
+      ok(chip.posledni === '1' && chip.text === 'Pro rodiny (' + nR + ')' && chip.ikona, `${nazev}: chip Pro rodiny: ${JSON.stringify(chip)}`);
+      ok(chip.ikonaVelka > 30, `${nazev}: ikona chipu je malá: ${chip.ikonaVelka}`);
+      ok(chip.stitku === 3, `${nazev}: štítků Pro rodiny na kartách ${chip.stitku}`);
+      await rod.page.click('[data-rodiny]');
+      await rod.page.waitForTimeout(100);
+      const u = new URL(rod.page.url());
+      ok(u.searchParams.get('rodiny') === '1' && u.searchParams.get('utm_source') === 'test', `${nazev}: adresa po chipu ${rod.page.url()}`);
+      ok((await rod.page.locator('#hs-kalendar article.hs-kal-karta').count()) === nR, `${nazev}: filtr Pro rodiny – karet`);
+      ok(await rod.page.locator('#hs-kalendar article.hs-kal-karta:not(:has(.hs-kal-rodiny))').count() === 0, `${nazev}: jen karty se štítkem`);
+      ok((await rod.page.textContent('[data-hs-kal="vybrano"]')).includes('Pro rodiny'), `${nazev}: Vybráno: Pro rodiny`);
+      ok(await rod.page.$eval('[data-rodiny]', (b) => b.getAttribute('aria-pressed')) === 'true', `${nazev}: chip aktivní`);
+      await rod.page.click('[data-hs-kal="sbal-kraj"]');
+      await rod.page.click('[data-kraj-cip="Hlavní město Praha"]');
+      const sK = '?rodiny=1&kraj=' + encodeURIComponent('Hlavní město Praha');
+      ok((await rod.page.locator('#hs-kalendar article.hs-kal-karta').count()) === ocekavanyPocet(sK), `${nazev}: Pro rodiny + kraj – karet`);
+      ok(rod.chyby.length === 0, `${nazev}: chyby JS: ${rod.chyby.join(' | ')}`);
+      await rod.context.close();
+      const rs = await stranka(browser, viewport, `${demo}?rodiny=1&hs-kal-dnes=${DNES}`);
+      await cekejNaKarty(rs.page);
+      ok((await rs.page.locator('#hs-kalendar article.hs-kal-karta').count()) === nR, `${nazev}: sdílený odkaz ?rodiny=1`);
+      ok(await rs.page.$eval('[data-rodiny]', (b) => b.getAttribute('aria-pressed')) === 'true', `${nazev}: chip aktivní po načtení odkazu`);
+      await rs.context.close();
 
       // 4) odkaz na konkrétní akci (#hs-kal-akce-…)
       const h = await stranka(browser, viewport, `${demo}?hs-kal-dnes=${DNES}#hs-kal-akce-x10`);
