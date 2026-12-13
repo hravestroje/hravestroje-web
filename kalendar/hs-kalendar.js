@@ -275,14 +275,16 @@
       if (a.kraj) stitky.push('<li>' + esc(a.kraj) + '</li>');
 
       return '<article class="hs-kal-karta' + (a.zruseno ? ' hs-kal-zrusena' : '') + (a.prehled ? ' hs-kal-karta-prehled' : '') + (trida ? ' ' + trida : '') + '"' + (sId ? ' id="' + esc(idKarty(a)) + '"' : '') + '>' +
-        '<div class="hs-kal-karta-obrazek' + (plakat ? ' hs-kal-s-plakatem' : '') + '" data-typ="' + typ + '">' +
+        // Obrázek i nadpis vedou na stejný cíl jako tlačítko „Více o akci“ (Renča 13. 12. 2026)
+        (url ? '<a class="hs-kal-karta-obrazek' + (plakat ? ' hs-kal-s-plakatem' : '') + '" data-typ="' + typ + '" href="' + esc(url) + '" tabindex="-1" aria-hidden="true">'
+          : '<div class="hs-kal-karta-obrazek' + (plakat ? ' hs-kal-s-plakatem' : '') + '" data-typ="' + typ + '">') +
           (plakat ? '<img class="hs-kal-plakat-pozadi" src="' + esc(plakat) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
             '<img class="hs-kal-plakat" src="' + esc(plakat) + '" alt="Plakát: ' + esc(a.nazev) + '" loading="lazy" decoding="async">'
           : img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : zastupny(typ)) +
           datumBadge(a, p, ted) +
-        '</div>' +
+        (url ? '</a>' : '</div>') +
         '<div class="hs-kal-karta-telo">' +
-          '<h3>' + esc(a.nazev) + '</h3>' +
+          '<h3>' + (url ? '<a class="hs-kal-karta-nazev" href="' + esc(url) + '">' + esc(a.nazev) + '</a>' : esc(a.nazev)) + '</h3>' +
           '<p class="hs-kal-termin"><time datetime="' + esc(konkretniDen ? L.isoDen(p.den) : a.zacatek) + '">' +
             esc(konkretniDen ? L.formatDenKonani(p.den, ted) : L.formatTermin(a, ted)) + '</time></p>' +
           (misto ? '<p class="hs-kal-misto">' + ikona('misto') + '<span>' + esc(misto) + '</span></p>' : '') +
@@ -585,6 +587,9 @@
     S + ' .hs-kal-karta{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#fff;border-radius:var(--hs-kal-radius);box-shadow:var(--hs-kal-stin);scroll-margin-top:90px}',
     S + ' .hs-kal-karta.hs-kal-zvyraznena{outline:3px solid var(--hs-kal-cihlova);outline-offset:2px}',
     S + ' .hs-kal-karta-obrazek{position:relative;aspect-ratio:16/9;background:var(--hs-kal-zelena-svetla)}',
+    S + ' a.hs-kal-karta-obrazek{display:block;color:inherit;text-decoration:none;cursor:pointer}',
+    S + ' a.hs-kal-karta-nazev{color:inherit;text-decoration:none}',
+    S + ' a.hs-kal-karta-nazev:hover,' + S + ' a.hs-kal-karta-nazev:focus-visible{color:var(--hs-kal-zelena);text-decoration:underline}',
     S + ' .hs-kal-karta-obrazek img,' + S + ' .hs-kal-produkt-obrazek img{display:block;width:100%;height:100%;margin:0;object-fit:cover}',
     S + ' .hs-kal-zastupny{position:relative;display:grid;place-items:center;height:100%;overflow:hidden;color:#fff;' +
       'background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.12) 0 18%,transparent 19%),radial-gradient(circle at 10% 95%,rgba(255,255,255,.08) 0 25%,transparent 26%),' +
