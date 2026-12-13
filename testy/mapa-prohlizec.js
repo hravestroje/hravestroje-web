@@ -118,7 +118,8 @@ async function cekejNaMapu(page) {
       page.on('pageerror', (e) => chybyStranky.push(e.message));
       page.on('request', (r) => {
         const u = r.url();
-        if (!/^(http:\/\/127\.0\.0\.1|data:|https:\/\/tile\.openstreetmap\.org\/|https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet\/1\.9\.4\/)/.test(u)) pozadavky.cizi.push(u);
+        // ilustrace typů jsou z našeho CDN Shoptetu (cdn.myshoptet.com/usr/www.hravestroje.cz/)
+        if (!/^(http:\/\/127\.0\.0\.1|data:|https:\/\/cdn\.myshoptet\.com\/usr\/www\.hravestroje\.cz\/|https:\/\/tile\.openstreetmap\.org\/|https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet\/1\.9\.4\/)/.test(u)) pozadavky.cizi.push(u);
       });
 
       // --- Samostatná stránka mapa/index.html ---
