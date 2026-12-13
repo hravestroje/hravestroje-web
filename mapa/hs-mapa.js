@@ -33,7 +33,25 @@
 
   var ZAKLAD_WEBU = 'https://www.hravestroje.cz/';
   var TYPY = { vlaky: 'Vlaky', traktory: 'Traktory', auta: 'Auta', lode: 'Lodě', letadla: 'Letadla', ostatni: 'Ostatní' };
-  var KDY = { vikend: 'Tento víkend', mesic: 'Tento měsíc', vse: 'Vše' };
+  // Volby „kdy“ stejné jako v kalendáři (Renča 13. 12. 2026); „vse“ = Kdykoli.
+  // Navíc výběr měsíce (kdy=2027-01) a vlastní termín (kdy=vlastni&od=…&do=…).
+  var KDY = { vse: 'Kdykoli', dnes: 'Dnes', zitra: 'Zítra', tyden: 'Tento týden', vikend: 'Tento víkend',
+    'pristi-vikend': 'Příští víkend', mesic: 'Tento měsíc', 'pristi-mesic': 'Příští měsíc' };
+  var MESICE_1P = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+
+  // Naše ilustrace typů – stejné obrázky jako ve filtru kalendáře (kalendar/hs-kalendar.js, ILUSTRACE)
+  var ILUSTRACE = {
+    '': 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/lokomotiva-parni-zelena-320.png',
+    vlaky: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_vlaku__traktoru_a_bagru_-_hrav___stroje.png',
+    traktory: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_vlaku__traktoru_a_bagru_-_hrav___stroje_(4).png',
+    auta: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_z__vodn___auto_hrav___stroje.png',
+    lode: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_lo___hrav___stroje.png',
+    letadla: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_letadla_hrav___stroje.png',
+    ostatni: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_slun____ko_hrav___stroje.png'
+  };
+  function obrazekTypu(t) {
+    return '<span class="hsm-cip-obr"><img src="' + ILUSTRACE[t || ''] + '" alt="" loading="lazy" decoding="async"></span>';
+  }
 
   // Čárové ikony 24×24 (stejné jako v kalendáři), barva přes currentColor.
   var IKONY = {
@@ -177,22 +195,52 @@
   }
 
   // Období pro filtr „kdy“: { od, do } (oba dny včetně), nebo null = bez omezení.
-  // Víkend jako v kalendáři: v pracovní den nadcházející sobota+neděle, o víkendu ten aktuální.
-  function rozsahKdy(kdy, ted) {
+  // Stejně jako rozsahData v kalendar/logika.js: víkend v pracovní den nadcházející sobota+neděle,
+  // o víkendu ten aktuální; týden = zbytek aktuálního týdne do neděle.
+  // vlastni = { od: '2026-12-20', do: '2026-12-27' } pro kdy === 'vlastni'.
+  function rozsahKdy(kdy, ted, vlastni) {
     var dnes = dnesniDen(ted);
     var d = dnes.getDay(); // 0 = neděle
-    if (kdy === 'vikend') {
-      var sobota = d === 0 ? pridejDny(dnes, -1) : pridejDny(dnes, 6 - d);
-      return { od: d === 0 ? dnes : sobota, do: pridejDny(sobota, 1) };
+    var sobota = d === 0 ? pridejDny(dnes, -1) : pridejDny(dnes, 6 - d);
+    switch (kdy) {
+      case 'dnes': return { od: dnes, do: dnes };
+      case 'zitra': return { od: pridejDny(dnes, 1), do: pridejDny(dnes, 1) };
+      case 'tyden': return { od: dnes, do: pridejDny(dnes, (7 - d) % 7) };
+      case 'vikend': return { od: d === 0 ? dnes : sobota, do: pridejDny(sobota, 1) };
+      case 'pristi-vikend': return { od: pridejDny(sobota, 7), do: pridejDny(sobota, 8) };
+      case 'mesic': return { od: dnes, do: new Date(dnes.getFullYear(), dnes.getMonth() + 1, 0) };
+      case 'pristi-mesic': return { od: new Date(dnes.getFullYear(), dnes.getMonth() + 1, 1), do: new Date(dnes.getFullYear(), dnes.getMonth() + 2, 0) };
     }
-    if (kdy === 'mesic') return { od: dnes, do: new Date(dnes.getFullYear(), dnes.getMonth() + 1, 0) };
+    var m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(kdy || '');
+    if (m) return { od: new Date(+m[1], +m[2] - 1, 1), do: new Date(+m[1], +m[2], 0) };
+    if (kdy === 'vlastni' && vlastni) {
+      var od = den(vlastni.od), dok = den(vlastni.do);
+      if (!od && !dok) return null;
+      if (od && dok && od > dok) { var x = od; od = dok; dok = x; }
+      return { od: od || new Date(-8.64e15), do: dok || new Date(8.64e15) };
+    }
     return null;
   }
 
-  // filtr: { typ: 'vlaky'|'' , kraj: 'Zlínský kraj'|'', kdy: 'vikend'|'mesic'|'vse' }
+  // Platná hodnota „kdy“ (z adresy nebo atributu): volba z KDY, měsíc RRRR-MM, nebo vlastni
+  function platneKdy(kdy) {
+    return KDY[kdy] || kdy === 'vlastni' || /^\d{4}-(0[1-9]|1[0-2])$/.test(kdy || '') ? kdy : 'vse';
+  }
+
+  // 12 měsíců dopředu od aktuálního: [{ hodnota: '2026-12', nazev: 'prosinec 2026' }, …]
+  function mesiceDopredu(ted, pocet) {
+    var d = dnesniDen(ted), vysledek = [];
+    for (var i = 0; i < (pocet || 12); i++) {
+      var m = new Date(d.getFullYear(), d.getMonth() + i, 1);
+      vysledek.push({ hodnota: m.getFullYear() + '-' + (m.getMonth() < 9 ? '0' : '') + (m.getMonth() + 1), nazev: MESICE_1P[m.getMonth()] + ' ' + m.getFullYear() });
+    }
+    return vysledek;
+  }
+
+  // filtr: { typ: 'vlaky'|'' , kraj: 'Zlínský kraj'|'', kdy: 'vikend'|'mesic'|'2027-01'|'vlastni'|'vse'|…, od, do }
   function filtruj(polozky, filtr, ted) {
     filtr = filtr || {};
-    var rozsah = rozsahKdy(filtr.kdy, ted);
+    var rozsah = rozsahKdy(filtr.kdy, ted, { od: filtr.od, do: filtr.do });
     return (polozky || []).filter(function (p) {
       if (filtr.typ && p.typy.indexOf(filtr.typ) < 0) return false;
       if (filtr.kraj && p.kraj !== filtr.kraj) return false;
@@ -270,10 +318,10 @@
     return n + ' ' + (n === 1 ? 'místo' : n >= 2 && n <= 4 ? 'místa' : 'míst');
   }
 
-  // Náhledový obrázek akce (plakát / úvodní obrázek článku); bez obrázku ikonka typu
+  // Náhledový obrázek akce (plakát / úvodní obrázek článku); bez obrázku naše ilustrace typu
   function nahled(p, trida) {
     if (p.obrazek) return '<span class="hsm-nahled ' + trida + '"><img src="' + esc(p.obrazek) + '" alt="" loading="lazy" decoding="async"></span>';
-    return '<span class="hsm-karta-typ" title="' + esc(TYPY[p.typ]) + '">' + ikona(p.typ) + '</span>';
+    return '<span class="hsm-nahled hsm-nahled-ilustrace ' + trida + '" title="' + esc(TYPY[p.typ]) + '"><img src="' + (ILUSTRACE[p.typ] || ILUSTRACE.ostatni) + '" alt="" loading="lazy" decoding="async"></span>';
   }
 
   // Karta po kliknutí na bod: místo, (vzdálenost) a akce s datem, názvem a odkazem na článek
@@ -318,20 +366,34 @@
     S + ' .hsm-filtry{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}' +
     S + ' .hsm-skupina{display:flex;flex-direction:column;min-width:0}' +
     S + ' .hsm-radek{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0;min-width:0}' +
-    S + ' .hsm-popisek{display:block;font-size:.8em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--hsm-tlumeny);padding:0;margin:0 0 6px}' +
-    S + ' button.hsm-cip{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 13px;min-height:38px;border:1px solid var(--hsm-okraj);' +
-      'border-radius:999px;background:#fff;color:var(--hsm-zelena-tmava);font:inherit;font-size:.92em;font-weight:600;line-height:1.2;cursor:pointer;' +
-      'box-shadow:none;text-transform:none;letter-spacing:normal;width:auto;height:auto;text-shadow:none}' +
-    S + ' button.hsm-cip:hover{border-color:var(--hsm-zelena);background:var(--hsm-zelena-svetla)}' +
+    // Filtry ve stejné velikosti a podobě jako v kalendáři (hs-kalendar.js, Renča 13. 12. 2026)
+    S + ' .hsm-popisek{display:block;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--hsm-text);padding:0;margin:0 0 8px}' +
+    S + ' .hsm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    S + ' button.hsm-cip{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 16px;min-height:44px;border:2px solid var(--hsm-zelena);' +
+      'border-radius:999px;background:#fff;color:var(--hsm-zelena);font:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;' +
+      'box-shadow:none;text-transform:none;letter-spacing:normal;width:auto;height:auto;text-shadow:none;-webkit-tap-highlight-color:transparent}' +
+    S + ' button.hsm-cip:hover{background:var(--hsm-zelena-svetla)}' +
     S + ' button.hsm-cip[aria-pressed="true"]{background:var(--hsm-zelena);border-color:var(--hsm-zelena);color:#fff}' +
-    S + ' button.hsm-cip:focus-visible,' + S + ' select.hsm-vyber:focus-visible,' + S + ' button.hsm-poloha:focus-visible,' + S + ' a:focus-visible{outline:3px solid var(--hsm-cihlova);outline-offset:2px}' +
+    S + ' .hsm-typy{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}' +
+    S + ' button.hsm-cip-typ{display:grid;grid-template-rows:56px auto;justify-items:center;align-content:start;gap:2px;width:100%;min-height:0;padding:8px 6px 6px;' +
+      'border-radius:14px;border:2px solid var(--hsm-okraj);background:#fff;color:var(--hsm-text);font-size:15px;text-align:center}' +
+    S + ' button.hsm-cip-typ:hover{border-color:var(--hsm-zelena);background:#fff}' +
+    S + ' button.hsm-cip-typ[aria-pressed="true"]{color:var(--hsm-zelena-tmava);background:var(--hsm-zelena-svetla);border-color:var(--hsm-zelena);box-shadow:0 0 0 1px var(--hsm-zelena)}' +
+    S + ' .hsm-cip-obr{display:grid;place-items:center;width:100%;height:56px}' +
+    S + ' .hsm-cip-obr img{display:block;max-width:100%!important;max-height:56px!important;width:auto!important;height:auto!important;margin:0!important;padding:0;border:0;border-radius:0;box-shadow:none;object-fit:contain}' +
+    S + ' .hsm-datum-volby{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}' +
+    S + ' .hsm-mesic{flex:0 1 260px;min-width:0}' +
+    S + ' .hsm-vlastni{display:flex;flex-wrap:wrap;gap:8px}' + S + ' .hsm-vlastni[hidden]{display:none}' +
+    S + ' .hsm-vlastni label{display:flex;align-items:center;gap:6px;font-weight:600}' +
+    S + ' .hsm-vlastni input{min-height:44px;margin:0;padding:6px 12px;font:inherit;font-size:16px;border:1px solid #b9c4bc;border-radius:999px;background:#fff;color:var(--hsm-text);width:auto;height:auto;box-shadow:none}' +
+    S + ' button.hsm-cip:focus-visible,' + S + ' select.hsm-vyber:focus-visible,' + S + ' select.hsm-vyber-mesic:focus-visible,' + S + ' button.hsm-poloha:focus-visible,' + S + ' a:focus-visible{outline:3px solid var(--hsm-cihlova);outline-offset:2px}' +
     S + ' .hsm-dvojice{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}' +
-    S + ' .hsm-kraj{display:flex;flex-direction:column;flex:1 1 220px;max-width:340px}' +
-    S + ' select.hsm-vyber{width:100%;min-height:40px;margin:0;padding:7px 34px 7px 12px;border:1px solid var(--hsm-okraj);border-radius:10px;background:#fff;color:var(--hsm-text);' +
-      'font:inherit;font-size:.95em;-webkit-appearance:none;appearance:none;' +
+    S + ' .hsm-kraj{display:flex;flex-direction:column;max-width:400px}' +
+    S + ' select.hsm-vyber,' + S + ' select.hsm-vyber-mesic{width:100%;min-height:46px;height:auto;margin:0;padding:10px 38px 10px 16px;border:1px solid #b9c4bc;border-radius:999px;background-color:#fff;color:var(--hsm-text);' +
+      'font:inherit;font-size:17px;-webkit-appearance:none;appearance:none;box-shadow:none;' +
       'background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%231f6f3d\' stroke-width=\'2.2\' stroke-linecap=\'round\'%3E%3Cpath d=\'M6 9l6 6 6-6\'/%3E%3C/svg%3E");' +
       'background-repeat:no-repeat;background-position:right 10px center;background-size:16px}' +
-    S + ' .hsm-kdy{flex:1 1 280px}' +
+
     S + ' .hsm-lista{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px}' +
     S + ' .hsm-pocet{margin:0;font-size:.95em;color:var(--hsm-tlumeny)}' +
     S + ' .hsm-pocet strong{color:var(--hsm-text)}' +
@@ -377,18 +439,21 @@
     S + ' .hsm-seznam-nadpis{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:1.2em;font-weight:700;color:var(--hsm-zelena-tmava)}' +
     S + ' .hsm-seznam-nadpis .hsm-ikona{color:var(--hsm-cihlova)}' +
     S + ' .hsm-seznam{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}' +
-    S + ' .hsm-polozka{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;background:#fff;border:1px solid var(--hsm-okraj);border-radius:12px;list-style:none}' +
+    S + ' .hsm-polozka{display:flex;gap:16px;align-items:flex-start;margin:0;padding:12px;background:#fff;border:1px solid var(--hsm-okraj);border-radius:12px;list-style:none}' +
+    S + ' a.hsm-polozka-obr{flex:none;display:block;text-decoration:none;border:0}' +
     S + ' .hsm-polozka::before,' + S + ' .hsm-polozka::marker{content:none;display:none}' +
     S + ' .hsm-polozka .hsm-karta-typ{width:38px;height:38px}' +
     S + ' .hsm-nahled{flex:none;display:block;overflow:hidden;border-radius:8px;background:var(--hsm-zelena-svetla)}' +
     S + ' .hsm-nahled img{display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border:0}' +
-    S + ' .hsm-nahled-polozka{width:84px;height:84px}' +
+    S + ' .hsm-nahled-polozka{width:150px;height:112px}' +
+    S + ' .hsm-nahled-ilustrace{display:grid;place-items:center;padding:8px}' +
+    S + ' .hsm-nahled-ilustrace img{object-fit:contain}' +
     S + ' .hsm-nahled-karta{width:56px;height:56px}' +
     S + ' .hsm-polozka-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}' +
-    S + ' a.hsm-polozka-nazev{font-weight:700;color:var(--hsm-text);text-decoration:none}' +
+    S + ' a.hsm-polozka-nazev{font-size:1.08em;font-weight:700;line-height:1.3;color:var(--hsm-text);text-decoration:none}' +
     S + ' a.hsm-polozka-nazev:hover{color:var(--hsm-zelena);text-decoration:underline}' +
     S + ' .hsm-polozka-misto{font-size:.88em;color:var(--hsm-tlumeny)}' +
-    S + ' button.hsm-ukazat{flex:none;align-self:center;display:inline-flex;align-items:center;gap:5px;margin:0;padding:7px 11px;border:1px solid var(--hsm-okraj);border-radius:999px;' +
+    S + ' button.hsm-ukazat{flex:none;align-self:flex-start;margin-top:4px!important;display:inline-flex;align-items:center;gap:5px;margin:0;padding:7px 11px;border:1px solid var(--hsm-okraj);border-radius:999px;' +
       'background:#fff;color:var(--hsm-zelena-tmava);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;box-shadow:none;width:auto;height:auto;text-transform:none}' +
     S + ' button.hsm-ukazat:hover{background:var(--hsm-zelena-svetla);border-color:var(--hsm-zelena)}' +
     S + ' .hsm-dalsi-obal{margin:14px 0 0;text-align:center;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
@@ -397,12 +462,15 @@
     S + ' a.hsm-kalendar:hover{background:var(--hsm-zelena-tmava);color:#fff}' +
     S + ' .hsm-poznamka{margin:12px 0 0;font-size:.82em;color:var(--hsm-tlumeny);text-align:center}' +
     S + ' .hsm-prazdno{padding:14px;border-radius:12px;background:#fff;border:1px dashed var(--hsm-okraj);color:var(--hsm-tlumeny);text-align:center}' +
-    '@media (min-width:760px){' + S + ' .hsm-seznam{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+    '@media (max-width:479px){' + S + ' .hsm-polozka{gap:12px;padding:10px}' + S + ' .hsm-nahled-polozka{width:110px;height:84px}}' +
     '@media (max-width:639px){' + S + ' .hsm-mapa{height:68vh;min-height:360px;max-height:560px;border-radius:0;border-left:0;border-right:0}' +
       S + ' .hsm-filtry .hsm-radek{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}' +
       S + ' .hsm-kraj{max-width:none}' +
+      S + ' .hsm-mesic{flex:1 1 100%}' +
       S + ' button.hsm-cip{flex:none}' +
-      S + ' button.hsm-ukazat .hsm-ukazat-text{display:none}}';
+      S + ' .hsm-typy{display:flex!important;flex-wrap:nowrap;scroll-snap-type:x proximity}' +
+      S + ' button.hsm-cip-typ{flex:0 0 96px;scroll-snap-align:start}' +
+      S + ' .hsm-filtry .hsm-radek{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:28px}}';
 
   // ---------- Prohlížeč ----------
   function spust(okno) {
@@ -496,40 +564,61 @@
         typ: p.get('typ') || el.getAttribute('data-typ') || '',
         kraj: p.get('kraj') || el.getAttribute('data-kraj') || '',
         kdy: p.get('kdy') || el.getAttribute('data-kdy') || 'vse',
+        od: den(p.get('od')) ? p.get('od') : '',
+        do: den(p.get('do')) ? p.get('do') : '',
         poloha: null,
         zobrazeno: NASTAVENI.seznam
       };
       if (!TYPY[stav.typ]) stav.typ = '';
-      if (!KDY[stav.kdy]) stav.kdy = 'vse';
+      stav.kdy = platneKdy(stav.kdy);
+      var mesice = mesiceDopredu(dnes, 12);
+      if (/^\d{4}-\d{2}$/.test(stav.kdy) && !mesice.some(function (m) { return m.hodnota === stav.kdy; })) {
+        mesice.push({ hodnota: stav.kdy, nazev: stav.kdy });
+      }
       var kraje = seznamKraju(vsechny);
       if (kraje.indexOf(stav.kraj) < 0) stav.kraj = '';
 
-      var cipTyp = function (hodnota, text, ik) {
-        return '<button type="button" class="hsm-cip" data-typ="' + esc(hodnota) + '" aria-pressed="' + (stav.typ === hodnota) + '">' +
-          ikona(ik) + '<span>' + esc(text) + '</span></button>';
+      // Typy jako dlaždice s našimi ilustracemi (stejně jako filtr kalendáře)
+      var cipTyp = function (hodnota, text) {
+        return '<button type="button" class="hsm-cip hsm-cip-typ" data-typ="' + esc(hodnota) + '" aria-pressed="' + (stav.typ === hodnota) + '">' +
+          obrazekTypu(hodnota) + '<span>' + esc(text) + '</span></button>';
       };
+      var cipKdy = function (k, text) {
+        return '<button type="button" class="hsm-cip" data-kdy="' + k + '" aria-pressed="' + (stav.kdy === k) + '">' + esc(text) + '</button>';
+      };
+      var vlastni = stav.kdy === 'vlastni';
       el.innerHTML =
-        '<p class="hsm-zpet"><a href="' + esc(kalendar) + '">\u2190 Zpět na kalendář akcí</a></p>' +
+        '<p class="hsm-zpet"><a href="' + esc(kalendar) + '">Zobrazit celý kalendář akcí \u2192</a></p>' +
         '<div class="hsm-filtry">' +
-          '<div class="hsm-skupina"><span class="hsm-popisek" id="hsm-p-typ">Typ</span>' +
+          '<div class="hsm-skupina"><span class="hsm-popisek" id="hsm-p-typ">Co chcete vidět?</span>' +
             '<div class="hsm-radek hsm-typy" role="group" aria-labelledby="hsm-p-typ">' +
-              cipTyp('', 'Vše', 'vse') +
-              Object.keys(TYPY).map(function (t) { return cipTyp(t, TYPY[t], t); }).join('') +
+              cipTyp('', 'Vše') +
+              Object.keys(TYPY).map(function (t) { return cipTyp(t, TYPY[t]); }).join('') +
           '</div></div>' +
-          '<div class="hsm-dvojice">' +
-            '<label class="hsm-kraj"><span class="hsm-popisek">Kraj</span>' +
-              '<select class="hsm-vyber"><option value="">Celá ČR</option>' +
-                kraje.map(function (k) {
-                  return '<option value="' + esc(k) + '"' + (k === stav.kraj ? ' selected' : '') + '>' + esc(k) + '</option>';
+          '<div class="hsm-skupina hsm-kdy"><span class="hsm-popisek" id="hsm-p-kdy">Kdy?</span>' +
+            '<div class="hsm-radek" role="group" aria-labelledby="hsm-p-kdy">' +
+              Object.keys(KDY).map(function (k) { return cipKdy(k, KDY[k]); }).join('') +
+              cipKdy('vlastni', 'Vlastní termín') +
+            '</div>' +
+            '<div class="hsm-datum-volby">' +
+              '<label class="hsm-mesic"><span class="hsm-sr">Vybrat měsíc</span><select class="hsm-vyber-mesic">' +
+                '<option value="">Vybrat měsíc…</option>' +
+                mesice.map(function (m) {
+                  return '<option value="' + esc(m.hodnota) + '"' + (m.hodnota === stav.kdy ? ' selected' : '') + '>' + esc(m.nazev) + '</option>';
                 }).join('') +
               '</select></label>' +
-            '<div class="hsm-skupina hsm-kdy"><span class="hsm-popisek" id="hsm-p-kdy">Kdy</span>' +
-              '<div class="hsm-radek" role="group" aria-labelledby="hsm-p-kdy">' +
-                Object.keys(KDY).map(function (k) {
-                  return '<button type="button" class="hsm-cip" data-kdy="' + k + '" aria-pressed="' + (stav.kdy === k) + '">' + esc(KDY[k]) + '</button>';
-                }).join('') +
-            '</div></div>' +
+              '<div class="hsm-vlastni"' + (vlastni ? '' : ' hidden') + '>' +
+                '<label><span>Od</span><input type="date" class="hsm-od" value="' + esc(stav.od) + '"></label>' +
+                '<label><span>Do</span><input type="date" class="hsm-do" value="' + esc(stav.do) + '"></label>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
+          '<label class="hsm-skupina hsm-kraj"><span class="hsm-popisek">Kde?</span>' +
+            '<select class="hsm-vyber hsm-vyber-kraj"><option value="">Celá ČR</option>' +
+              kraje.map(function (k) {
+                return '<option value="' + esc(k) + '"' + (k === stav.kraj ? ' selected' : '') + '>' + esc(k) + '</option>';
+              }).join('') +
+            '</select></label>' +
         '</div>' +
         '<div class="hsm-lista">' +
           '<p class="hsm-pocet" aria-live="polite"></p>' +
@@ -574,8 +663,9 @@
       function ulozDoAdresy() {
         if (!adresa || !okno.history || !okno.history.replaceState) return;
         var u = new URL(okno.location.href);
-        ['typ', 'kraj', 'kdy'].forEach(function (k) {
-          if (stav[k] && !(k === 'kdy' && stav[k] === 'vse')) u.searchParams.set(k, stav[k]); else u.searchParams.delete(k);
+        ['typ', 'kraj', 'kdy', 'od', 'do'].forEach(function (k) {
+          var pouzit = stav[k] && !(k === 'kdy' && stav[k] === 'vse') && !((k === 'od' || k === 'do') && stav.kdy !== 'vlastni');
+          if (pouzit) u.searchParams.set(k, stav[k]); else u.searchParams.delete(k);
         });
         okno.history.replaceState(null, '', u.pathname + u.search + u.hash);
       }
@@ -604,14 +694,14 @@
           seznam.innerHTML = polozky.slice(0, stav.zobrazeno).map(function (x) {
             var misto = [x.p.obec, x.p.kraj, textVzdalenosti(x.b.km)].filter(Boolean).join(' · ');
             return '<li class="hsm-polozka">' +
-              nahled(x.p, 'hsm-nahled-polozka') +
+              '<a class="hsm-polozka-obr" href="' + esc(x.p.url) + '" tabindex="-1" aria-hidden="true">' + nahled(x.p, 'hsm-nahled-polozka') + '</a>' +
               '<span class="hsm-polozka-text">' +
                 '<span class="hsm-datum">' + esc(textData(x.p, dnes)) + '</span>' +
                 '<a class="hsm-polozka-nazev" href="' + esc(x.p.url) + '">' + esc(x.p.nazev) + '</a>' +
                 (misto ? '<span class="hsm-polozka-misto">' + esc(misto) + '</span>' : '') +
+                (mapa ? '<button type="button" class="hsm-ukazat" data-bod="' + esc(x.b.klic) + '" aria-label="Ukázat na mapě: ' + esc(x.p.nazev) + '">' +
+                  ikona('misto') + '<span class="hsm-ukazat-text">Na mapě</span></button>' : '') +
               '</span>' +
-              (mapa ? '<button type="button" class="hsm-ukazat" data-bod="' + esc(x.b.klic) + '" aria-label="Ukázat na mapě: ' + esc(x.p.nazev) + '">' +
-                ikona('misto') + '<span class="hsm-ukazat-text">Na mapě</span></button>' : '') +
               '</li>';
           }).join('');
         }
@@ -673,8 +763,7 @@
           for (var i = 0; i < cipy.length; i++) cipy[i].setAttribute('aria-pressed', String(cipy[i] === t));
         } else if (t.hasAttribute('data-kdy')) {
           stav.kdy = t.getAttribute('data-kdy');
-          var kdy = el.querySelectorAll('.hsm-kdy .hsm-cip');
-          for (var j = 0; j < kdy.length; j++) kdy[j].setAttribute('aria-pressed', String(kdy[j] === t));
+          promitniKdy();
         } else if (t.hasAttribute('data-bod')) {
           ukazBod(t.getAttribute('data-bod'));
           return;
@@ -692,11 +781,37 @@
         ulozDoAdresy();
         obnov(true);
       });
-      q('.hsm-vyber').addEventListener('change', function () {
+      q('.hsm-vyber-kraj').addEventListener('change', function () {
         stav.kraj = this.value;
         stav.zobrazeno = NASTAVENI.seznam;
         ulozDoAdresy();
         obnov(true);
+      });
+      // „Kdy“: čipy, měsíc a vlastní termín se navzájem vylučují (jako v kalendáři)
+      function promitniKdy() {
+        var kdy = el.querySelectorAll('.hsm-kdy .hsm-cip');
+        for (var j = 0; j < kdy.length; j++) kdy[j].setAttribute('aria-pressed', String(kdy[j].getAttribute('data-kdy') === stav.kdy));
+        var mesic = q('.hsm-vyber-mesic');
+        mesic.value = /^\d{4}-\d{2}$/.test(stav.kdy) ? stav.kdy : '';
+        q('.hsm-vlastni').hidden = stav.kdy !== 'vlastni';
+      }
+      function zmenaKdy() {
+        stav.zobrazeno = NASTAVENI.seznam;
+        promitniKdy();
+        ulozDoAdresy();
+        obnov(true);
+      }
+      q('.hsm-vyber-mesic').addEventListener('change', function () {
+        stav.kdy = this.value || 'vse';
+        zmenaKdy();
+      });
+      ['.hsm-od', '.hsm-do'].forEach(function (s) {
+        q(s).addEventListener('change', function () {
+          stav.kdy = 'vlastni';
+          stav.od = q('.hsm-od').value;
+          stav.do = q('.hsm-do').value;
+          zmenaKdy();
+        });
       });
 
       function zjistiPolohu(tlacitko) {
@@ -773,6 +888,9 @@
     textVzdalenosti: textVzdalenosti,
     pripravAkce: pripravAkce,
     rozsahKdy: rozsahKdy,
+    platneKdy: platneKdy,
+    mesiceDopredu: mesiceDopredu,
+    ILUSTRACE: ILUSTRACE,
     filtruj: filtruj,
     seskup: seskup,
     seradPodleVzdalenosti: seradPodleVzdalenosti,
