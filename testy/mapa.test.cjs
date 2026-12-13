@@ -90,6 +90,23 @@ test('tento měsíc: od dneška do konce měsíce (i prosinec, únor)', () => {
   assert.deepEqual(rozsah('mesic', new Date(2028, 1, 10)), ['2028-02-10', '2028-02-29']);
 });
 
+test('další volby „kdy“ stejně jako v kalendáři (logika.js rozsahData)', () => {
+  // DNES = středa 4. 11. 2026
+  assert.deepEqual(rozsah('dnes', DNES), ['2026-11-04', '2026-11-04']);
+  assert.deepEqual(rozsah('zitra', DNES), ['2026-11-05', '2026-11-05']);
+  assert.deepEqual(rozsah('tyden', DNES), ['2026-11-04', '2026-11-08']);
+  assert.deepEqual(rozsah('tyden', new Date(2026, 10, 8)), ['2026-11-08', '2026-11-08']); // neděle
+  assert.deepEqual(rozsah('pristi-vikend', DNES), ['2026-11-14', '2026-11-15']);
+  assert.deepEqual(rozsah('pristi-mesic', new Date(2026, 11, 13)), ['2027-01-01', '2027-01-31']);
+  assert.deepEqual(rozsah('2027-02', DNES), ['2027-02-01', '2027-02-28']);
+  const r = M.rozsahKdy('vlastni', DNES, { od: '2026-12-27', do: '2026-12-20' });
+  assert.deepEqual([iso(r.od), iso(r.do)], ['2026-12-20', '2026-12-27'], 'prohozené od/do');
+  assert.equal(M.rozsahKdy('vlastni', DNES, {}), null);
+  assert.equal(M.platneKdy('nesmysl'), 'vse');
+  assert.equal(M.platneKdy('2027-01'), '2027-01');
+  assert.equal(M.mesiceDopredu(new Date(2026, 11, 13), 12)[1].hodnota, '2027-01');
+});
+
 test('vše = bez omezení', () => {
   assert.equal(M.rozsahKdy('vse', DNES), null);
   assert.equal(M.rozsahKdy('', DNES), null);
