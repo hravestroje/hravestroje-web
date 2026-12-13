@@ -83,7 +83,7 @@ test('reklama se počítá přes měsíce a nepočítá dlaždice produktů', ()
   const pred = html.split('<div class="hs-kal-reklama"></div>');
   assert.equal(pred.length, 2);
   assert.equal((pred[0].match(/<article /g) || []).length, 8);
-  assert.ok(/Prosinec 2<\/h3>[\s\S]*$/.test(pred[0]) && !pred[0].includes('Prosinec 3'));
+  assert.ok(/Prosinec 2(<\/a>)?<\/h3>[\s\S]*$/.test(pred[0]) && !pred[0].includes('Prosinec 3'));
   assert.ok((html.match(/hs-kal-produkt"|hs-kal-produkt /g) || []).length >= 3, 'dlaždice produktů');
   // interní odkazy bez UTM, na jiném webu s UTM
   assert.ok(html.includes('href="https://www.hravestroje.cz/v1/"'), 'produkt na vlastním webu bez UTM');
