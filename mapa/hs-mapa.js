@@ -47,7 +47,9 @@
     auta: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_z__vodn___auto_hrav___stroje.png',
     lode: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_lo___hrav___stroje.png',
     letadla: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_letadla_hrav___stroje.png',
-    ostatni: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_slun____ko_hrav___stroje.png'
+    ostatni: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_slun____ko_hrav___stroje.png',
+    // Pro rodiny: Honzův domeček (stejně jako filtr kalendáře, Renča 14. 12. 2026)
+    rodiny: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/ilustrace/dum-ubytovani.png'
   };
   function obrazekTypu(t) {
     return '<span class="hsm-cip-obr"><img src="' + ILUSTRACE[t || ''] + '" alt="" loading="lazy" decoding="async"></span>';
@@ -182,7 +184,8 @@
         lon: lon,
         kraj: String(s.kraj || a.kraj || ''),
         typy: typy,
-        typ: typy[0]
+        typ: typy[0],
+        rodiny: a.pro_rodiny === true // štítek „Pro rodiny“ z kalendáře (doplnky.json)
       });
     });
     polozky.sort(podleData);
@@ -243,6 +246,7 @@
     var rozsah = rozsahKdy(filtr.kdy, ted, { od: filtr.od, do: filtr.do });
     return (polozky || []).filter(function (p) {
       if (filtr.typ && p.typy.indexOf(filtr.typ) < 0) return false;
+      if (filtr.rodiny && !p.rodiny) return false;
       if (filtr.kraj && p.kraj !== filtr.kraj) return false;
       if (rozsah && (p.zacatek > rozsah.do || p.konec < rozsah.od)) return false;
       return true;
@@ -335,6 +339,7 @@
           '<span class="hsm-karta-text">' +
             '<span class="hsm-datum">' + esc(textData(p, ted)) + '</span>' +
             '<a class="hsm-karta-nazev" href="' + esc(p.url) + '">' + esc(p.nazev) + '</a>' +
+            (p.rodiny ? '<span class="hsm-rodiny">Pro rodiny</span>' : '') +
             '<a class="hsm-karta-odkaz" href="' + esc(p.url) + '" aria-hidden="true" tabindex="-1">Detail akce' + ikona('sipka') + '</a>' +
           '</span></li>';
       }).join('') + '</ul></div>';
@@ -379,6 +384,7 @@
       'border-radius:14px;border:2px solid var(--hsm-okraj);background:#fff;color:var(--hsm-text);font-size:15px;text-align:center}' +
     S + ' button.hsm-cip-typ:hover{border-color:var(--hsm-zelena);background:#fff}' +
     S + ' button.hsm-cip-typ[aria-pressed="true"]{color:var(--hsm-zelena-tmava);background:var(--hsm-zelena-svetla);border-color:var(--hsm-zelena);box-shadow:0 0 0 1px var(--hsm-zelena)}' +
+    S + ' .hsm-rodiny{display:inline-block;align-self:flex-start;margin:2px 0;padding:1px 8px;border-radius:999px;font-size:.8em;font-weight:600;color:#7a4b00;background:#fff1cf}' +
     S + ' .hsm-cip-obr{display:grid;place-items:center;width:100%;height:56px}' +
     S + ' .hsm-cip-obr img{display:block;max-width:100%!important;max-height:56px!important;width:auto!important;height:auto!important;margin:0!important;padding:0;border:0;border-radius:0;box-shadow:none;object-fit:contain}' +
     S + ' .hsm-datum-volby{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}' +
@@ -562,6 +568,7 @@
       var p = new URLSearchParams(hledani);
       var stav = {
         typ: p.get('typ') || el.getAttribute('data-typ') || '',
+        rodiny: (p.get('rodiny') || el.getAttribute('data-rodiny') || '') === '1' ? '1' : '',
         kraj: p.get('kraj') || el.getAttribute('data-kraj') || '',
         kdy: p.get('kdy') || el.getAttribute('data-kdy') || 'vse',
         od: den(p.get('od')) ? p.get('od') : '',
@@ -594,6 +601,8 @@
             '<div class="hsm-radek hsm-typy" role="group" aria-labelledby="hsm-p-typ">' +
               cipTyp('', 'Vše') +
               Object.keys(TYPY).map(function (t) { return cipTyp(t, TYPY[t]); }).join('') +
+              '<button type="button" class="hsm-cip hsm-cip-typ hsm-cip-rodiny" data-rodiny="1" aria-pressed="' + (stav.rodiny === '1') + '">' +
+                obrazekTypu('rodiny') + '<span>Pro rodiny</span></button>' +
           '</div></div>' +
           '<div class="hsm-skupina hsm-kdy"><span class="hsm-popisek" id="hsm-p-kdy">Kdy?</span>' +
             '<div class="hsm-radek" role="group" aria-labelledby="hsm-p-kdy">' +
@@ -663,7 +672,7 @@
       function ulozDoAdresy() {
         if (!adresa || !okno.history || !okno.history.replaceState) return;
         var u = new URL(okno.location.href);
-        ['typ', 'kraj', 'kdy', 'od', 'do'].forEach(function (k) {
+        ['typ', 'rodiny', 'kraj', 'kdy', 'od', 'do'].forEach(function (k) {
           var pouzit = stav[k] && !(k === 'kdy' && stav[k] === 'vse') && !((k === 'od' || k === 'do') && stav.kdy !== 'vlastni');
           if (pouzit) u.searchParams.set(k, stav[k]); else u.searchParams.delete(k);
         });
@@ -698,6 +707,7 @@
               '<span class="hsm-polozka-text">' +
                 '<span class="hsm-datum">' + esc(textData(x.p, dnes)) + '</span>' +
                 '<a class="hsm-polozka-nazev" href="' + esc(x.p.url) + '">' + esc(x.p.nazev) + '</a>' +
+                (x.p.rodiny ? '<span class="hsm-rodiny">Pro rodiny</span>' : '') +
                 (misto ? '<span class="hsm-polozka-misto">' + esc(misto) + '</span>' : '') +
                 (mapa ? '<button type="button" class="hsm-ukazat" data-bod="' + esc(x.b.klic) + '" aria-label="Ukázat na mapě: ' + esc(x.p.nazev) + '">' +
                   ikona('misto') + '<span class="hsm-ukazat-text">Na mapě</span></button>' : '') +
@@ -759,8 +769,11 @@
         if (!t || !el.contains(t)) return;
         if (t.hasAttribute('data-typ')) {
           stav.typ = t.getAttribute('data-typ');
-          var cipy = el.querySelectorAll('.hsm-typy .hsm-cip');
+          var cipy = el.querySelectorAll('.hsm-typy [data-typ]');
           for (var i = 0; i < cipy.length; i++) cipy[i].setAttribute('aria-pressed', String(cipy[i] === t));
+        } else if (t.hasAttribute('data-rodiny')) {
+          stav.rodiny = stav.rodiny ? '' : '1';
+          t.setAttribute('aria-pressed', String(!!stav.rodiny));
         } else if (t.hasAttribute('data-kdy')) {
           stav.kdy = t.getAttribute('data-kdy');
           promitniKdy();

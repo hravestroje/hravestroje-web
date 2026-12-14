@@ -262,3 +262,17 @@ for (const [nazev, fn] of testy) {
 }
 if (chyby) { console.error(`${chyby} z ${testy.length} testů mapy selhalo.`); process.exit(1); }
 console.log(`OK: ${testy.length} testů mapy prošlo.`);
+
+test('Pro rodiny: štítek z akce.json projde do bodu a filtr rodiny=1 nechá jen označené akce', () => {
+  const data = [
+    { nazev: 'Rodinná', zacatek: '2026-12-20', url: W + 'rodinna/', typy: ['vlaky'], pro_rodiny: true },
+    { nazev: 'Běžná', zacatek: '2026-12-20', url: W + 'bezna/', typy: ['vlaky'] }
+  ];
+  const sour = {};
+  data.forEach((a) => { sour[a.url] = { lat: 50, lon: 15, kraj: 'Liberecký kraj' }; });
+  const { polozky } = M.pripravAkce(data, sour, DNES);
+  assert.equal(polozky.find((p) => p.nazev === 'Rodinná').rodiny, true);
+  assert.equal(polozky.find((p) => p.nazev === 'Běžná').rodiny, false);
+  assert.deepEqual(M.filtruj(polozky, { rodiny: '1' }, DNES).map((p) => p.nazev), ['Rodinná']);
+  assert.equal(M.filtruj(polozky, {}, DNES).length, 2);
+});

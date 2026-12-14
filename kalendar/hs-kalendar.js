@@ -47,7 +47,9 @@
     auta: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_z__vodn___auto_hrav___stroje.png',
     lode: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_lo___hrav___stroje.png',
     letadla: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_letadla_hrav___stroje.png',
-    ostatni: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_slun____ko_hrav___stroje.png'
+    ostatni: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/sections/images/autorsk___ilustrace_slun____ko_hrav___stroje.png',
+    // Pro rodiny: Honzův domeček (Renča 14. 12. 2026)
+    rodiny: 'https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/ilustrace/dum-ubytovani.png'
   };
   function obrazekTypu(t) {
     return '<span class="hs-kal-cip-obr"><img src="' + ILUSTRACE[t] + '" alt="" loading="lazy" decoding="async"></span>';
@@ -894,7 +896,7 @@
     }
     el.cipyTyp.innerHTML = cip('data-typ', '', obrazekTypu('') + '<span>Vše</span>') + L.PORADI_TYPU.map(function (t) {
       return cip('data-typ', t, obrazekTypu(t) + '<span>' + esc(TYPY[t].nazev) + '</span>');
-    }).join('') + cip('data-rodiny', '1', '<span class="hs-kal-cip-obr">' + K.ikona('rodiny') + '</span><span>Pro rodiny</span>');
+    }).join('') + cip('data-rodiny', '1', obrazekTypu('rodiny') + '<span>Pro rodiny</span>');
     el.cipyKdy.innerHTML = cip('data-kdy', '', 'Kdykoli') + L.KDY.map(function (k) {
       return cip('data-kdy', k[0], esc(k[1]));
     }).join('') + cip('data-kdy', 'vlastni', 'Vlastní termín');

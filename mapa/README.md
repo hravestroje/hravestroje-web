@@ -69,12 +69,13 @@ Nepovinné atributy na `<div id="hs-mapa">`:
 | Atribut | Význam |
 | --- | --- |
 | `data-typ="vlaky"` | výchozí typ (`vlaky`, `traktory`, `auta`, `lode`, `letadla`, `ostatni`) |
+| `data-rodiny="1"` | hned zapnutý filtr „Pro rodiny“ (akce s `"pro_rodiny": true` v `kalendar/doplnky.json`) |
 | `data-kraj="Zlínský kraj"` | výchozí kraj (přesně jako v kalendáři) |
 | `data-kdy="vikend"` | výchozí období: `dnes`, `zitra`, `tyden`, `vikend`, `pristi-vikend`, `mesic`, `pristi-mesic`, měsíc `2027-01`, `vse` (výchozí) |
 | `data-adresa="ano"` | filtry se zapisují do adresy stránky (`?typ=lode&kraj=…&kdy=mesic`), takže jde poslat odkaz; zapnuté na samostatné stránce |
 | `data-kalendar="https://…"` | jiný odkaz „Všechny akce v kalendáři“ |
 
-Filtry jdou nastavit i adresou: `…/mapa/?typ=vlaky&kraj=Jihomoravský kraj&kdy=vikend`.
+Filtry jdou nastavit i adresou: `…/mapa/?typ=vlaky&kraj=Jihomoravský kraj&kdy=vikend` (Pro rodiny: `&rodiny=1`).
 
 ### Zkoušení na živém webu
 

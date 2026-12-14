@@ -219,7 +219,7 @@ test('Pro rodiny: stav v adrese (rodiny=1), ostatní parametry zůstanou', () =>
   assert.equal(L.stavZAdresy('?rodiny=0').rodiny, '', 'jen rodiny=1');
   assert.equal(L.stavZAdresy('?typ=vlaky').rodiny, '');
   assert.equal(L.adresaZeStavu(L.prazdnyStav()), '', 'bez filtru prázdná adresa');
-  assert.ok(L.ikona('rodiny').includes('currentColor') && L.ikona('rodiny').includes('<circle'), 'ikona rodiny je SVG s currentColor');
+  assert.ok(L.ikona('rodiny').includes('currentColor') && L.ikona('rodiny').includes('M3 11.5 12 4l9 7.5'), 'ikona rodiny je SVG domeček s currentColor');
 });
 
 test('výběr měsíce: 12 měsíců dopředu přes přelom roku', () => {
