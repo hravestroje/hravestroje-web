@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-14T09:02:58.397Z",
+ "aktualizovano": "2026-12-14T15:51:23.260Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 271,
+ "pocet": 272,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -450,6 +450,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/provozni-dny-zahradni-zeleznice-zasmucka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zahradni-zeleznice-zasmucka-jizdy-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/kalendar-dopravnich-akci-2026/vlaky/zahradni-zeleznice-zasmucka-jizdy-2026.jpg",
    "popis": "Poslední provozní den sezony 2026 na Zahradní železnici Zásmucka v Horních Chvatlinách. Otevřeno 10:00-16:00, vstupné dobrovolné."
   },
   {
@@ -3229,7 +3230,6 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/svarak-ve-vytopne-korenov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/svarak-zubacka-korenov-1200x630.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/svarak-na-zubacce-2026-plakat.jpg",
    "popis": "Poslední akce roku na Zubačce: historické vlaky Kořenov – Harrachov, historický motoráček z Tanvaldu a otevřené Muzeum ozubnicové dráhy."
   },
   {
@@ -3811,6 +3811,23 @@
    "popis": "Silvestrovské expresy Českých drah z Českých Budějovic přes Strakonice a Vimperk na Kubovu Huť, nejvýše položenou železniční stanici v Česku, 31. 12. 2026."
   },
   {
+   "id": "0e98be77aa35",
+   "nazev": "Silvestrovské polétání – letiště Česká Třebová",
+   "zacatek": "2026-12-31T10:00:00+01:00",
+   "konec": "2026-12-31T10:00:00+01:00",
+   "misto": "Letiště Česká Třebová",
+   "adresa": "Česká Třebová",
+   "obec": "Česká Třebová",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-poletani-ceska-trebova/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-poletani-ceska-trebova-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovske-poletani-ceska-trebova-plakat-2026.jpg",
+   "popis": "Silvestrovské polétání Letecko-modelářského klubu Česká Třebová na letišti Česká Třebová, 31. 12. 2026 od 10 hodin."
+  },
+  {
    "id": "2b9b8ca5579e",
    "nazev": "Silvestrovská parní jízda a 120 let Obrataňky",
    "zacatek": "2026-12-31T10:05:00+01:00",
@@ -3839,7 +3856,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-jizda-mayrau/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1797238963",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-jizda-mayrau-og.jpg",
    "popis": "Silvestrovská jízda v Hornickém skanzenu Mayrau: welcome drink, jízdy oběma typy úzkorozchodných vlaků, hornické občerstvení, svařák a překvapení."
   },
   {
