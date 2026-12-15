@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-14T15:51:23.260Z",
+ "aktualizovano": "2026-12-15T08:59:17.439Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 272,
+ "pocet": 271,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -1946,22 +1946,6 @@
    "popis": "Mikulášské jízdy historickými vlaky Detské železnice Košice se svatým Mikulášem, andělem a čertem."
   },
   {
-   "id": "234f36f02172",
-   "nazev": "Mikulášská jízda – Muzeum průmyslových železnic Zbýšov",
-   "zacatek": "2026-11-28T10:00",
-   "konec": "2026-11-28T16:58",
-   "misto": "Muzeum průmyslových železnic, stanice Zbýšov-Důl Jindřich",
-   "adresa": "Zbýšov",
-   "obec": "Zbýšov",
-   "kraj": "Jihomoravský kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-a-zimni-jizdy-zbysov/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zbysov-parni-jizda-1200x630.jpg",
-   "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna za účasti Mikuláše a jeho družiny."
-  },
-  {
    "id": "9ef81dc5c5a0",
    "nazev": "Adventní plavby na lodi Král Jiří 2026",
    "zacatek": "2026-11-28T10:00:00+01:00",
@@ -3637,8 +3621,8 @@
    "popis": "Výstava železničních modelů H0 a TT, LEGO modelů a modelu motorového vozu řady 810 v měřítku 1:11, fotokoutek pro děti. Vstupné dobrovolné."
   },
   {
-   "id": "8892d9d7f2c8",
-   "nazev": "Zimní jízdy – Muzeum průmyslových železnic Zbýšov",
+   "id": "f1d96644e210",
+   "nazev": "Zimní jízda úzkokolejky Zbýšov – Zastávka u Brna",
    "zacatek": "2026-12-27T10:00",
    "konec": "2026-12-27T16:58",
    "misto": "Muzeum průmyslových železnic, stanice Zbýšov-Důl Jindřich",
@@ -3650,6 +3634,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-a-zimni-jizdy-zbysov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zbysov-parni-jizda-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-jizda-uzkokolejky-zbysov-plakat-2026.jpg",
    "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna mezi svátky."
   },
   {
