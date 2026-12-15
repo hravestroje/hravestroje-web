@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-15T08:59:17.439Z",
+ "aktualizovano": "2026-12-15T20:27:14.920Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 271,
+ "pocet": 276,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -1946,6 +1946,23 @@
    "popis": "Mikulášské jízdy historickými vlaky Detské železnice Košice se svatým Mikulášem, andělem a čertem."
   },
   {
+   "id": "234f36f02172",
+   "nazev": "Mikulášská jízda – Muzeum průmyslových železnic Zbýšov",
+   "zacatek": "2026-11-28T10:00",
+   "konec": "2026-11-28T16:58",
+   "misto": "Muzeum průmyslových železnic, stanice Zbýšov-Důl Jindřich",
+   "adresa": "Zbýšov",
+   "obec": "Zbýšov",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-a-zimni-jizdy-zbysov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zbysov-parni-jizda-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-zbysov-2026-plakat.jpg",
+   "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna za účasti Mikuláše a jeho družiny."
+  },
+  {
    "id": "9ef81dc5c5a0",
    "nazev": "Adventní plavby na lodi Král Jiří 2026",
    "zacatek": "2026-11-28T10:00:00+01:00",
@@ -3365,6 +3382,7 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retrovlak-trutnovske-vanoce-scena.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/retrovlakem-na-trutnovske-vanoce.jpg",
    "popis": "Výletní jízda retrovlakem H&H železniční společnosti z Mladé Boleslavi přes Nymburk a Novou Paku na Trutnovské Vánoce a adventní řemeslné trhy na Krakonošově náměstí.",
+   "zruseno": true,
    "pro_rodiny": true
   },
   {
@@ -3383,6 +3401,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vlak-pro-betlemske-svetlo-jemnice-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vlak-pro-betlemske-svetlo-jemnice-1.jpg",
    "popis": "Zvláštní vlak s Betlémským světlem na trati Moravské Budějovice – Jemnice, plamínek ve všech zastávkách."
+  },
+  {
+   "id": "bc08443b7403",
+   "nazev": "Betlémské světlo na Osoblažsko",
+   "zacatek": "2026-12-19T11:28:00+01:00",
+   "konec": "2026-12-19T12:17:00+01:00",
+   "misto": "Železniční stanice Třemešná ve Slezsku",
+   "adresa": "Třemešná",
+   "obec": "Třemešná",
+   "kraj": "Moravskoslezský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/betlemske-svetlo-na-osoblazsko/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1797366375",
+   "popis": "Osoblažská úzkokolejka přiveze Betlémské světlo vlakem Os 20603 z Třemešné ve Slezsku do Osoblahy; plamínek si lidé vyzvednou do lucerny v jednotlivých zastávkách."
   },
   {
    "id": "f2f0eb9c5c6c",
@@ -3486,6 +3520,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/betlemsky-vlak-kolej-klub-2026-vanocni-masinka.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/predvanocni-vlak-s-betlemskym-svetlem-2026-plakat.jpg",
    "popis": "Předvánoční vlak s Betlémským světlem: Turnov – Liberec – Tanvald – Stará Paka – Lomnice nad Popelkou – Turnov. Jízdné 100 Kč, děti 6–15 let 40 Kč."
+  },
+  {
+   "id": "9860acb23608",
+   "nazev": "Sváteční jízdy Oparenského expresu",
+   "zacatek": "2026-12-24T09:14",
+   "konec": "2027-01-03",
+   "misto": "Litoměřice horní nádraží – Chotiměř",
+   "adresa": "Litoměřice",
+   "obec": "Litoměřice",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/svatecni-jizdy-oparensky-expres/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/svatecni-jizdy-oparensky-expres-og.jpg",
+   "popis": "Sváteční jízdy Oparenského expresu z Litoměřic horního nádraží do Chotiměře o Vánocích a na Nový rok, s Grinchem 24. a 25. 12."
   },
   {
    "id": "b9d28145bcc2",
@@ -3621,7 +3671,7 @@
    "popis": "Výstava železničních modelů H0 a TT, LEGO modelů a modelu motorového vozu řady 810 v měřítku 1:11, fotokoutek pro děti. Vstupné dobrovolné."
   },
   {
-   "id": "f1d96644e210",
+   "id": "20fd2c872514",
    "nazev": "Zimní jízda úzkokolejky Zbýšov – Zastávka u Brna",
    "zacatek": "2026-12-27T10:00",
    "konec": "2026-12-27T16:58",
@@ -3632,8 +3682,8 @@
    "typy": [
     "vlaky"
    ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-a-zimni-jizdy-zbysov/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zbysov-parni-jizda-1200x630.jpg",
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-jizda-uzkokolejky-zbysov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-jizda-uzkokolejky-zbysov-1200x630.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-jizda-uzkokolejky-zbysov-plakat-2026.jpg",
    "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna mezi svátky."
   },
@@ -3796,6 +3846,23 @@
    "popis": "Silvestrovské expresy Českých drah z Českých Budějovic přes Strakonice a Vimperk na Kubovu Huť, nejvýše položenou železniční stanici v Česku, 31. 12. 2026."
   },
   {
+   "id": "b4e22396b2d7",
+   "nazev": "Silvestrovské jazdy švajčiarskymi električkami",
+   "zacatek": "2026-12-31T10:00",
+   "konec": "2026-12-31",
+   "misto": "Čiernohronská železnica, stanice Čierny Balog",
+   "adresa": "976 52 Čierny Balog",
+   "obec": "Čierny Balog",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-jazdy-ciernohronska-zeleznica/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-jazdy-ciernohronska-zeleznica-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovske-jazdy-ciernohronska-zeleznica-hero.jpg",
+   "popis": "Silvestrovské jízdy švýcarskými električkami na Čiernohronské železnici z Čierneho Balogu."
+  },
+  {
    "id": "0e98be77aa35",
    "nazev": "Silvestrovské polétání – letiště Česká Třebová",
    "zacatek": "2026-12-31T10:00:00+01:00",
@@ -3875,6 +3942,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-rychlik-klet/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-rychlik-klet-og.jpg",
    "popis": "Zvláštní rychlík Kleť Českých drah z Českých Budějovic přes Holubov, Zlatou Korunu a Český Krumlov do Kájova a zpět, odjezd 9:10, zpět z Kájova ve 14:19."
+  },
+  {
+   "id": "2b11606e32b0",
+   "nazev": "Novoroční vlak Doupovské dráhy",
+   "zacatek": "2027-01-01T10:30",
+   "konec": "2027-01-01",
+   "misto": "Kadaň",
+   "adresa": "Kadaň",
+   "obec": "Kadaň",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-vlak-doupovska-draha/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-vlak-doupovska-draha-og.jpg",
+   "popis": "Novoroční vlak Doupovské dráhy z Kadaně v odklonové trase přes Chomutov a Žatec a zpět."
   },
   {
    "id": "5db0b97e4e59",
