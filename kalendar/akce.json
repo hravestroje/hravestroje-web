@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-15T20:27:14.920Z",
+ "aktualizovano": "2026-12-16T05:17:19.385Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 276,
+ "pocet": 283,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -285,22 +285,6 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/140-let-trati-velke-mezirici-studenec-plakat-2026-1.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/140-let-trati-velke-mezirici-studenec-plakat-2026-1.jpg",
    "popis": ""
-  },
-  {
-   "id": "3b41d288bb60",
-   "nazev": "Prazske tunely a mosty - vyhlidkova jizda Prahou",
-   "zacatek": "2026-09-26T09:00",
-   "konec": "2026-09-26T16:03",
-   "misto": "Praha-Vrsovice",
-   "adresa": "Ukrajinska 304, Praha",
-   "obec": "Praha",
-   "kraj": "Hlavní město Praha",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prazske-tunely-a-mosty-vyhlidkova-jizda/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prazske-tunely-a-mosty-kralovstvi-zeleznic.jpg",
-   "popis": "Okruzni vyhlidkova jizda Prahou pres pet tunelu a pet mostu z nadrazi Praha-Vrsovice."
   },
   {
    "id": "f18d8f061f6b",
@@ -3415,7 +3399,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/betlemske-svetlo-na-osoblazsko/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1797366375",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/betlemske-svetlo-na-osoblazsko-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/betlemske-svetlo-na-osoblazsko-plakat-2026.jpg",
    "popis": "Osoblažská úzkokolejka přiveze Betlémské světlo vlakem Os 20603 z Třemešné ve Slezsku do Osoblahy; plamínek si lidé vyzvednou do lucerny v jednotlivých zastávkách."
   },
   {
@@ -3503,6 +3488,23 @@
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocnim-vlakem-na-predstaveni-osoblaha-plakat-2026.jpg",
    "popis": "Vánočním vlakem na představení po Osoblažské úzkokolejce z Třemešné ve Slezsku do Osoblahy a zpět: vystoupení dětí ve vánočním kamionu, Vánoční příběh tří Santů, něco na zahřátí.",
    "pro_rodiny": true
+  },
+  {
+   "id": "fa4c94a04ab7",
+   "nazev": "Šmudlou z Opatovic Pohřebačky do Čerčan pro historický vůz Ztr 1",
+   "zacatek": "2026-12-20T07:51:00+01:00",
+   "konec": "2026-12-20T19:34:00+01:00",
+   "misto": "Opatovice nad Labem-Pohřebačka",
+   "adresa": "Opatovice nad Labem",
+   "obec": "Opatovice nad Labem",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/smudlou-z-opatovic-do-cercan/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/smudlou-z-opatovic-do-cercan-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/smudlou-z-opatovic-do-cercan-hero-1.jpg",
+   "popis": "Předvánoční jízda motorovým vozem M152.0318 Šmudla z Opatovic nad Labem přes Chlumec nad Cidlinou, Kolín a Ledečko do Čerčan a zpět do Jaroměře."
   },
   {
    "id": "356c28caf8a6",
@@ -4041,6 +4043,23 @@
    "popis": "První den otevřených dveří Muzea TT modelů v Chocni v roce 2027: zahájení sezonní výstavy „Technologický pokrok v modelové železnici za 70 let“, expozice muzea a provozní kolejiště, do jejichž provozu se mohou zapojit i návštěvníci."
   },
   {
+   "id": "a07c10564739",
+   "nazev": "Den otevřených dveří – Nahlédněte do zákulisí KŽM 163 Praha 7 – Bubny",
+   "zacatek": "2027-01-16T10:00:00+01:00",
+   "konec": "2027-01-16T19:00:00+01:00",
+   "misto": "Klubovna KŽM 163 Praha 7 – Bubny",
+   "adresa": "V Háji 35, Praha 7",
+   "obec": "Praha 7",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-otevrenych-dveri-kzm-praha-bubny/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-otevrenych-dveri-kzm-praha-bubny-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/den-otevrenych-dveri-kzm-praha-bubny-hero.jpg",
+   "popis": "Ukázka stavby modelového kolejiště v klubovně KŽM Praha 7 – Bubny, max. 3 osoby na blok, přihlášení e-mailem do 10. 1. 2027."
+  },
+  {
    "id": "18478032be0b",
    "nazev": "Výstava železničních modelů a kolejišť ve Zbirohu 2027",
    "zacatek": "2027-01-16T10:00:00+01:00",
@@ -4090,6 +4109,38 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/erlebnis-modellbahn-dresden-scena.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/erlebnis-modellbahn-drazdany-plakat-2027.jpg",
    "popis": "Výstava modelové železnice v Messe Dresden, 5.–7. 2. 2027, denně 10–18 h. Dospělí 14 €, děti 4–15 let 6 €, rodiny 30 €, jen hotově."
+  },
+  {
+   "id": "8f5103bee82f",
+   "nazev": "Prazske tunely a mosty - vyhlidkova jizda Prahou",
+   "zacatek": "2027-02-27T09:00",
+   "konec": "2027-02-27T16:03",
+   "misto": "Praha-Vrsovice",
+   "adresa": "Ukrajinska 304, Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prazske-tunely-a-mosty-vyhlidkova-jizda/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prazske-tunely-a-mosty-kralovstvi-zeleznic.jpg",
+   "popis": "Okruzni vyhlidkova jizda Prahou pres pet tunelu a pet mostu z nadrazi Praha-Vrsovice."
+  },
+  {
+   "id": "7d1f278c9589",
+   "nazev": "Motorákem Hydra z Prahy do Mariánských Lázní",
+   "zacatek": "2027-03-06T08:00:00+01:00",
+   "konec": "2027-03-06T18:45:00+01:00",
+   "misto": "Praha hlavní nádraží",
+   "adresa": "Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/hydra-praha-marianske-lazne/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hydra-praha-marianske-lazne-og.jpg",
+   "popis": "Zvláštní vlak s motorovým vozem 854 Hydra z Prahy přes Plzeň do Mariánských Lázní a zpět."
   },
   {
    "id": "06bf50e87499",
@@ -4173,6 +4224,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "827827cef6c8",
+   "nazev": "Posázavský pacifik – parní vlak z Prahy-Braníku",
+   "zacatek": "2027-04-24T09:50:00+02:00",
+   "konec": "2027-04-24T16:50:00+02:00",
+   "misto": "Nádraží Praha-Braník",
+   "adresa": "Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-parni-vlak-branik/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/posazavsky-pacifik-parni-vlak-branik-og.jpg",
+   "popis": "Tři jízdy tam a zpět parního vlaku z Prahy-Braníku do Bojanovic a Jílového u Prahy."
   },
   {
    "id": "f95a181ee338",
@@ -4498,6 +4565,38 @@
    "popis": "Soutěžní jízdy traktorů na hřišti Dobrá Voda v Horní Plané, 11. ročník."
   },
   {
+   "id": "7edd33f92ad9",
+   "nazev": "Země živitelka 2027",
+   "zacatek": "2027-08-26T09:00",
+   "konec": "2027-08-31T17:00",
+   "misto": "Výstaviště České Budějovice",
+   "adresa": "České Budějovice",
+   "obec": "České Budějovice",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zeme-zivitelka-s-detmi/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zeme-zivitelka-s-detmi-og.jpg",
+   "popis": "53. ročník mezinárodního agrosalonu Země živitelka s podtitulem Voda pro život, s Dětským zemědělským světem."
+  },
+  {
+   "id": "2f7d6235c733",
+   "nazev": "34. Heizhausfest – Das Eisenbahnfest",
+   "zacatek": "2027-08-27T09:00:00+02:00",
+   "konec": "2027-08-29T18:00:00+02:00",
+   "misto": "Schauplatz Eisenbahn – Sächsisches Eisenbahnmuseum",
+   "adresa": "Frankenberger Straße 172, 09131 Chemnitz",
+   "obec": "Chemnitz",
+   "kraj": null,
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/heizhausfest-chemnitz/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/heizhausfest-chemnitz-og.jpg",
+   "popis": "Železniční festival s více než 50 lokomotivami a jízdami zvláštních vlaků s parní lokomotivou."
+  },
+  {
    "id": "16f430bf2432",
    "nazev": "Letecký den Hosín",
    "zacatek": "2027-08-28",
@@ -4528,6 +4627,24 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "48226b2dd8a8",
+   "nazev": "9. sraz autobusů Karosa řady 700",
+   "zacatek": "2027-09-04",
+   "konec": "2027-09-04",
+   "misto": "Letiště Hradčany",
+   "adresa": "Ralsko",
+   "obec": "Ralsko",
+   "kraj": "Liberecký kraj",
+   "typy": [
+    "auta",
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-autobusu-karosa-hradcany/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-autobusu-karosa-hradcany-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/sraz-autobusu-karosa-hradcany-hero.jpg",
+   "popis": "Sraz historických autobusů Karosa řady 700 na letišti Hradčany v Ralsku."
   },
   {
    "id": "b87f6487237a",
