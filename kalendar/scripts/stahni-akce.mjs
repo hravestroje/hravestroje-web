@@ -405,8 +405,11 @@ export function plakatyVClanku(html, clanekUrl) {
 // Plakát pro jednu akci: článek s jednou akcí → první plakát v obsahu; článek s víc akcemi →
 // jen obrázek z JSON-LD Event, pokud je to plakát (jinak by se akcím přiřadil cizí plakát).
 export function plakatAkce(ev, html, clanekUrl, pocetAkci = 1) {
-  const zLd = absolutniUrl(obrazek(ev && ev.image), clanekUrl);
-  if (zLd && JE_PLAKAT.test(zLd)) return zLd;
+  // Plakát může být v JSON-LD i jako druhý obrázek (první bývá naše scéna 1200×630 pro
+  // Google Discover) – projít všechny (Renča 18. 12. 2026, Obrataňka bez plakátu ve výpisu).
+  const obrazkyLd = [].concat((ev && ev.image) || []).map((i) => absolutniUrl(obrazek(i), clanekUrl));
+  const zLd = obrazkyLd.find((u) => u && JE_PLAKAT.test(u));
+  if (zLd) return zLd;
   if (pocetAkci > 1) return null;
   return plakatyVClanku(html, clanekUrl)[0] || null;
 }
