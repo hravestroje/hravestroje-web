@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-18T06:48:04.110Z",
+ "aktualizovano": "2026-12-18T12:53:39.499Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
  "pocet": 282,
  "akce": [
@@ -382,6 +382,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/bramborova-sobota-na-zubacce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/bramborova-sobota-zubacka-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plakat-bramborova-sobota-na-zubacce-2026.jpg",
    "popis": "Tradiční ukončení sezóny na Zubačce v Kořenově — bramborové hody, jízdy s ozubnicovou lokomotivou, Muzeum ozubnicové dráhy, výtopna Kořenov a důlní železnice.",
    "geo": {
     "lat": 50.7699497,
@@ -3067,7 +3068,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vystava-modelove-zeleznice-sokolov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vystava-modelove-zeleznice-sokolov-scena.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-vystava-modelove-zeleznice-sokolov-plakat.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/vanocni-vystava-modelove-zeleznice-sokolov-plakat.jpg",
    "popis": "Tradiční adventní výstava železničních modelů s kolejištěm H0 v provozu v DDM Sokolov, vstupné dobrovolné."
   },
   {
@@ -3669,7 +3670,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-jizda-uzkokolejky-zbysov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-jizda-uzkokolejky-zbysov-1200x630.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-jizda-uzkokolejky-zbysov-plakat-2026.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-zbysov-2026-plakat.jpg",
    "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna mezi svátky."
   },
   {
@@ -4678,7 +4679,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retromestecko-pardubice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retromestecko-pardubice-scena.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/retromestecko-pardubice-2027-plakat-poradatele.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/retromestecko-pardubice-2027-plakat-poradatele.jpg",
    "popis": "14. ročník setkání historické, veteránské, vojenské a hasičské techniky s ukázkami v hasičské aréně a na tankodromu."
   },
   {
@@ -4711,6 +4712,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/bramborova-sobota-na-zubacce/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/bramborova-sobota-zubacka-1200x630.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plakat-bramborova-sobota-na-zubacce-2026.jpg",
    "popis": "Tradiční ukončení sezóny na Zubačce v Kořenově — bramborové hody, jízdy s ozubnicovou lokomotivou, Muzeum ozubnicové dráhy, výtopna Kořenov a důlní železnice.",
    "geo": {
     "lat": 50.7699497,
