@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-18T16:58:26.372Z",
+ "aktualizovano": "2026-12-19T06:30:35.949Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 282,
+ "pocet": 283,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -2252,6 +2252,23 @@
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikolajkowy-express-jaworzyna-2026.jpg",
    "popis": "Vánoční stanice svatého Mikuláše v železničním muzeu: setkání s Mikulášem, poštovní vůz, vánoční dílny a venkovní hra.",
    "pro_rodiny": true
+  },
+  {
+   "id": "eeac527942bf",
+   "nazev": "Mikulášské a Vánoční vláčky 2026 – Slezský železniční spolek",
+   "zacatek": "2026-12-02T14:19:00+01:00",
+   "konec": "2026-12-20T19:00:00+01:00",
+   "misto": "Železniční stanice Frýdek-Místek",
+   "adresa": "Frýdek-Místek",
+   "obec": "Frýdek-Místek",
+   "kraj": "Moravskoslezský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasske-a-vanocni-vlacky-ostrava-frydek-mistek/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-1160.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/szs-mikulasske-vlacky-ostrava-plakat-2026.jpg",
+   "popis": "Vyzdobené Mikulášské a Vánoční vláčky z Frýdku-Místku, Ostravy, Karviné, Havířova a Ostravice s Mikulášskou družinou a koledami."
   },
   {
    "id": "b0827cb957a8",
