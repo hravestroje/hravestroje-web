@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-19T16:05:54.890Z",
+ "aktualizovano": "2026-12-20T06:38:31.599Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 283,
+ "pocet": 288,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -3525,9 +3525,9 @@
    "popis": "Předvánoční vlak s Betlémským světlem: Turnov – Liberec – Tanvald – Stará Paka – Lomnice nad Popelkou – Turnov. Jízdné 100 Kč, děti 6–15 let 40 Kč."
   },
   {
-   "id": "9860acb23608",
+   "id": "c01f4ab3ee9f",
    "nazev": "Sváteční jízdy Oparenského expresu",
-   "zacatek": "2026-12-24T09:14",
+   "zacatek": "2026-12-24T09:13",
    "konec": "2027-01-03",
    "misto": "Litoměřice horní nádraží – Chotiměř",
    "adresa": "Litoměřice",
@@ -3818,6 +3818,39 @@
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
   },
   {
+   "id": "eea4e0588737",
+   "nazev": "Vánoční jízdy na viadukt",
+   "zacatek": "2026-12-30T14:00:00+01:00",
+   "konec": "2026-12-30T14:00:00+01:00",
+   "misto": "Znojemský železniční viadukt",
+   "adresa": "Znojmo",
+   "obec": "Znojmo",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-na-viadukt-znojmo/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-na-viadukt-znojmo-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizdy-na-viadukt-znojmo-plakat-2026.jpg",
+   "popis": "Pět vyhlídkových jízd retro motorovým vozem přes Znojemský viadukt."
+  },
+  {
+   "id": "9d9190a65200",
+   "nazev": "Silvestrovská jízda z Rakovníka do Kralovic",
+   "zacatek": "2026-12-31",
+   "konec": "2026-12-31",
+   "misto": "Železniční trať Rakovník – Kralovice u Rakovníka",
+   "adresa": "Rakovník",
+   "obec": "Rakovník",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-jizda-z-rakovnika-do-kralovic/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-jizda-rakovnik-kralovice-og.jpg",
+   "popis": "Silvestrovská jízda motorovým vozem řady 810 z Rakovníka přes Čistou a Kožlany do Kralovic u Rakovníka a odpolední jízda Kralovického rychlíku."
+  },
+  {
    "id": "0a96a63218e3",
    "nazev": "Silvestrovské jízdy na Kolínské řepařské drážce",
    "zacatek": "2026-12-31",
@@ -3917,10 +3950,10 @@
    "popis": "Silvestrovská jízda v Hornickém skanzenu Mayrau: welcome drink, jízdy oběma typy úzkorozchodných vlaků, hornické občerstvení, svařák a překvapení."
   },
   {
-   "id": "e5b0bcc0528c",
+   "id": "65d398b677f6",
    "nazev": "Novoroční jízda na Jedlovou",
-   "zacatek": "2027-01-01T08:30:00+01:00",
-   "konec": "2027-01-01T19:30:00+01:00",
+   "zacatek": "2027-01-01T08:24:00+01:00",
+   "konec": "2027-01-01T19:29:00+01:00",
    "misto": "Praha hlavní nádraží – Jedlová",
    "adresa": "Praha",
    "obec": "Praha",
@@ -4178,6 +4211,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "deed3826f2bf",
+   "nazev": "Jarní VeteránTechna Brno 2027",
+   "zacatek": "2027-04-10",
+   "konec": "2027-04-10",
+   "misto": "Výstaviště Brno (BVV), pavilon Z",
+   "adresa": "Brno",
+   "obec": "Brno",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veterantechna-brno/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterantechna-brno-2027-ilu.jpg",
+   "popis": "Burza dílů a výstava historických vozidel na brněnském výstavišti."
   },
   {
    "id": "2ef43fe1d456",
@@ -4453,6 +4502,26 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteranfest-slavkov-u-brna/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-662.jpg",
    "popis": "Setkání historických vozidel v zámeckém parku ve Slavkově u Brna."
+  },
+  {
+   "id": "33b75be86723",
+   "nazev": "Memorial Air Show 2027",
+   "zacatek": "2027-06-26T09:00:00+02:00",
+   "konec": "2027-06-27",
+   "misto": "Letiště Roudnice nad Labem (LKRO)",
+   "adresa": "Roudnice nad Labem",
+   "obec": "Roudnice nad Labem",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/memorial-air-show-roudnice-nad-labem/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/memorial-air-show-roudnice-2027-ilu.jpg",
+   "popis": "Letecká show na letišti Roudnice nad Labem. Prvním potvrzeným účastníkem letového programu je PBY Catalina.",
+   "geo": {
+    "lat": 50.41,
+    "lng": 14.226944
+   }
   },
   {
    "id": "500234165bd3",
@@ -4735,6 +4804,22 @@
     "lat": 50.7699497,
     "lng": 15.3652619
    }
+  },
+  {
+   "id": "15943c095cc1",
+   "nazev": "Podzimní VeteránTechna Brno 2027",
+   "zacatek": "2027-10-16",
+   "konec": "2027-10-16",
+   "misto": "Výstaviště Brno (BVV), pavilon Z",
+   "adresa": "Brno",
+   "obec": "Brno",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veterantechna-brno/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterantechna-brno-2027-ilu.jpg",
+   "popis": "Burza dílů a výstava historických vozidel na brněnském výstavišti."
   }
  ]
 }
