@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-20T06:38:31.599Z",
+ "aktualizovano": "2026-12-20T16:23:27.784Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 288,
+ "pocet": 289,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -1481,23 +1481,6 @@
    "popis": "Zážitková jízda motorovými vozy z Teplic přes Bílinu, Most a Chomutov do Vejprt s prohlídkou Výtopny Křimov a zastávkou v Kovářské."
   },
   {
-   "id": "f1e71de3bfc0",
-   "nazev": "Mašinky a vláčky jezdí pro vás",
-   "zacatek": "2026-11-21T09:00:00+01:00",
-   "konec": "2026-11-22T16:00:00+01:00",
-   "misto": "Bývalá škola obchodu a služeb",
-   "adresa": "náměstí Pod Kaštany 146, Vysoké Mýto",
-   "obec": "Vysoké Mýto",
-   "kraj": "Pardubický kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto-2026.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto-2026.jpg",
-   "popis": "Výstava modelové železnice železničních modelářů Kujebina ve Vysokém Mýtě, oba dny 9–16 hodin."
-  },
-  {
    "id": "b261bfb5eee8",
    "nazev": "Výstava modelové železnice Mohelnice",
    "zacatek": "2026-11-21T10:00",
@@ -2400,8 +2383,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlak-ceske-budejovice-krivoklat/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-ceske-budejovice-krivoklat-2026.jpg",
-   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-krivoklat-plakat-2026.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-krivoklat-plakat-2026-vypis.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulassky-vlak-krivoklat-plakat-2026-vypis.jpg",
    "popis": "Vánočně vyzdobený vlak s retro vozy a jídelním vozem z Českých Budějovic přes Písek, Příbram a Beroun na Křivoklát, s Mikulášem, andělem a čertem."
   },
   {
@@ -2433,8 +2416,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulasska-jizda-na-krivoklatsky-advent/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-na-krivoklatsky-advent-2026-mikulassky-vlak-2.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-krivoklat-plakat-2026.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-krivoklat-plakat-2026-vypis.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mikulasska-jizda-krivoklat-plakat-2026-vypis.jpg",
    "popis": "Mikulášský vlak s lokomotivou Brejlovec z Plzně přes Rokycany a Beroun na adventní jarmark na hradě Křivoklát."
   },
   {
@@ -3505,7 +3488,8 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/smudlou-z-opatovic-do-cercan/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/smudlou-z-opatovic-do-cercan-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/smudlou-z-opatovic-do-cercan-hero-1.jpg",
-   "popis": "Předvánoční jízda motorovým vozem M152.0318 Šmudla z Opatovic nad Labem přes Chlumec nad Cidlinou, Kolín a Ledečko do Čerčan a zpět do Jaroměře."
+   "popis": "Předvánoční jízda motorovým vozem M152.0318 Šmudla z Opatovic nad Labem přes Chlumec nad Cidlinou, Kolín a Ledečko do Čerčan a zpět do Jaroměře.",
+   "zruseno": true
   },
   {
    "id": "356c28caf8a6",
@@ -3605,6 +3589,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/stepanska-jizda-810-ostravice-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/stepanska-jizda-810-ostravice-vlarske-drahy-1.jpg",
    "popis": "Sváteční jízda motorového vlaku řady 810 ze Vsetína přes Valašské Meziříčí do Ostravice a zpět, pořádá Spolek Vlárské Dráhy. Orientační odjezd kolem 9:00, návrat kolem 15:00."
+  },
+  {
+   "id": "dd07ce9e2fbd",
+   "nazev": "Vánoční jízdy historických mašinek s komentovanou prohlídkou",
+   "zacatek": "2026-12-26T15:00:00+01:00",
+   "konec": "2026-12-26T18:00:00+01:00",
+   "misto": "Muzeum technických hraček",
+   "adresa": "náměstí Krále Vladislava 225, 273 24 Velvary",
+   "obec": "Velvary",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-historickych-masinek-velvary/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-historickych-masinek-velvary-og.jpg",
+   "popis": "Elektrické plechové mašinky na velkém kolejišti z hraček let 1920–1960 a komentovaná prohlídka železniční expozice s muzejním historikem v Muzeu technických hraček ve Velvarech."
   },
   {
    "id": "5f2bcc85ff62",
@@ -3761,6 +3761,23 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-posazavsky-pacifik-scena.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocni-jizda-posazavim.jpg",
    "popis": "Vánoční jízda zvláštního rychlíku s lokomotivou 749.107 Bardotka z Prahy údolím Sázavy do Světlé nad Sázavou a zpět přes Kolín."
+  },
+  {
+   "id": "9bce757f5608",
+   "nazev": "Mašinky a vláčky jezdí pro vás – vánoční jízdy pod párou",
+   "zacatek": "2026-12-28T13:00:00+01:00",
+   "konec": "2026-12-28T16:00:00+01:00",
+   "misto": "Bývalá škola obchodu a služeb",
+   "adresa": "náměstí Pod Kaštany 146, Vysoké Mýto",
+   "obec": "Vysoké Mýto",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/kujebina-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/kujebina-plakat-28-12-2026.jpg",
+   "popis": "Vánoční jízdy pod párou železničních modelářů Kujebina ve Vysokém Mýtě, 28. 12. 2026 od 13 do 16 hodin. Vstupné dospělí 50 Kč, děti do 15 let zdarma."
   },
   {
    "id": "cba0decb09bd",
@@ -4108,8 +4125,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-a-kolejist-zbiroh/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-a-kolejist-zbiroh-sdileni.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat-vypis.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-kolejist-zbiroh-2027-plakat-vypis.jpg",
    "popis": "Modelová kolejiště H0e, H0 a G, modely TT a z papíru, hrací koutek s 3D vláčky, malý strojvedoucí. Vstupné dobrovolné.",
    "pro_rodiny": true
   },
@@ -4257,8 +4274,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/chrono-classic-rally-josefuv-dul/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/chrono-classic-rally-josefuv-dul-2027-scena-canva.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/chrono-classic-2027-plakat-hero.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/chrono-classic-2027-plakat-hero-vypis.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/chrono-classic-2027-plakat-hero-vypis.jpg",
    "popis": "Setinová rallye historických vozidel a youngtimerů v Jizerských horách a Krkonoších, start a cíl u Hutě Marie v Josefově Dole."
   },
   {
@@ -4585,7 +4602,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veterani-do-kopca-radegast-valasska-bystrice/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterani-do-kopca-radegast-2027-sdileni.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterani-do-kopca-radegast-2027-plakat.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterani-do-kopca-radegast-2027-plakat.jpg",
    "popis": "Závod historických vozidel Oldtimer a Youngtimer – okružní jízda pravidelnosti Valašská Bystřice – Hlavačky – Valašská Bystřice."
   },
   {
