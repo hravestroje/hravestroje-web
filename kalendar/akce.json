@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-21T20:29:44.062Z",
+ "aktualizovano": "2026-12-22T07:39:23.792Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
  "pocet": 289,
  "akce": [
@@ -3574,10 +3574,10 @@
    "popis": "Od 25. do 30. prosince 2026 zve spolek Modelleisenbahnland Oderwitz na Weihnachtszauber im Modelleisenbahnland Oderwitz – vánoční otevření velkého vytápěného kolejiště H0 v saském Oderwitz nedaleko Žitavy. Otevřeno je denně od 13 do 17 hodin."
   },
   {
-   "id": "2fae41d55625",
+   "id": "9b12ffa27a83",
    "nazev": "Štěpánská jízda 810 do Ostravice a zpět",
-   "zacatek": "2026-12-26",
-   "konec": "2026-12-26",
+   "zacatek": "2026-12-26T08:45:00+01:00",
+   "konec": "2026-12-26T15:42:00+01:00",
    "misto": "Vsetín, vlakové nádraží",
    "adresa": "Nádražní, 755 01 Vsetín",
    "obec": "Vsetín",
@@ -3588,7 +3588,7 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/stepanska-jizda-810-ostravice/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/stepanska-jizda-810-ostravice-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/stepanska-jizda-810-ostravice-vlarske-drahy-1.jpg",
-   "popis": "Sváteční jízda motorového vlaku řady 810 ze Vsetína přes Valašské Meziříčí do Ostravice a zpět, pořádá Spolek Vlárské Dráhy. Orientační odjezd kolem 9:00, návrat kolem 15:00."
+   "popis": "Sváteční jízda motorového vlaku řady 810 ze Vsetína přes Valašské Meziříčí do Ostravice a zpět, pořádá Spolek Vlárské Dráhy. Odjezd ze Vsetína v 8:45, návrat v 15:42."
   },
   {
    "id": "dd07ce9e2fbd",
@@ -3746,10 +3746,10 @@
    "popis": "Tradiční Zimní modelářská výstava Klubu železničních modelářů Hořice a DDM Hořice: modelová kolejiště H0, TT, N a Z, LEGO vláčky, modely letadel, motorek a formulí, papírové modely a 3D tisk."
   },
   {
-   "id": "d702cb609f29",
+   "id": "13ae327be927",
    "nazev": "Vánoční jízda Posázavský pacifik",
-   "zacatek": "2026-12-27T10:30:00+01:00",
-   "konec": "2026-12-27T17:00:00+01:00",
+   "zacatek": "2026-12-27T10:17:00+01:00",
+   "konec": "2026-12-27T17:10:00+01:00",
    "misto": "Praha hlavní nádraží",
    "adresa": "Praha",
    "obec": "Praha",
@@ -4012,7 +4012,7 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-vlak-doupovska-draha/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-vlak-doupovska-draha-og.jpg",
-   "popis": "Novoroční vlak Doupovské dráhy z Kadaně v odklonové trase přes Chomutov a Žatec a zpět."
+   "popis": "Novoroční vlak Doupovské dráhy z Kadaně v odklonové trase přes Březno u Chomutova a Žatec a zpět."
   },
   {
    "id": "5db0b97e4e59",
@@ -4076,7 +4076,8 @@
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vyslap-na-rozhlednu-zdenicka-zdounky/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vyslap-zdenicka-zdounky-2027-ilustrace.jpg",
-   "popis": "Tradiční jízda zvláštního vlaku Kroměřížské dráhy do Zdounek s výšlapem na rozhlednu Zdenička."
+   "popis": "Tradiční jízda zvláštního vlaku Kroměřížské dráhy do Zdounek s výšlapem na rozhlednu Zdenička.",
+   "zruseno": true
   },
   {
    "id": "0ab6d87f28d3",
