@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-22T18:21:28.420Z",
+ "aktualizovano": "2026-12-23T23:32:29.291Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 289,
+ "pocet": 297,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -534,7 +534,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-536.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
    "popis": "Soutěž o nejhezčího doma vyrobeného draka a jízdy úzkorozchodné železnice 600 mm."
   },
   {
@@ -888,7 +888,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-536.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
    "popis": "Halloweenské jízdy a rukodělná dílnička."
   },
   {
@@ -1393,24 +1393,6 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-modelu-plzen-skvrnany-sdileni.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vystava-zeleznicnich-modelu-plzen-skvrnany-2026.jpg",
    "popis": "Modelové kolejiště H0 na 150 m², ukázky modelářské práce, o víkendech prodej modelů a prezentace firem."
-  },
-  {
-   "id": "5b4edadb303f",
-   "nazev": "Výstava železničních modelů a modelů RC kamionů Jičín",
-   "zacatek": "2026-11-14T10:00:00+01:00",
-   "konec": "2026-11-17T15:00:00+01:00",
-   "misto": "Modelářský klub, Lindnerova ulice, a 1. ZŠ Jičín",
-   "adresa": "Lindnerova, Jičín",
-   "obec": "Jičín",
-   "kraj": "Královéhradecký kraj",
-   "typy": [
-    "vlaky",
-    "auta"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-jicin/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-jicin.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vystava-zeleznicnich-modelu-jicin.jpg",
-   "popis": "Výstava železničních modelů a modelů RC kamionů, kterou pořádá Spolek železničních modelářů Jičín s městem Jičín a ZŠ Jednička."
   },
   {
    "id": "d58722588bcb",
@@ -2049,7 +2031,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-536.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
    "popis": "Vláčkem za Mikulášem a čerty, dílnička."
   },
   {
@@ -2350,7 +2332,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certovske-jizdy-kolinska-reparska-drazka/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-689.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-jizdy-kolinska-reparska-drazka-2026-og.jpg",
    "popis": "Čertovské jízdy úzkorozchodného parního vláčku z Kolína-Sendražic do Býchor."
   },
   {
@@ -3509,6 +3491,22 @@
    "popis": "Předvánoční vlak s Betlémským světlem: Turnov – Liberec – Tanvald – Stará Paka – Lomnice nad Popelkou – Turnov. Jízdné 100 Kč, děti 6–15 let 40 Kč."
   },
   {
+   "id": "9c45312b9e1d",
+   "nazev": "Turistické vlaky DÚK o vánočních prázdninách 2026",
+   "zacatek": "2026-12-24",
+   "konec": "2027-01-03",
+   "misto": "Ústecký kraj – linky T1, T4, T7 a T8",
+   "adresa": "",
+   "obec": "",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-prazdniny-turisticke-vlaky-ustecky-kraj/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-prazdniny-turisticke-vlaky-ustecky-kraj-og.jpg",
+   "popis": "Turistické vlakové linky Kamenický motoráček, Oparenský expres, Vejprtská horská dráha a Moldavská dráha o vánočních prázdninách."
+  },
+  {
    "id": "c01f4ab3ee9f",
    "nazev": "Sváteční jízdy Oparenského expresu",
    "zacatek": "2026-12-24T09:13",
@@ -3537,8 +3535,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-536.jpg",
-   "popis": "Vánoční jízdy úzkorozchodné železnice."
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
+   "popis": "Sváteční provoz úzkorozchodné železnice, vstupné dobrovolné. Možnost odnést si Betlémské světýlko."
   },
   {
    "id": "715a7d5b92f2",
@@ -3818,6 +3816,23 @@
    "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
   },
   {
+   "id": "4312abf92c25",
+   "nazev": "Vánoční výstava železničních modelů Jičín",
+   "zacatek": "2026-12-30T09:00:00+01:00",
+   "konec": "2026-12-30T15:00:00+01:00",
+   "misto": "Modelářský klub, Lindnerova ulice, Jičín",
+   "adresa": "Lindnerova, Jičín",
+   "obec": "Jičín",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-jicin/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vystava-zeleznicnich-modelu-jicin-2026-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-vystava-zeleznicnich-modelu-jicin-2026.jpg",
+   "popis": "Vánoční výstava železničních modelů v klubovně Spolku železničních modelářů Jičín ve středu 30. 12. 2026 od 9 do 15 hodin."
+  },
+  {
    "id": "cf5882196fbd",
    "nazev": "Silvestrovská parní jízda a 120 let Obrataňky",
    "zacatek": "2026-12-30T10:05:00+01:00",
@@ -3868,22 +3883,6 @@
    "popis": "Silvestrovská jízda motorovým vozem řady 810 z Rakovníka přes Čistou a Kožlany do Kralovic u Rakovníka a odpolední jízda Kralovického rychlíku."
   },
   {
-   "id": "0a96a63218e3",
-   "nazev": "Silvestrovské jízdy na Kolínské řepařské drážce",
-   "zacatek": "2026-12-31",
-   "konec": "2026-12-31",
-   "misto": "Kolínská řepařská drážka, Kolín-Sendražice",
-   "adresa": "Kolín",
-   "obec": "Kolín",
-   "kraj": "Středočeský kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certovske-jizdy-kolinska-reparska-drazka/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-689.jpg",
-   "popis": "Silvestrovské jízdy úzkorozchodného vláčku s motorovou lokomotivou."
-  },
-  {
    "id": "5943f1ec09a2",
    "nazev": "Silvestrovské expresy na Kubovu Huť 2026",
    "zacatek": "2026-12-31T06:44:00+01:00",
@@ -3898,6 +3897,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-expresy-kubova-hut/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-expresy-kubova-hut.jpg",
    "popis": "Silvestrovské expresy Českých drah z Českých Budějovic přes Strakonice a Vimperk na Kubovu Huť, nejvýše položenou železniční stanici v Česku, 31. 12. 2026."
+  },
+  {
+   "id": "bf9b9f75093e",
+   "nazev": "Silvestrovské jízdy na Kolínské řepařské drážce",
+   "zacatek": "2026-12-31T09:45:00+01:00",
+   "konec": "2026-12-31T16:50:00+01:00",
+   "misto": "Kolínská řepařská drážka, Kolín-Sendražice",
+   "adresa": "Kolín",
+   "obec": "Kolín",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/certovske-jizdy-kolinska-reparska-drazka/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-jizdy-kolinska-reparska-drazka-2026-og.jpg",
+   "popis": "Silvestrovské jízdy úzkorozchodného vláčku s motorovou lokomotivou."
   },
   {
    "id": "b4e22396b2d7",
@@ -3951,6 +3966,22 @@
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
   },
   {
+   "id": "823dfd8317a7",
+   "nazev": "Silvestrovské jízdy – Plzenecká železnice",
+   "zacatek": "2026-12-31T12:00+01:00",
+   "konec": "2026-12-31T15:00+01:00",
+   "misto": "Areál dětského tábora – Plzenecká železnice",
+   "adresa": "Andrejšky 838, 332 02 Starý Plzenec",
+   "obec": "Starý Plzenec",
+   "kraj": "Plzeňský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
+   "popis": "Silvestrovský provoz úzkorozchodné železnice, vstupné dobrovolné."
+  },
+  {
    "id": "0c6f652817b2",
    "nazev": "Silvestrovská jízda s překvapením v Hornickém skanzenu Mayrau",
    "zacatek": "2026-12-31T13:00:00+01:00",
@@ -3999,10 +4030,10 @@
    "popis": "Zvláštní rychlík Kleť Českých drah z Českých Budějovic přes Holubov, Zlatou Korunu a Český Krumlov do Kájova a zpět, odjezd 9:10, zpět z Kájova ve 14:19."
   },
   {
-   "id": "2b11606e32b0",
+   "id": "b1bda64c7006",
    "nazev": "Novoroční vlak Doupovské dráhy",
-   "zacatek": "2027-01-01T10:30",
-   "konec": "2027-01-01",
+   "zacatek": "2027-01-01T10:30+01:00",
+   "konec": "2027-01-01T16:00+01:00",
    "misto": "Kadaň",
    "adresa": "Kadaň",
    "obec": "Kadaň",
@@ -4011,8 +4042,9 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-vlak-doupovska-draha/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-vlak-doupovska-draha-og.jpg",
-   "popis": "Novoroční vlak Doupovské dráhy z Kadaně v odklonové trase přes Březno u Chomutova a Žatec a zpět."
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-vlak-doupovska-draha-plakat-2027-og.jpg",
+   "plakat": "https://www.hravestroje.cz/user/front_images/ogImage/novorocni-vlak-doupovska-draha-plakat-2027-og.jpg",
+   "popis": "Novoroční vlak Doupovské dráhy z Kadaně v odklonové trase přes Chomutov a Žatec do Želiny a zpět."
   },
   {
    "id": "5db0b97e4e59",
@@ -4045,6 +4077,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-jizda-mladejov/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-1157.jpg",
    "popis": "První vlak roku 2027 po Mladějovské průmyslové dráze z Mladějova do Nové Vsi u Kunčiny, se zimními fotozastávkami."
+  },
+  {
+   "id": "a8481259e90d",
+   "nazev": "Novoroční jízdy – Plzenecká železnice",
+   "zacatek": "2027-01-01T12:00+01:00",
+   "konec": "2027-01-01T15:00+01:00",
+   "misto": "Areál dětského tábora – Plzenecká železnice",
+   "adresa": "Andrejšky 838, 332 02 Starý Plzenec",
+   "obec": "Starý Plzenec",
+   "kraj": "Plzeňský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/plzenecka-zeleznice-vanocni-pozvanka-2026-og.jpg",
+   "popis": "Novoroční provoz úzkorozchodné železnice, vstupné dobrovolné."
   },
   {
    "id": "0a68156b7cc0",
@@ -4165,6 +4213,22 @@
    "popis": "Výstava modelové železnice v Messe Dresden, 5.–7. 2. 2027, denně 10–18 h. Dospělí 14 €, děti 4–15 let 6 €, rodiny 30 €, jen hotově."
   },
   {
+   "id": "0cf8a58587cd",
+   "nazev": "Zimní parní vlak OSEF do Nového Boru",
+   "zacatek": "2027-02-27",
+   "konec": "2027-02-27",
+   "misto": "Nový Bor",
+   "adresa": "Nový Bor",
+   "obec": "Nový Bor",
+   "kraj": "Liberecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-parni-vlaky-osef-novy-bor-sluknov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-parni-vlaky-osef-og.jpg",
+   "popis": "Zvláštní parní vlak z Löbau přes Žitavu, Liberec a Českou Lípu do Nového Boru a zpět přes Jedlovou a Varnsdorf."
+  },
+  {
    "id": "8f5103bee82f",
    "nazev": "Prazske tunely a mosty - vyhlidkova jizda Prahou",
    "zacatek": "2027-02-27T09:00",
@@ -4179,6 +4243,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prazske-tunely-a-mosty-vyhlidkova-jizda/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prazske-tunely-a-mosty-kralovstvi-zeleznic.jpg",
    "popis": "Okruzni vyhlidkova jizda Prahou pres pet tunelu a pet mostu z nadrazi Praha-Vrsovice."
+  },
+  {
+   "id": "5c1a11c47cb0",
+   "nazev": "Zimní parní vlak OSEF Šluknovským výběžkem",
+   "zacatek": "2027-02-28",
+   "konec": "2027-02-28",
+   "misto": "Rumburk – Šluknov",
+   "adresa": "Rumburk",
+   "obec": "Rumburk",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-parni-vlaky-osef-novy-bor-sluknov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-parni-vlaky-osef-og.jpg",
+   "popis": "Okružní jízda zvláštního parního vlaku z Löbau přes Rumburk, Panský a Mikulášovice do Šluknova."
   },
   {
    "id": "7d1f278c9589",
@@ -4261,6 +4341,24 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/dresdner-dampfloktreffen-drazdany/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-680.jpg",
    "popis": "Setkání parních lokomotiv v železničním muzeu v Drážďanech."
+  },
+  {
+   "id": "b1f6b5857121",
+   "nazev": "RC TruckFest 2027",
+   "zacatek": "2027-04-17T09:30:00+02:00",
+   "konec": "2027-04-18T17:00:00+02:00",
+   "misto": "Výstaviště České Budějovice",
+   "adresa": "Husova 523/30, České Budějovice",
+   "obec": "České Budějovice",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "vlaky",
+    "auta",
+    "lode"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rc-truckfest-ceske-budejovice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rc-truckfest-ceske-budejovice-og.jpg",
+   "popis": "Festival dálkově řízených modelů: kamiony, stavební stroje, hasiči, lodě, drift, vláčky a kolejiště, RC autoškola."
   },
   {
    "id": "69ae10b7c753",
@@ -4473,6 +4571,23 @@
    "popis": "XIV. pouť klubů a přátel historických vozidel MORAVA 2027 na Svatém Hostýně: výstava historických aut a motorek, požehnání vozidel a soutěž elegance."
   },
   {
+   "id": "e32992b59251",
+   "nazev": "Orlickoústecký festival Rychlost jednou stopou",
+   "zacatek": "2027-06-12T12:00:00+02:00",
+   "konec": "2027-06-12T17:00:00+02:00",
+   "misto": "park Kociánka",
+   "adresa": "Ústí nad Orlicí",
+   "obec": "Ústí nad Orlicí",
+   "kraj": "Pardubický kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rychlost-jednou-stopou-usti-nad-orlici/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rychlost-jednou-stopou-usti-nad-orlici-og.jpg",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/rychlost-jednou-stopou-usti-nad-orlici.jpg",
+   "popis": "Vzpomínka na závody silničních motocyklů O štít města Ústí nad Orlicí, depo historických motocyklů, vyjížďka po městském okruhu, program pro děti."
+  },
+  {
    "id": "5c9f08d0f67c",
    "nazev": "Veteránský okruh 2027",
    "zacatek": "2027-06-19T08:00:00+02:00",
@@ -4606,6 +4721,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterani-do-kopca-radegast-2027-plakat.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterani-do-kopca-radegast-2027-plakat.jpg",
    "popis": "Závod historických vozidel Oldtimer a Youngtimer – okružní jízda pravidelnosti Valašská Bystřice – Hlavačky – Valašská Bystřice."
+  },
+  {
+   "id": "951c0c495014",
+   "nazev": "Petrol Palace 2027",
+   "zacatek": "2027-08-14T10:00:00+02:00",
+   "konec": "2027-08-15T17:00:00+02:00",
+   "misto": "Trojský zámek",
+   "adresa": "U Trojského zámku 4/1, 171 00 Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/petrol-palace-praha/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/petrol-palace-2027-praha.jpg",
+   "popis": "Výstava luxusních a upravených aut v areálu Trojského zámku v Praze."
   },
   {
    "id": "a6bde37c2652",
