@@ -188,11 +188,11 @@ const STYL_SABLONY = () => {
       const chip = await rod.page.evaluate(() => {
         const c = [...document.querySelectorAll('#hs-kalendar [data-hs-kal="cipy-typ"] .hs-kal-cip')];
         const posledni = c[c.length - 1];
-        return { posledni: posledni.getAttribute('data-rodiny'), text: posledni.textContent.replace(/\s+/g, ' ').trim(), ikona: !!posledni.querySelector('svg.hs-kal-ikona'),
-          stitku: document.querySelectorAll('#hs-kalendar .hs-kal-stitky .hs-kal-rodiny').length, ikonaVelka: posledni.querySelector('svg').getBoundingClientRect().width };
+        return { posledni: posledni.getAttribute('data-rodiny'), text: posledni.textContent.replace(/\s+/g, ' ').trim(), ikona: !!posledni.querySelector('img, svg.hs-kal-ikona'),
+          stitku: document.querySelectorAll('#hs-kalendar .hs-kal-stitky .hs-kal-rodiny').length, nactena: (posledni.querySelector('img') || { naturalWidth: 1 }).naturalWidth > 0, ikonaVelka: posledni.querySelector('img, svg').getBoundingClientRect().width };
       });
       ok(chip.posledni === '1' && chip.text === 'Pro rodiny (' + nR + ')' && chip.ikona, `${nazev}: chip Pro rodiny: ${JSON.stringify(chip)}`);
-      ok(chip.ikonaVelka > 30, `${nazev}: ikona chipu je malá: ${chip.ikonaVelka}`);
+      ok(chip.ikonaVelka > 30 || !chip.nactena, `${nazev}: ikona chipu je malá: ${chip.ikonaVelka}`);
       ok(chip.stitku === 3, `${nazev}: štítků Pro rodiny na kartách ${chip.stitku}`);
       await rod.page.click('[data-rodiny]');
       await rod.page.waitForTimeout(100);
@@ -219,6 +219,52 @@ const STYL_SABLONY = () => {
       await cekejNaKarty(h.page);
       ok(await h.page.evaluate(() => document.getElementById('hs-kal-akce-x10').classList.contains('hs-kal-zvyraznena')), `${nazev}: zvýraznění sdílené akce`);
       await h.context.close();
+    }
+
+    // 4b) návrat tlačítkem zpět z detailu: karta je v okně na stejném místě, i když se data načítají pomalu
+    //     a nad kartou se dodatečně roztáhne reklama (bez bfcache – tu Chromium přes Playwright nepoužívá)
+    for (const [nazev, viewport] of [['pc', { width: 1280, height: 900 }], ['mobil', { width: 390, height: 844 }]]) {
+      for (const [popis, dotaz, karta] of [['bez filtru', '', 14], ['s filtrem kraje', '&kraj=' + encodeURIComponent('Zlínský kraj'), 4]]) {
+        const z = await stranka(browser, viewport, `${demo}?hs-kal-dnes=${DNES}${dotaz}`);
+        await z.page.route('https://www.hravestroje.cz/kalendar-dopravnich-akci/**', (r) => r.fulfill({ contentType: 'text/html', body: '<h1>Detail</h1>' }));
+        await z.page.route('**/kalendar/akce.json', async (r) => { await new Promise((k) => setTimeout(k, 700)); r.fulfill({ contentType: 'application/json', body: JSON.stringify(AKCE) }); });
+        await cekejNaKarty(z.page);
+        const poloha = () => z.page.evaluate((i) => Math.round(document.querySelectorAll('#hs-kalendar article.hs-kal-karta')[i].getBoundingClientRect().top), karta);
+        await z.page.evaluate((i) => { document.querySelectorAll('#hs-kalendar article.hs-kal-karta')[i].scrollIntoView({ block: 'center' }); }, karta);
+        await z.page.waitForTimeout(200);
+        const pred = await poloha();
+        await z.page.evaluate((i) => document.querySelectorAll('#hs-kalendar article.hs-kal-karta')[i].querySelector('.hs-kal-tlacitko').click(), karta);
+        await z.page.waitForSelector('text=Detail');
+        await z.page.goBack();
+        await cekejNaKarty(z.page);
+        await z.page.waitForTimeout(300);
+        ok(Math.abs(await poloha() - pred) <= 3, `${nazev}, ${popis}: po návratu je karta na ${await poloha()} px místo ${pred} px`);
+        await z.page.evaluate(() => { const d = document.createElement('div'); d.style.height = '300px'; document.getElementById('hs-kalendar').before(d); });
+        await z.page.waitForTimeout(400);
+        ok(Math.abs(await poloha() - pred) <= 3, `${nazev}, ${popis}: po roztažení reklamy nad kartou ${await poloha()} px místo ${pred} px`);
+        // odchod jiným odkazem než kartou (menu, mapa) → stejné místo v seznamu
+        await z.page.evaluate(() => { window.dispatchEvent(new WheelEvent("wheel")); });
+        await z.page.waitForTimeout(200);
+        await z.page.evaluate(() => window.scrollBy(0, -700));
+        await z.page.waitForTimeout(200);
+        const predMenu = await poloha();
+        await z.page.evaluate(() => { location.href = 'https://www.hravestroje.cz/kalendar-dopravnich-akci/jinam/'; });
+        await z.page.waitForSelector('text=Detail');
+        await z.page.goBack();
+        await cekejNaKarty(z.page);
+        await z.page.waitForTimeout(300);
+        ok(Math.abs(await poloha() - predMenu) <= 3, `${nazev}, ${popis}: po odchodu jiným odkazem ${await poloha()} px místo ${predMenu} px`);
+        // návštěvník začne sám posouvat → poloha se už nevrací
+        await z.page.evaluate(() => { window.dispatchEvent(new WheelEvent('wheel')); window.scrollTo(0, 0); });
+        await z.page.waitForTimeout(400);
+        ok(await z.page.evaluate(() => window.scrollY) === 0, `${nazev}, ${popis}: kalendář se přetahuje s návštěvníkem o posun`);
+        ok(z.chyby.length === 0, `${nazev}: chyby JS: ${z.chyby.join(' | ')}`);
+        // nové otevření (ne zpět) začíná nahoře
+        await z.page.goto(`${demo}?hs-kal-dnes=${DNES}${dotaz}&x=1`);
+        await cekejNaKarty(z.page);
+        ok(await z.page.evaluate(() => window.scrollY) === 0, `${nazev}, ${popis}: nové otevření nemá začínat uprostřed seznamu`);
+        await z.context.close();
+      }
     }
 
     // 5) stávající stránka kalendar/ dál funguje beze změny

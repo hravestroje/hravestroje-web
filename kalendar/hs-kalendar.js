@@ -1365,7 +1365,104 @@
       el.souhrn.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
+    // ---------- Návrat z detailu akce („zpět“) na stejnou kartu ----------
+    // Seznam se načítá až po otevření stránky. Když prohlížeč stránku nemá schovanou v paměti
+    // (bfcache), posune ji dřív, než jsou karty hotové, a skončí jinde (Renča 24. 12. 2026).
+    // Proto si při odchodu zapamatujeme kartu a její polohu v okně a po návratu ji tam vrátíme.
+    // Ukládá se k záznamu v historii panelu (history.state) – bez cookies a bez úložiště prohlížeče.
+    var navrat = (function () {
+      var KLIC = 'hsKalNavrat', TRVANI = 6000, STROP = 20000;
+      var kliknuta = null, cil = null, konec = 0, casovacNavratu = null;
+      var VSTUPY = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+      function karty() { return Array.prototype.slice.call(el.seznam.querySelectorAll('article.hs-kal-karta')); }
+      function odkaz(k) { var o = k.querySelector('a[href]'); return o ? o.getAttribute('href') : ''; }
+
+      function uloz() {
+        try {
+          if (cil) return; // odchod dřív, než se poloha stihla vrátit – platí ta původní
+          var vse = karty();
+          var k = kliknuta && vse.indexOf(kliknuta) >= 0 ? kliknuta : vse.filter(function (x) {
+            var r = x.getBoundingClientRect();
+            return r.height && r.bottom > 0 && r.top < okno.innerHeight;
+          })[0];
+          var z = { y: Math.round(okno.pageYOffset) };
+          if (k) {
+            // stejná akce může být v seznamu víckrát (více dnů) → odkaz + pořadí výskytu
+            z.odkaz = odkaz(k);
+            z.vyskyt = vse.slice(0, vse.indexOf(k)).filter(function (x) { return odkaz(x) === z.odkaz; }).length;
+            z.odsazeni = Math.round(k.getBoundingClientRect().top);
+          }
+          var d = el.seznam.querySelector('details.hs-kal-dlouhodobe');
+          z.dlouhodobe = !!(d && d.open);
+          var s = Object.assign({}, history.state);
+          s[KLIC] = z;
+          history.replaceState(s, '');
+        } catch (e) { /* historie není dostupná – chová se jako dřív */ }
+      }
+
+      function ukonci() {
+        if (!cil) return;
+        cil = null;
+        clearTimeout(casovacNavratu);
+        VSTUPY.forEach(function (u) { okno.removeEventListener(u, ukonci, true); });
+        try { history.scrollRestoration = 'auto'; } catch (e) { /* starší prohlížeč */ }
+      }
+
+      function srovnej() {
+        if (!cil) return;
+        var k = cil.odkaz ? karty().filter(function (x) { return odkaz(x) === cil.odkaz; })[cil.vyskyt] : null;
+        var y = k ? okno.pageYOffset + k.getBoundingClientRect().top - cil.odsazeni : cil.y;
+        if (Math.abs(y - okno.pageYOffset) > 1) {
+          try { okno.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { okno.scrollTo(0, y); }
+        }
+      }
+
+      function hlidej() {
+        if (!cil) return;
+        srovnej();
+        // reklamy a obrázky nad kartou se načítají postupně – chvíli polohu držíme
+        if (Date.now() > konec && document.readyState === 'complete') return ukonci();
+        casovacNavratu = setTimeout(hlidej, 100);
+      }
+
+      // po načtení stránky: vrací se návštěvník tlačítkem zpět/vpřed?
+      function priprav() {
+        try {
+          var n = okno.performance.getEntriesByType('navigation')[0];
+          if (!n || n.type !== 'back_forward') return;
+          cil = (history.state && history.state[KLIC]) || null;
+          if (!cil) return;
+          history.scrollRestoration = 'manual'; // ať se s námi prohlížeč nepřetahuje
+          // jakmile začne návštěvník sám posouvat, dál do toho nezasahujeme
+          VSTUPY.forEach(function (u) { okno.addEventListener(u, ukonci, { capture: true, passive: true }); });
+          setTimeout(ukonci, STROP);
+        } catch (e) { cil = null; }
+      }
+
+      // po každém vykreslení seznamu; vrací true, když se poloha obnovuje
+      function obnov() {
+        if (!cil) return false;
+        var d = el.seznam.querySelector('details.hs-kal-dlouhodobe');
+        if (d && cil.dlouhodobe) d.open = true;
+        konec = Date.now() + TRVANI;
+        clearTimeout(casovacNavratu);
+        hlidej();
+        return true;
+      }
+
+      el.seznam.addEventListener('click', function (e) {
+        var o = e.target.closest('a[href]');
+        kliknuta = o ? o.closest('article.hs-kal-karta') : null;
+        if (kliknuta) uloz();
+      });
+      // posouvání po kliknutí (např. detail otevřený v nové záložce) → platí nová poloha
+      okno.addEventListener('scroll', function () { kliknuta = null; }, { passive: true });
+      okno.addEventListener('pagehide', function () { if (!kliknuta) uloz(); });
+      return { priprav: priprav, obnov: obnov };
+    })();
+
     // ---------- Start ----------
+    navrat.priprav();
     stav = pocatecniStav(L, location.search, pred);
     promitniStav();
 
@@ -1421,15 +1518,20 @@
         return Promise.race([monetizaceHotova, new Promise(function (ok) { setTimeout(ok, 1500); })]).then(function () {
           var predMonetizaci = !monetizaceDorazila;
           vykresli();
+          navrat.obnov();
           if (predMonetizaci) {
-            return monetizaceHotova.then(function () { if (L.monetizaceZapnuta(mon)) vykresli(); });
+            return monetizaceHotova.then(function () {
+              if (!L.monetizaceZapnuta(mon)) return;
+              vykresli();
+              navrat.obnov();
+            });
           }
         });
       })
       .then(function () {
         // sdílený odkaz na konkrétní akci (#hs-kal-akce-…, i starší #akce-…)
         var h = decodeURIComponent(location.hash.slice(1) || '');
-        if (!h) return;
+        if (!h || navrat.obnov()) return;
         var cil = koren.querySelector('[id="' + h.replace(/"/g, '') + '"]') ||
           (h.indexOf('akce-') === 0 ? koren.querySelector('[id="hs-kal-' + h.replace(/"/g, '') + '"]') : null);
         if (cil) {
