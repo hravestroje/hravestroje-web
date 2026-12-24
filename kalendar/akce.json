@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-23T23:32:29.291Z",
+ "aktualizovano": "2026-12-24T08:49:12.923Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
  "pocet": 297,
  "akce": [
@@ -4229,20 +4229,20 @@
    "popis": "Zvláštní parní vlak z Löbau přes Žitavu, Liberec a Českou Lípu do Nového Boru a zpět přes Jedlovou a Varnsdorf."
   },
   {
-   "id": "8f5103bee82f",
-   "nazev": "Prazske tunely a mosty - vyhlidkova jizda Prahou",
+   "id": "eac4d7ed3a4d",
+   "nazev": "Pražské tunely a mosty – vyhlídková jízda Prahou",
    "zacatek": "2027-02-27T09:00",
    "konec": "2027-02-27T16:03",
-   "misto": "Praha-Vrsovice",
-   "adresa": "Ukrajinska 304, Praha",
+   "misto": "Praha-Vršovice",
+   "adresa": "Ukrajinská 304, Praha",
    "obec": "Praha",
    "kraj": "Hlavní město Praha",
    "typy": [
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prazske-tunely-a-mosty-vyhlidkova-jizda/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prazske-tunely-a-mosty-kralovstvi-zeleznic.jpg",
-   "popis": "Okruzni vyhlidkova jizda Prahou pres pet tunelu a pet mostu z nadrazi Praha-Vrsovice."
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prazske-tunely-a-mosty-effishunter-valenta-rail.jpg",
+   "popis": "Okružní vyhlídková jízda Prahou přes pět tunelů a pět mostů z nádraží Praha-Vršovice."
   },
   {
    "id": "5c1a11c47cb0",
