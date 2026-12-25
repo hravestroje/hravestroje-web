@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-24T12:29:28.341Z",
+ "aktualizovano": "2026-12-25T17:59:16.911Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 297,
+ "pocet": 306,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -670,6 +670,24 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zazijte-skanzen-v-noci-solvayovy-lomy-2026-plakat.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zazijte-skanzen-v-noci-solvayovy-lomy-2026-plakat-web.jpg",
    "popis": "Noční jízdy parní lokomotivy Bronhilda a noční prohlídky muzea a štoly."
+  },
+  {
+   "id": "e864e4fb28de",
+   "nazev": "Kola, křídla, kormidla, koleje – vývoj dopravních prostředků",
+   "zacatek": "2026-10-15",
+   "konec": "2027-03-28",
+   "misto": "Muzeum Komenského v Přerově – přerovský zámek",
+   "adresa": "Horní náměstí 1, 750 02 Přerov",
+   "obec": "Přerov",
+   "kraj": "Olomoucký kraj",
+   "typy": [
+    "vlaky",
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kola-kridla-kormidla-koleje-prerov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/kola-kridla-kormidla-koleje-prerov-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/kola-kridla-kormidla-koleje-prerov-plakat.jpg",
+   "popis": "Výstava Kola, křídla, kormidla, koleje na zámku v Přerově do 28. 3. 2027: modely lokomotiv a letadel, hra na nádraží, otevírací doba a vstupné."
   },
   {
    "id": "bd41abc4c584",
@@ -2370,22 +2388,6 @@
    "popis": "Vánočně vyzdobený vlak s retro vozy a jídelním vozem z Českých Budějovic přes Písek, Příbram a Beroun na Křivoklát, s Mikulášem, andělem a čertem."
   },
   {
-   "id": "6566f857f222",
-   "nazev": "Mochovský motoráček 2026",
-   "zacatek": "2026-12-05T08:33:00+01:00",
-   "konec": "2026-12-05T16:07:00+01:00",
-   "misto": "Železniční stanice Praha-Vysočany",
-   "adresa": "Praha",
-   "obec": "Praha",
-   "kraj": "Hlavní město Praha",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mochovsky-motoracek-praha-celakovice-mochov/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mochovsky-motoracek-nadrazi-vlackov.jpg",
-   "popis": "Jízda motorového vlaku Praha-Vysočany – Čelákovice – Mochov a zpět."
-  },
-  {
    "id": "59c229dbcc60",
    "nazev": "Mikulášská jízda na křivoklátský advent",
    "zacatek": "2026-12-05T08:48:00+01:00",
@@ -3567,7 +3569,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/weihnachtszauber-modelleisenbahnland-oderwitz/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/weihnachtszauber-modelleisenbahnland-oderwitz-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/weihnachtszauber-modelleisenbahnland-oderwitz-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/weihnachtszauber-modelleisenbahnland-oderwitz.jpg",
    "popis": "Od 25. do 30. prosince 2026 zve spolek Modelleisenbahnland Oderwitz na Weihnachtszauber im Modelleisenbahnland Oderwitz – vánoční otevření velkého vytápěného kolejiště H0 v saském Oderwitz nedaleko Žitavy. Otevřeno je denně od 13 do 17 hodin."
   },
@@ -3650,7 +3652,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vlak-svobodne-hermanice/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-2026.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-plakat-og.jpg",
    "plakat": "https://www.hravestroje.cz/user/documents/upload/vanocni-vlak-svobodne-hermanice-plakat-2026.jpg",
    "popis": "Pátý ročník Vánočního vlaku z Opavy východ do Svobodných Heřmanic s výstavou Vláčky stokrát jinak."
   },
@@ -3667,7 +3669,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-vlak-svobodne-hermanice/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-2026.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vlak-svobodne-hermanice-plakat-og.jpg",
    "plakat": "https://www.hravestroje.cz/user/documents/upload/vystava-vlacky-stokrat-jinak-svobodne-hermanice-plakat-2026.jpg",
    "popis": "Výstava železničních modelů H0 a TT, LEGO modelů a modelu motorového vozu řady 810 v měřítku 1:11, fotokoutek pro děti. Vstupné dobrovolné."
   },
@@ -3684,7 +3686,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-jizda-uzkokolejky-zbysov/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-jizda-uzkokolejky-zbysov-1200x630.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-jizda-uzkokolejky-zbysov-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/mikulasska-jizda-zbysov-2026-plakat.jpg",
    "popis": "Úzkorozchodné vlaky s historickými motorovými lokomotivami Zbýšov – Babice u Rosic – Zastávka u Brna mezi svátky."
   },
@@ -3739,7 +3741,7 @@
     "letadla"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-modelarska-vystava-horice/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/horice-modelove-kolejiste-1200x630.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zimni-modelarska-vystava-horice-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/zimni-modelarska-vystava-horice-plakat-1.jpg",
    "popis": "Tradiční Zimní modelářská výstava Klubu železničních modelářů Hořice a DDM Hořice: modelová kolejiště H0, TT, N a Z, LEGO vláčky, modely letadel, motorek a formulí, papírové modely a 3D tisk."
   },
@@ -3756,8 +3758,8 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizda-posazavsky-pacifik/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-posazavsky-pacifik-scena.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/vanocni-jizda-posazavim.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-posazavsky-pacifik-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizda-posazavsky-pacifik-plakat-og.jpg",
    "popis": "Vánoční jízda zvláštního rychlíku s lokomotivou 749.107 Bardotka z Prahy údolím Sázavy do Světlé nad Sázavou a zpět přes Kolín."
   },
   {
@@ -3811,7 +3813,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-hrusovany-hevlin/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-hrusovany-hevlin-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-hrusovany-hevlin-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizdy-hrusovany-hevlin.jpg",
    "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
   },
@@ -3828,7 +3830,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-jicin/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-vystava-zeleznicnich-modelu-jicin-2026-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-zeleznicnich-modelu-jicin-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-vystava-zeleznicnich-modelu-jicin-2026.jpg",
    "popis": "Vánoční výstava železničních modelů v klubovně Spolku železničních modelářů Jičín ve středu 30. 12. 2026 od 9 do 15 hodin."
   },
@@ -3845,7 +3847,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-obratanka-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-120-let-obratanky-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovska-parni-jizda-120-let-obratanky-plakat-2026.jpg",
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
   },
@@ -3862,7 +3864,7 @@
     "ostatni"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-na-viadukt-znojmo/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-na-viadukt-znojmo-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-na-viadukt-znojmo-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizdy-na-viadukt-znojmo-plakat-2026.jpg",
    "popis": "Pět vyhlídkových jízd retro motorovým vozem přes Znojemský viadukt."
   },
@@ -3927,7 +3929,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-jazdy-ciernohronska-zeleznica/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-jazdy-ciernohronska-zeleznica-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-jazdy-ciernohronska-zeleznica-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovske-jazdy-ciernohronska-zeleznica-hero.jpg",
    "popis": "Silvestrovské jízdy švýcarskými električkami na Čiernohronské železnici z Čierneho Balogu."
   },
@@ -3944,8 +3946,8 @@
     "letadla"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-poletani-ceska-trebova/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-poletani-ceska-trebova-og.jpg",
-   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovske-poletani-ceska-trebova-plakat-2026.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-poletani-ceska-trebova-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-poletani-ceska-trebova-plakat-og.jpg",
    "popis": "Silvestrovské polétání Letecko-modelářského klubu Česká Třebová na letišti Česká Třebová, 31. 12. 2026 od 10 hodin."
   },
   {
@@ -3961,7 +3963,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-obratanka-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovska-parni-jizda-120-let-obratanky-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovska-parni-jizda-120-let-obratanky-plakat-2026.jpg",
    "popis": "Silvestrovská jízda parním vlakem Úzkokolejky z Jindřichova Hradce do Kamenice nad Lipou a zpět k oslavě 120 let provozu trati do Obrataně. Novoroční přípitek, slavnostní výzdoba, bufetový vůz."
   },
@@ -4180,6 +4182,23 @@
    "pro_rodiny": true
   },
   {
+   "id": "5f456924fced",
+   "nazev": "Modulová kolejiště – výstava 2027 naposled",
+   "zacatek": "2027-01-21T15:00:00+01:00",
+   "konec": "2027-02-07T19:00:00+01:00",
+   "misto": "Laboratoř řízení kolejových vozidel MENDELU",
+   "adresa": "Zemědělská 1665/1, 613 00 Brno",
+   "obec": "Brno",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/modulova-kolejiste-mendelu-brno/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/modulova-kolejiste-mendelu-brno-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/modulova-kolejiste-mendelu-brno-plakat-2027.jpg",
+   "popis": "Výstava modulových kolejišť H0 a TT na Mendelově univerzitě v Brně 21. 1. – 7. 2. 2027: otevírací doba, vstupné, řízení vlaku pro děti a komentované prohlídky."
+  },
+  {
    "id": "92722f0a3564",
    "nazev": "Chemnitzer Modelltage (Chemnitzer Modell- und Spieletage 2027)",
    "zacatek": "2027-01-30T10:00:00+01:00",
@@ -4208,7 +4227,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/erlebnis-modellbahn-drazdany/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/erlebnis-modellbahn-dresden-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/erlebnis-modellbahn-drazdany-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/erlebnis-modellbahn-drazdany-plakat-2027.jpg",
    "popis": "Výstava modelové železnice v Messe Dresden, 5.–7. 2. 2027, denně 10–18 h. Dospělí 14 €, děti 4–15 let 6 €, rodiny 30 €, jen hotově."
   },
@@ -4261,6 +4280,22 @@
    "popis": "Okružní jízda zvláštního parního vlaku z Löbau přes Rumburk, Panský a Mikulášovice do Šluknova."
   },
   {
+   "id": "3b9feb6e8d9a",
+   "nazev": "MOTOCYKL PRAHA 2027",
+   "zacatek": "2027-03-04T13:00:00+01:00",
+   "konec": "2027-03-07T17:00:00+01:00",
+   "misto": "PVA EXPO PRAHA",
+   "adresa": "Beranových 667, 199 00 Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/motocykl-praha/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/motocykl-praha-og.jpg",
+   "popis": "MOTOCYKL PRAHA 4.–7. 3. 2027 v PVA EXPO v Letňanech: motorky, skútry, čtyřkolky a custom přestavby. Otevírací doba, vstupné, děti do 140 cm zdarma, parkování."
+  },
+  {
    "id": "7d1f278c9589",
    "nazev": "Motorákem Hydra z Prahy do Mariánských Lázní",
    "zacatek": "2027-03-06T08:00:00+01:00",
@@ -4307,7 +4342,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4390,7 +4426,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4438,7 +4475,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4535,7 +4573,7 @@
     "ostatni"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-pratel-znacky-jawa-ledce/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-pratel-znacky-jawa-ledce-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-pratel-znacky-jawa-ledce-plakat-2027.jpg",
    "popis": "Sraz přátel značky Jawa v Ledcích u Hradce Králové, v rodišti zakladatele značky Jawa Františka Janečka. Termín 12. 6. 2027 uvádí pořadatel na úvodní stránce knnledce.cz, další podrobnosti zatím nezveřejnil."
   },
   {
@@ -4551,7 +4589,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4583,7 +4622,7 @@
     "vlaky"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rychlost-jednou-stopou-usti-nad-orlici/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rychlost-jednou-stopou-usti-nad-orlici-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rychlost-jednou-stopou-usti-nad-orlici-plakat-og.jpg",
    "plakat": "https://www.hravestroje.cz/user/articles/images/rychlost-jednou-stopou-usti-nad-orlici.jpg",
    "popis": "Vzpomínka na závody silničních motocyklů O štít města Ústí nad Orlicí, depo historických motocyklů, vyjížďka po městském okruhu, program pro děti."
   },
@@ -4600,7 +4639,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteransky-okruh-bakov-nad-jizerou/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteransky-okruh-bakov-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteransky-okruh-bakov-nad-jizerou-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/veteransky-okruh-2027-plakat-hero.jpg",
    "popis": "Setkání a soutěž historických vozidel v Bakově nad Jizerou, vstup pro diváky zdarma, od 13:30 dětský den s úkoly."
   },
@@ -4657,6 +4696,23 @@
    }
   },
   {
+   "id": "de5ad81bd02f",
+   "nazev": "TruckWeek 2027",
+   "zacatek": "2027-07-02",
+   "konec": "2027-07-04",
+   "misto": "Letiště Panenský Týnec (LKPC)",
+   "adresa": "Panenský Týnec",
+   "obec": "Panenský Týnec",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "auta",
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truckweek-panensky-tynec/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truckweek-panensky-tynec-og.jpg",
+   "popis": "TruckWeek 2.–4. 7. 2027 na letišti Panenský Týnec: sraz kamionů pro veřejnost, vstupné, děti do 15 let zdarma, stánek pro děti, přespání a parkování."
+  },
+  {
    "id": "500234165bd3",
    "nazev": "Pohádková sobota na Zubačce",
    "zacatek": "2027-07-24",
@@ -4672,6 +4728,23 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-237.jpg",
    "popis": "Tematická sobota pro rodiny s dětmi na ozubnicové dráze Tanvald – Kořenov – Harrachov s jízdami s ozubnicovou lokomotivou.",
    "pro_rodiny": true
+  },
+  {
+   "id": "9b71e3715379",
+   "nazev": "21. HISTORIK MOBIL",
+   "zacatek": "2027-08-06",
+   "konec": "2027-08-08",
+   "misto": "Zittauer Schmalspurbahn – Bahnhof Bertsdorf",
+   "adresa": "02785 Olbersdorf",
+   "obec": "Olbersdorf",
+   "kraj": null,
+   "typy": [
+    "vlaky",
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/historik-mobil-zitavske-hory/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/historik-mobil-zitavske-hory-og.jpg",
+   "popis": "HISTORIK MOBIL 6.–8. 8. 2027 na Žitavské úzkokolejce: historické parní vlaky, veteráni a hasičská auta v Jonsdorfu, vstupné, děti do 14 let zdarma a parkování."
   },
   {
    "id": "d30a2cc138bb",
@@ -4702,8 +4775,25 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "69e9ee5d12e1",
+   "nazev": "Železnohorský traktor 2027 – 13. ročník traktoriády",
+   "zacatek": "2027-08-14",
+   "konec": "2027-08-14",
+   "misto": "Areál za kulturním domem, Žďárec u Seče",
+   "adresa": "Žďárec u Seče 23, Seč",
+   "obec": "Seč",
+   "kraj": null,
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zeleznohorsky-traktor/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/zeleznohorsky-traktor-scena.jpg",
+   "popis": "Traktoriáda se spanilou jízdou a závody traktorů ve Žďárci u Seče."
   },
   {
    "id": "a3acd7e18d12",
@@ -4803,6 +4893,22 @@
    "popis": "53. ročník mezinárodního agrosalonu Země živitelka s podtitulem Voda pro život, s Dětským zemědělským světem."
   },
   {
+   "id": "9b4c25987f27",
+   "nazev": "Czech Truck & NASCAR Prix 2027 a Truck Fest 2027",
+   "zacatek": "2027-08-27",
+   "konec": "2027-08-29",
+   "misto": "Autodrom Most",
+   "adresa": "Tvrzova 5, 432 05 Most",
+   "obec": "Most",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/czech-truck-nascar-prix-truck-fest-most/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/czech-truck-nascar-prix-truck-fest-most-og.jpg",
+   "popis": "Czech Truck & NASCAR Prix a Truck Fest 27.–29. 8. 2027 na Autodromu Most: závody tahačů, přehlídka kamionů, vstupné pro děti a dospělé, předprodej a parkování."
+  },
+  {
    "id": "2f7d6235c733",
    "nazev": "34. Heizhausfest – Das Eisenbahnfest",
    "zacatek": "2027-08-27T09:00:00+02:00",
@@ -4847,7 +4953,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4864,7 +4971,7 @@
     "letadla"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-autobusu-karosa-hradcany/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-autobusu-karosa-hradcany-og.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-autobusu-karosa-hradcany-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/sraz-autobusu-karosa-hradcany-hero.jpg",
    "popis": "Sraz historických autobusů Karosa řady 700 na letišti Hradčany v Ralsku."
   },
@@ -4881,9 +4988,42 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veteran-tour-pivovar-rohozec/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteran-tour-pivovar-rohozec-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veteran-tour-pivovar-rohozec-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/veteran-tour-pivovar-rohozec.jpg",
    "popis": "VI. ročník pohodové orientační jízdy historických vozidel po Turnovsku a Českém ráji, start a cíl v Pivovaru Rohozec."
+  },
+  {
+   "id": "95ee3af6de60",
+   "nazev": "Mochovský motoráček 2027",
+   "zacatek": "2027-09-04T08:36:00+02:00",
+   "konec": "2027-09-04T16:10:00+02:00",
+   "misto": "Železniční stanice Praha-Vysočany",
+   "adresa": "Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mochovsky-motoracek-praha-celakovice-mochov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/mochovsky-motoracek-nadrazi-vlackov.jpg",
+   "popis": "Jízda motorového vlaku Praha-Vysočany – Čelákovice – Mochov a zpět."
+  },
+  {
+   "id": "2ee517bce8c3",
+   "nazev": "Den s letadly 2027",
+   "zacatek": "2027-09-04T10:00:00+02:00",
+   "konec": "2027-09-04T16:00:00+02:00",
+   "misto": "Letiště Hradec Králové",
+   "adresa": "Piletická 151, 500 03 Hradec Králové",
+   "obec": "Hradec Králové",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "auta",
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-s-letadly-hradec-kralove/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-s-letadly-hradec-kralove-og.jpg",
+   "popis": "Den s letadly 4. 9. 2027 na letišti Hradec Králové: letadla zblízka, letištní hasiči, prohlídka věže, program pro děti, vyhlídkové lety. Vstup i parkování zdarma."
   },
   {
    "id": "29e862cacbfb",
@@ -4914,7 +5054,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retromestecko-pardubice/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retromestecko-pardubice-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/retromestecko-pardubice-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/retromestecko-pardubice-2027-plakat-poradatele.jpg",
    "popis": "14. ročník setkání historické, veteránské, vojenské a hasičské techniky s ukázkami v hasičské aréně a na tankodromu."
   },
@@ -4931,7 +5071,8 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truck-trial-terminy/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-scena.jpg",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
@@ -4970,6 +5111,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veterantechna-brno/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterantechna-brno-2027-ilu.jpg",
    "popis": "Burza dílů a výstava historických vozidel na brněnském výstavišti."
+  },
+  {
+   "id": "65e9958a70b2",
+   "nazev": "PRAGUE CAR FESTIVAL 2027",
+   "zacatek": "2027-10-30T10:00:00+02:00",
+   "konec": "2027-10-31T17:00:00+01:00",
+   "misto": "PVA EXPO PRAHA",
+   "adresa": "Beranových 667, 199 00 Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/prague-car-festival/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/prague-car-festival-og.jpg",
+   "popis": "PRAGUE CAR FESTIVAL 30.–31. 10. 2027 v PVA EXPO v Letňanech: závodní auta, veteráni a tuning pod střechou. Otevírací doba, vstupné, děti do 120 cm zdarma."
   }
  ]
 }
