@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-25T17:59:16.911Z",
+ "aktualizovano": "2026-12-26T07:25:32.853Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 306,
+ "pocet": 309,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -1241,26 +1241,6 @@
    "popis": "Provoz modelového kolejiště H0 ve čtyřech historických obdobích, možnost řízení stanice, prodej modelů."
   },
   {
-   "id": "91a4ce3a502e",
-   "nazev": "Výstava železničních modelů v provozu – Pečky",
-   "zacatek": "2026-11-07T09:00+01:00",
-   "konec": "2026-11-08T15:00+01:00",
-   "misto": "Klubovna Spolku železničních modelářů Pečky",
-   "adresa": "Žerotínova 281, 289 11 Pečky",
-   "obec": "Pečky",
-   "kraj": "Středočeský kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-pecky-2026/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-368.jpg",
-   "popis": "Výstava modelových kolejišť v provozu ve velikostech 0, H0, TT, N a Z, hrací zóna s dřevěnými vláčky, prodejna a občerstvení.",
-   "geo": {
-    "lat": 50.08893,
-    "lng": 15.0242
-   }
-  },
-  {
    "id": "84c801ec78bb",
    "nazev": "Plzeňská lokálka – výstava železničních modelů",
    "zacatek": "2026-11-07T10:00:00+01:00",
@@ -2453,26 +2433,6 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/mikulassky-vlak-praha-vrane-nad-vltavou/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v2-1073.jpg",
    "popis": "Zážitková jízda historickým vlakem s lokomotivou Bardotka z Prahy hlavního nádraží přes Jarov do Vraného nad Vltavou a zpět, ve vlaku Mikuláš, čert a anděl."
-  },
-  {
-   "id": "b8f8c1c61123",
-   "nazev": "Výstava železničních modelů v provozu – Pečky",
-   "zacatek": "2026-12-05T09:00+01:00",
-   "konec": "2026-12-06T15:00+01:00",
-   "misto": "Klubovna Spolku železničních modelářů Pečky",
-   "adresa": "Žerotínova 281, 289 11 Pečky",
-   "obec": "Pečky",
-   "kraj": "Středočeský kraj",
-   "typy": [
-    "vlaky"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-zeleznicnich-modelu-pecky-2026/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v3-368.jpg",
-   "popis": "Výstava modelových kolejišť v provozu ve velikostech 0, H0, TT, N a Z, hrací zóna s dřevěnými vláčky, prodejna a občerstvení.",
-   "geo": {
-    "lat": 50.08893,
-    "lng": 15.0242
-   }
   },
   {
    "id": "29c27cc39a13",
@@ -3777,7 +3737,7 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/masinky-a-vlacky-jezdi-pro-vas-vysoke-myto/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/kujebina-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/articles/images/kujebina-plakat-28-12-2026.jpg",
-   "popis": "Vánoční jízdy pod párou železničních modelářů Kujebina ve Vysokém Mýtě, 28. 12. 2026 od 13 do 16 hodin. Vstupné dospělí 50 Kč, děti do 15 let zdarma."
+   "popis": "Vánoční jízdy pod párou železničních modelářů Kujebina ve Vysokém Mýtě, 28. 12. 2026 od 13 do 16 hodin. Vstupné: dospělí 50 Kč, děti do 15 let zdarma."
   },
   {
    "id": "cba0decb09bd",
@@ -3815,7 +3775,7 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vanocni-jizdy-hrusovany-hevlin/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vanocni-jizdy-hrusovany-hevlin-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/vanocni-jizdy-hrusovany-hevlin.jpg",
-   "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací po půlnoci."
+   "popis": "V úterý 29. prosince 2026 pořádá Spolek pro veřejnou dopravu na jihozápadní Moravě Vánoční jízdy motoráčkem po jinak nevyužívané trati z Hrušovan nad Jevišovkou přes Hrabětice do Hevlína. První vlak jede ve 13:30, poslední se vrací o půlnoci."
   },
   {
    "id": "4312abf92c25",
@@ -4128,6 +4088,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vyslap-zdenicka-zdounky-2027-ilustrace.jpg",
    "popis": "Tradiční jízda zvláštního vlaku Kroměřížské dráhy do Zdounek s výšlapem na rozhlednu Zdenička.",
    "zruseno": true
+  },
+  {
+   "id": "4938b08b6a1a",
+   "nazev": "Tříkrálové setkání traktorů Světnov",
+   "zacatek": "2027-01-09T09:00:00+01:00",
+   "konec": "2027-01-09T09:00:00+01:00",
+   "misto": "Parkoviště u obecního úřadu ve Světnově",
+   "adresa": "Světnov 62, 591 02 Světnov",
+   "obec": "Světnov",
+   "kraj": "Kraj Vysočina",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/trikralove-setkani-traktoru-svetnov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/trikralove-setkani-traktoru-svetnov-og.jpg",
+   "popis": "Tříkrálové setkání traktorů ve Světnově v sobotu 9. 1. 2027: registrace strojů 9:00–11:00, spanilá jízda po obci v 11:15, občerstvení v KD."
   },
   {
    "id": "0ab6d87f28d3",
@@ -4463,6 +4439,22 @@
    "popis": "Letecká show na letišti Plasy: akrobacie, historická i moderní letadla."
   },
   {
+   "id": "7f0dbdd3588d",
+   "nazev": "Ameriky mezi sklepy 2027",
+   "zacatek": "2027-05-21T13:00:00+02:00",
+   "konec": "2027-05-23T03:00:00+02:00",
+   "misto": "Amfiteátr Pod Búdama",
+   "adresa": "Pod Búdama, 696 11 Mutěnice",
+   "obec": "Mutěnice",
+   "kraj": "Jihomoravský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-mezi-sklepy-mutenice/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ameriky-mezi-sklepy-mutenice-og.jpg",
+   "popis": "Ameriky mezi sklepy v Mutěnicích 21.–22. května 2027: americká auta a motorky, spanilá jízda a výstava veteránů. Děti do 12 let mají vstup zdarma."
+  },
+  {
    "id": "99b19b34ccdb",
    "nazev": "Truck Trial 2027 – Mohelnice",
    "zacatek": "2027-05-22",
@@ -4529,6 +4521,22 @@
    "popis": "Festival úzkokolejky Weißeritztalbahn ve Freitalu, 29.–30. 5. 2027, 10–19 h. Tři historické soupravy, děti v doprovodu platícího dospělého zdarma, denní jízdenka SDG 34,40 €."
   },
   {
+   "id": "7036050b98f9",
+   "nazev": "Ameriky na Kačině 5",
+   "zacatek": "2027-05-30T09:00:00+02:00",
+   "konec": "2027-05-30T16:00:00+02:00",
+   "misto": "Zámek Kačina",
+   "adresa": "Svatý Mikuláš 51, 284 01 Kutná Hora",
+   "obec": "Kutná Hora",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-na-kacine/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ameriky-na-kacine-scena-canva.jpg",
+   "popis": "Ameriky na Kačině 5 v neděli 30. 5. 2027 od 9 do 16 hodin na zámku Kačina u Kutné Hory. Vstupné 200 Kč, děti do 15 let zdarma."
+  },
+  {
    "id": "38e8a3098438",
    "nazev": "V. Czech Classic – Na setinu přesně",
    "zacatek": "2027-06-04T16:00:00+02:00",
@@ -4561,22 +4569,6 @@
    "popis": "35. ročník letecké akce Aviatická pouť na letišti Hradec Králové."
   },
   {
-   "id": "f65fb43434e8",
-   "nazev": "Sraz přátel značky Jawa v Ledcích 2027",
-   "zacatek": "2027-06-12",
-   "konec": "2027-06-12",
-   "misto": "Ledce u Hradce Králové",
-   "adresa": "Ledce",
-   "obec": "Ledce",
-   "kraj": "Královéhradecký kraj",
-   "typy": [
-    "ostatni"
-   ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-pratel-znacky-jawa-ledce/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-pratel-znacky-jawa-ledce-plakat-2027.jpg",
-   "popis": "Sraz přátel značky Jawa v Ledcích u Hradce Králové, v rodišti zakladatele značky Jawa Františka Janečka. Termín 12. 6. 2027 uvádí pořadatel na úvodní stránce knnledce.cz, další podrobnosti zatím nezveřejnil."
-  },
-  {
    "id": "d71b7f823b5f",
    "nazev": "Truck Trial 2027 – Vřesová u Sokolova",
    "zacatek": "2027-06-12",
@@ -4592,6 +4584,23 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "18e181e1f64f",
+   "nazev": "12. sraz přátel značky Jawa",
+   "zacatek": "2027-06-12T08:00:00+02:00",
+   "konec": "2027-06-12T22:00:00+02:00",
+   "misto": "Areál ledeckého koupaliště",
+   "adresa": "Ledce, 517 71 Ledce",
+   "obec": "Ledce",
+   "kraj": "Královéhradecký kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-pratel-znacky-jawa-ledce/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-pratel-znacky-jawa-ledce-plakat-2027.jpg",
+   "plakat": "https://www.hravestroje.cz/user/articles/images/sraz-pratel-znacky-jawa-ledce-plakat-2027.jpg",
+   "popis": "12. sraz přátel značky Jawa v Ledcích: výstava historických motocyklů a automobilů, doprovodný program pro celou rodinu a posezení s živou hudbou."
   },
   {
    "id": "122042888072",
@@ -4711,6 +4720,38 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truckweek-panensky-tynec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truckweek-panensky-tynec-og.jpg",
    "popis": "TruckWeek 2.–4. 7. 2027 na letišti Panenský Týnec: sraz kamionů pro veřejnost, vstupné, děti do 15 let zdarma, stánek pro děti, přespání a parkování."
+  },
+  {
+   "id": "5dbb350f75bf",
+   "nazev": "AMERIKY V PIVOVARU No.7",
+   "zacatek": "2027-07-03T08:00:00+02:00",
+   "konec": "2027-07-03T19:00:00+02:00",
+   "misto": "Pivovar Nymburk",
+   "adresa": "Pražská 581/22, 288 02 Nymburk",
+   "obec": "Nymburk",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-v-pivovaru-nymburk/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/ameriky-v-pivovaru-nymburk-og.jpg",
+   "popis": "Ameriky v pivovaru No.7 v Nymburce v sobotu 3. července 2027 od 8 do 19 hodin: americká auta a motorky, hudba, skákací hrad a prohlídky pivovaru."
+  },
+  {
+   "id": "d5a013546365",
+   "nazev": "10. Hollywood US cars",
+   "zacatek": "2027-07-15",
+   "konec": "2027-07-18T12:00:00+02:00",
+   "misto": "Hollywood Holýšov",
+   "adresa": "345 62 Holýšov",
+   "obec": "Holýšov",
+   "kraj": "Plzeňský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/hollywood-us-cars-holysov/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hollywood-us-cars-holysov-og.jpg",
+   "popis": "10. Hollywood US cars v Holýšově 15.–18. července 2027: americká auta, rodinný program, kempování, parkování a ceny vstupenek. Děti do 15 let zdarma."
   },
   {
    "id": "500234165bd3",
