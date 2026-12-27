@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-26T07:25:32.853Z",
+ "aktualizovano": "2026-12-27T17:33:15.750Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 309,
+ "pocet": 315,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -3911,6 +3911,23 @@
    "popis": "Silvestrovské polétání Letecko-modelářského klubu Česká Třebová na letišti Česká Třebová, 31. 12. 2026 od 10 hodin."
   },
   {
+   "id": "a61e4ebaed4e",
+   "nazev": "Silvestrovské vyjížďky s traktory",
+   "zacatek": "2026-12-31T10:00:00+01:00",
+   "konec": "2026-12-31",
+   "misto": "Areál firmy Vobosystém",
+   "adresa": "Chmeliště 20, 285 04 Uhlířské Janovice",
+   "obec": "Uhlířské Janovice",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-vyjizdky-s-traktory-chmeliste/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/silvestrovske-vyjizdky-chmeliste-2-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/silvestrovske-vyjizdky-s-traktory-chmeliste-plakat.jpg",
+   "popis": "8. ročník Silvestrovských vyjížděk s traktory ve Chmelišti u Uhlířských Janovic: začátek v 10:00, spanilá jízda ve 12:35, trasa a informace pro rodiny."
+  },
+  {
    "id": "2b9b8ca5579e",
    "nazev": "Silvestrovská parní jízda a 120 let Obrataňky",
    "zacatek": "2026-12-31T10:05:00+01:00",
@@ -4208,6 +4225,22 @@
    "popis": "Výstava modelové železnice v Messe Dresden, 5.–7. 2. 2027, denně 10–18 h. Dospělí 14 €, děti 4–15 let 6 €, rodiny 30 €, jen hotově."
   },
   {
+   "id": "621b51d31501",
+   "nazev": "Milevské maškary 2027",
+   "zacatek": "2027-02-05T18:00:00+01:00",
+   "konec": "2027-02-06",
+   "misto": "Náměstí E. Beneše, Milevsko",
+   "adresa": "náměstí E. Beneše, Milevsko",
+   "obec": "Milevsko",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/masopustni-expres-milevske-maskary/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/masopustni-expres-milevske-maskary-og.jpg",
+   "popis": "165. ročník Milevských maškar 5. a 6. 2. 2027: průvod masek v sobotu ve 14:00 a připravovaný historický Masopustní expres."
+  },
+  {
    "id": "0cf8a58587cd",
    "nazev": "Zimní parní vlak OSEF do Nového Boru",
    "zacatek": "2027-02-27",
@@ -4321,6 +4354,22 @@
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truck-trial-terminy-plakat-og.jpg",
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
+  },
+  {
+   "id": "ca97a4833540",
+   "nazev": "Jarní Retro Garáž 2027",
+   "zacatek": "2027-04-03T08:00:00+02:00",
+   "konec": "2027-04-03T16:00:00+02:00",
+   "misto": "Výstaviště Lysá nad Labem",
+   "adresa": "Masarykova 1727, 289 22 Lysá nad Labem",
+   "obec": "Lysá nad Labem",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retro-garaz-lysa-nad-labem/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798392769",
+   "popis": "Jarní Retro Garáž v sobotu 3. dubna 2027 na výstavišti v Lysé nad Labem: veteráni, burza dílů, aukce a tombola. Vstupné 200 Kč, děti do 150 cm zdarma."
   },
   {
    "id": "deed3826f2bf",
@@ -4505,6 +4554,22 @@
    "pro_rodiny": true
   },
   {
+   "id": "2d06b933047a",
+   "nazev": "Římovská traktoriáda 2027",
+   "zacatek": "2027-05-29",
+   "konec": "2027-05-29",
+   "misto": "Římov",
+   "adresa": "Římov",
+   "obec": "Římov",
+   "kraj": "Kraj Vysočina",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/rimovska-traktoriada/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/rimovska-traktoriada-scena.jpg",
+   "popis": "Traktoriáda v Římově u Třebíče podle kalendáře akcí obce."
+  },
+  {
    "id": "7915e2e865ee",
    "nazev": "Schmalspurbahn-Festival entlang der Weißeritztalbahn",
    "zacatek": "2027-05-29T10:00:00+02:00",
@@ -4636,6 +4701,22 @@
    "popis": "Vzpomínka na závody silničních motocyklů O štít města Ústí nad Orlicí, depo historických motocyklů, vyjížďka po městském okruhu, program pro děti."
   },
   {
+   "id": "0724e75dcc8c",
+   "nazev": "Ameriky na Safari 2027",
+   "zacatek": "2027-06-18",
+   "konec": "2027-06-19",
+   "misto": "Safari Resort",
+   "adresa": "Hluboká u Borovan 26, Hluboká u Borovan",
+   "obec": "Hluboká u Borovan",
+   "kraj": "Jihočeský kraj",
+   "typy": [
+    "auta"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-na-safari-borovany/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798392720",
+   "popis": "Ameriky na Safari 18.–19. června 2027 v Safari Resortu Hluboká u Borovan: výstava amerických aut, spanilá jízda, ukázky záchranářů a program pro děti."
+  },
+  {
    "id": "5c9f08d0f67c",
    "nazev": "Veteránský okruh 2027",
    "zacatek": "2027-06-19T08:00:00+02:00",
@@ -4720,6 +4801,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/truckweek-panensky-tynec/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/truckweek-panensky-tynec-og.jpg",
    "popis": "TruckWeek 2.–4. 7. 2027 na letišti Panenský Týnec: sraz kamionů pro veřejnost, vstupné, děti do 15 let zdarma, stánek pro děti, přespání a parkování."
+  },
+  {
+   "id": "5375d70bdcf9",
+   "nazev": "Výstava traktorů a zemědělské techniky Chotouň 2027 – 25. ročník",
+   "zacatek": "2027-07-03",
+   "konec": "2027-07-03",
+   "misto": "Muzeum traktorů a zemědělské techniky Chotouň",
+   "adresa": "Chotouň",
+   "obec": "Chotouň",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vystava-traktoru-chotoun/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/vystava-traktoru-chotoun-2026.jpg",
+   "popis": "25. ročník výstavy historických traktorů a zemědělských strojů v Chotouni u Českého Brodu."
   },
   {
    "id": "5dbb350f75bf",
