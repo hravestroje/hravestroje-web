@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-27T17:33:15.750Z",
+ "aktualizovano": "2026-12-28T08:22:09.344Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 315,
+ "pocet": 316,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -4074,6 +4074,23 @@
    "popis": "Novoroční provoz úzkorozchodné železnice, vstupné dobrovolné."
   },
   {
+   "id": "5b83e14bcf88",
+   "nazev": "Novoroční ohňostroj 2027",
+   "zacatek": "2027-01-01T18:00:00+01:00",
+   "konec": "2027-01-01",
+   "misto": "Národní zemědělské muzeum Čáslav",
+   "adresa": "Jeníkovská 1762, 286 12 Čáslav",
+   "obec": "Čáslav",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "traktory"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-ohnostroj-caslav/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/novorocni-ohnostroj-caslav-plakat-2027.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/novorocni-ohnostroj-caslav-plakat-2027.jpg",
+   "popis": "Tichý novoroční ohňostroj v Čáslavi 1. 1. 2027 v 18:00, poprvé v areálu zemědělského muzea. K tomu expozice strojů a jízdy na osvětlených vozech."
+  },
+  {
    "id": "0a68156b7cc0",
    "nazev": "Dreikönigsdampfzug – Tříkrálový parní vlak Murtalbahn",
    "zacatek": "2027-01-06T10:30:00+01:00",
@@ -4368,7 +4385,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retro-garaz-lysa-nad-labem/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798392769",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798446103",
    "popis": "Jarní Retro Garáž v sobotu 3. dubna 2027 na výstavišti v Lysé nad Labem: veteráni, burza dílů, aukce a tombola. Vstupné 200 Kč, děti do 150 cm zdarma."
   },
   {
@@ -4713,7 +4730,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-na-safari-borovany/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798392720",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798446056",
    "popis": "Ameriky na Safari 18.–19. června 2027 v Safari Resortu Hluboká u Borovan: výstava amerických aut, spanilá jízda, ukázky záchranářů a program pro děti."
   },
   {
