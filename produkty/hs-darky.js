@@ -462,3 +462,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Vyhledávání: náhledové obrázky článků (vyhledavani/hs-hledani.js). Načítá se odtud,
+ * protože HTML kódy šablony v Shoptetu jsou na stropu 8192 znaků. */
+(function () {
+  'use strict';
+  if (typeof location === 'undefined' || !location.pathname || location.pathname.indexOf('/vyhledavani') !== 0) return;
+  var s = document.createElement('script');
+  s.src = 'https://hravestroje.github.io/hravestroje-web/vyhledavani/hs-hledani.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
