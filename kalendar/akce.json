@@ -1,7 +1,7 @@
 {
- "aktualizovano": "2026-12-31T12:34:21.060Z",
+ "aktualizovano": "2026-12-31T13:08:18.116Z",
  "zdroj": "https://www.hravestroje.cz/sitemap.xml",
- "pocet": 319,
+ "pocet": 324,
  "akce": [
   {
    "id": "fde8a041b891",
@@ -4193,6 +4193,23 @@
    "popis": "Výstava modulových kolejišť H0 a TT na Mendelově univerzitě v Brně 21. 1. – 7. 2. 2027: otevírací doba, vstupné, řízení vlaku pro děti a komentované prohlídky."
   },
   {
+   "id": "dea33eb8b2db",
+   "nazev": "Jizerskohorský Express",
+   "zacatek": "2027-01-23T06:50:00+01:00",
+   "konec": "2027-01-23T17:57:00+01:00",
+   "misto": "Ústí nad Labem hlavní nádraží",
+   "adresa": "Ústí nad Labem",
+   "obec": "Ústí nad Labem",
+   "kraj": "Ústecký kraj",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/jizerskohorsky-express-usti-liberec/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/jizerskohorsky-express-og.jpg",
+   "plakat": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/documents/upload/jizerskohorsky-express-plakat-2027.jpg",
+   "popis": "Zimní vlak z Ústí nad Labem, Děčína, České Lípy a Mimoně do Liberce a zpět, s přestupem k lanovce na Ještěd a do Bedřichova."
+  },
+  {
    "id": "92722f0a3564",
    "nazev": "Chemnitzer Modelltage (Chemnitzer Modell- und Spieletage 2027)",
    "zacatek": "2027-01-30T10:00:00+01:00",
@@ -4369,7 +4386,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/retro-garaz-lysa-nad-labem/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798720435",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798722469",
    "popis": "Jarní Retro Garáž v sobotu 3. dubna 2027 na výstavišti v Lysé nad Labem: veteráni, burza dílů, aukce a tombola. Vstupné 200 Kč, děti do 150 cm zdarma."
   },
   {
@@ -4387,6 +4404,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/veterantechna-brno/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/veterantechna-brno-2027-ilu.jpg",
    "popis": "Burza dílů a výstava historických vozidel na brněnském výstavišti."
+  },
+  {
+   "id": "217712b78b1c",
+   "nazev": "Posázavský pacifik – parní vlak z Prahy-Braníku",
+   "zacatek": "2027-04-10T09:50:00+02:00",
+   "konec": "2027-04-10T16:50:00+02:00",
+   "misto": "Nádraží Praha-Braník",
+   "adresa": "Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "vlaky"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-parni-vlak-branik/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/posazavsky-pacifik-parni-vlak-branik-og.jpg",
+   "popis": "Tři jízdy tam a zpět parního vlaku z Prahy-Braníku do Bojanovic a Jílového u Prahy."
   },
   {
    "id": "2ef43fe1d456",
@@ -4457,20 +4490,24 @@
    "popis": "Závod upravených nákladních vozů v terénu, série Truck Trial 2027."
   },
   {
-   "id": "827827cef6c8",
-   "nazev": "Posázavský pacifik – parní vlak z Prahy-Braníku",
-   "zacatek": "2027-04-24T09:50:00+02:00",
-   "konec": "2027-04-24T16:50:00+02:00",
-   "misto": "Nádraží Praha-Braník",
-   "adresa": "Praha",
+   "id": "05da81bac1e5",
+   "nazev": "Automobilové klenoty 2027",
+   "zacatek": "2027-04-24T10:00:00+02:00",
+   "konec": "2027-04-24T18:00:00+02:00",
+   "misto": "Galerie Golf Hostivař",
+   "adresa": "U Golfu 565, 109 00 Praha",
    "obec": "Praha",
    "kraj": "Hlavní město Praha",
    "typy": [
-    "vlaky"
+    "auta"
    ],
-   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-parni-vlak-branik/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/posazavsky-pacifik-parni-vlak-branik-og.jpg",
-   "popis": "Tři jízdy tam a zpět parního vlaku z Prahy-Braníku do Bojanovic a Jílového u Prahy."
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/automobilove-klenoty-praha-hostivar/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/automobilove-klenoty-praha-hostivar.jpg",
+   "popis": "Přehlídka historických aut a soutěž elegance v Praze-Hostivaři s dopravním hřištěm a šlapacími autíčky pro děti.",
+   "geo": {
+    "lat": 50.0478,
+    "lng": 14.5516
+   }
   },
   {
    "id": "f95a181ee338",
@@ -4487,6 +4524,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/den-ve-vzduchu-plasy/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/den-ve-vzduchu-plasy-2027-scena-canva.jpg",
    "popis": "Letecká show na letišti Plasy: akrobacie, historická i moderní letadla."
+  },
+  {
+   "id": "bb38d16fafd1",
+   "nazev": "Zahájení 59. sezóny Leteckého muzea Kbely",
+   "zacatek": "2027-05-01",
+   "konec": "2027-05-01",
+   "misto": "Letecké muzeum Kbely",
+   "adresa": "Mladoboleslavská, Praha",
+   "obec": "Praha",
+   "kraj": "Hlavní město Praha",
+   "typy": [
+    "letadla"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/letecke-muzeum-kbely-zahajeni-sezony/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/letecke-muzeum-kbely-scena-canva.jpg",
+   "popis": "První den sezóny 2027 v Leteckém muzeu Kbely v Praze 9."
   },
   {
    "id": "7f0dbdd3588d",
@@ -4552,6 +4605,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/sraz-us-cars-bystricka/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/sraz-us-cars-bystricka-2027-og.jpg",
    "popis": "Sraz US Cars Bystřička od pátku 28. do neděle 30. května 2027 v kempu Ranč Bystřička na Vsetínsku: jubilejní 10. sraz amerických aut, začátek v pátek v 15:00."
+  },
+  {
+   "id": "3b382c177cf2",
+   "nazev": "Branný den a zahájení 32. sezóny Vojenského technického muzea Lešany",
+   "zacatek": "2027-05-29",
+   "konec": "2027-05-29",
+   "misto": "Vojenské technické muzeum Lešany",
+   "adresa": "Krhanice",
+   "obec": "Krhanice",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vojenske-technicke-muzeum-lesany-tankovy-den/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v2-1508.jpg",
+   "popis": "Zahájení sezóny ve Vojenském technickém muzeu Lešany s Branným dnem."
   },
   {
    "id": "c491ae43ae33",
@@ -4782,7 +4851,7 @@
     "auta"
    ],
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/ameriky-na-safari-borovany/",
-   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798720388",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/hp.jpg?t=1798722417",
    "popis": "Ameriky na Safari 18.–19. června 2027 v Safari Resortu Hluboká u Borovan: výstava amerických aut, spanilá jízda, ukázky záchranářů a program pro děti."
   },
   {
@@ -5130,6 +5199,22 @@
    "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/heizhausfest-chemnitz/",
    "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/heizhausfest-chemnitz-og.jpg",
    "popis": "Železniční festival s více než 50 lokomotivami a jízdami zvláštních vlaků s parní lokomotivou."
+  },
+  {
+   "id": "36d809d8260e",
+   "nazev": "23. Tankový den v Lešanech",
+   "zacatek": "2027-08-28",
+   "konec": "2027-08-28",
+   "misto": "Vojenské technické muzeum Lešany",
+   "adresa": "Krhanice",
+   "obec": "Krhanice",
+   "kraj": "Středočeský kraj",
+   "typy": [
+    "ostatni"
+   ],
+   "url": "https://www.hravestroje.cz/kalendar-dopravnich-akci/vojenske-technicke-muzeum-lesany-tankovy-den/",
+   "obrazek": "https://cdn.myshoptet.com/usr/www.hravestroje.cz/user/front_images/ogImage/og-v2-1508.jpg",
+   "popis": "Ukázky tanků a obrněných vozidel ve Vojenském technickém muzeu Lešany."
   },
   {
    "id": "16f430bf2432",
