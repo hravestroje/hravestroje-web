@@ -480,6 +480,10 @@
     '#search-group-articles li a{display:block;text-decoration:none;line-height:1.4;font-weight:600}' +
     '#search-group-articles .hsn{display:block;width:100%;aspect-ratio:1200/630;border-radius:10px;overflow:hidden;background:#eaf4ed;margin-bottom:8px}' +
     '#search-group-articles .hsn img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.search-results-group .hsn-vse{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;min-height:50px;box-sizing:border-box;margin:8px 0 28px!important;padding:12px 28px!important;border:0!important;border-radius:12px;background:#1f6f3d!important;color:#fff!important;font-size:17px;font-weight:700;line-height:1.3;text-decoration:none!important;cursor:pointer}' +
+    '.search-results-group .hsn-vse:hover,.search-results-group .hsn-vse:focus-visible{background:#17552e!important;color:#fff!important}' +
+    '.search-results-group .hsn-vse:focus-visible{outline:3px solid #c0392b;outline-offset:2px}' +
+    '@media(max-width:767px){.search-results-group .hsn-vse{display:flex!important;width:100%}}' +
     '@media(max-width:767px){#search-group-articles ul{grid-template-columns:minmax(0,1fr);gap:12px}' +
     '#search-group-articles li a{display:flex;align-items:center;gap:12px}' +
     '#search-group-articles .hsn{flex:0 0 120px;width:120px;margin:0}}';
@@ -506,12 +510,16 @@
   }
 
   function start() {
-    var box = document.querySelector('#search-group-articles .search-results-group-list');
-    if (!box || box.getAttribute('data-hsn') || !window.IntersectionObserver || !window.fetch) return;
-    box.setAttribute('data-hsn', '1');
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+    // „Zobrazit vše“ jako výrazné tlačítko u všech skupin výsledků
+    document.querySelectorAll('.search-results-group a,.search-results-group button,.search-results-group span').forEach(function (e) {
+      if (!e.children.length && !(e.closest && e.closest('li')) && /^\s*zobrazit v/i.test(e.textContent)) (e.closest('a,button') || e).classList.add('hsn-vse');
+    });
+    var box = document.querySelector('#search-group-articles .search-results-group-list');
+    if (!box || box.getAttribute('data-hsn') || !window.IntersectionObserver || !window.fetch) return;
+    box.setAttribute('data-hsn', '1');
     var io = new IntersectionObserver(function (zaznamy) {
       zaznamy.forEach(function (z) {
         if (!z.isIntersecting) return;
@@ -533,6 +541,65 @@
       a.insertBefore(f, a.firstChild);
       io.observe(a);
     });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+/*! hs-tabulky.js – tabulky ve starších článcích na mobilu
+ * Tabulky v .hs-tabulka-wrap měly pevnou šířku a na telefonu roztáhly celou
+ * stránku. Bez úpravy článků: tabulka se přizpůsobí šířce displeje, a když se
+ * nevejde ani tak, změní se řádky na karty s popiskem sloupce. Tabulky
+ * s vlastními kartami (hs-karty) zůstávají beze změny.
+ * Schválila Renča 31. 12. 2026 („tabulky ano“). Zpět: smazat tento blok.
+ */
+(function () {
+  'use strict';
+  var T = 'table.hs-tm', M = '@media(max-width:767px){';
+  var CSS = M +
+    T + '{min-width:0!important;width:100%!important;font-size:.9em}' +
+    T + ' th,' + T + ' td{padding:6px 5px!important;overflow-wrap:break-word;white-space:normal!important}' +
+    T + '.hs-tk,' + T + '.hs-tk tbody,' + T + '.hs-tk tr,' + T + '.hs-tk td{display:block!important;width:auto!important}' +
+    T + '.hs-tk .hs-tk-h{display:none!important}' +
+    T + '.hs-tk{border:0!important;background:none!important}' +
+    T + '.hs-tk tr{margin:0 0 10px;border:1px solid #bcdcc5;border-radius:8px;background:#f7fbf8;padding:6px 10px}' +
+    T + '.hs-tk td{border:0!important;padding:4px 0!important;text-align:left!important;overflow-wrap:anywhere}' +
+    T + '.hs-tk td[data-hst]:before{content:attr(data-hst) ": ";font-weight:700;color:#1f6f3d}}';
+
+  function naKarty(t) {
+    var h = t.rows[0];
+    if (!h || !h.cells.length || t.querySelector('[rowspan]:not([rowspan="1"])')) return false;
+    if ([].some.call(h.cells, function (c) { return c.tagName !== 'TH' || c.colSpan > 1; })) return false;
+    var n = [].map.call(h.cells, function (c) { return c.textContent.trim(); });
+    h.classList.add('hs-tk-h');
+    [].slice.call(t.rows, 1).forEach(function (r) {
+      if (r.cells.length !== n.length) return;
+      [].forEach.call(r.cells, function (c, i) { if (n[i] && c.textContent.trim()) c.setAttribute('data-hst', n[i]); });
+    });
+    t.classList.add('hs-tk');
+    return true;
+  }
+
+  function start() {
+    if (!window.matchMedia || !matchMedia('(max-width:767px)').matches) return;
+    var tab = [].filter.call(document.querySelectorAll('.hs-tabulka-wrap table,.hs-tab-wrap table'), function (t) {
+      return !t.classList.contains('hs-karty') && !t.classList.contains('hs-tm');
+    });
+    if (!tab.length) return;
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+    tab.forEach(function (t) { t.classList.add('hs-tm'); });
+    function kontrola() {
+      tab.forEach(function (t) {
+        var o = t.parentElement;
+        if (!o.clientWidth || t.classList.contains('hs-tk') || t.offsetWidth <= o.clientWidth + 1) return;
+        if (!naKarty(t)) o.style.setProperty('overflow-x', 'auto', 'important');
+      });
+    }
+    kontrola();
+    window.addEventListener('load', kontrola);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
