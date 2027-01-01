@@ -44,8 +44,9 @@ body.in-index .homepage-blog-wrapper .news-item:nth-of-type(n+6){display:none}
 .hsh .hsh-zima .hsh-ram img,.hsh .hsh-i-tricko img{object-fit:cover}
 .hsh .hsh-i-pexeso img,.hsh .hsh-i-omal img,.hsh .hsh-i-grafo img{clip-path:inset(0 37.6% 8% 0);transform:translateX(18.8%) scale(1.04)}
 .hsh .hsh-i-mini,.hsh .hsh-i-grafo0,.hsh .hsh-i-kluk{background:#e9f4ec}
-.hsh .hsh-i-mini img,.hsh .hsh-i-grafo0 img{object-fit:cover;transform:scale(1.5);transform-origin:52% 50%}
-.hsh .hsh-i-kal{background:#eef4ed}
+.hsh .hsh-i-mini img,.hsh .hsh-i-grafo0 img{object-fit:cover;transform:scale(1.5);transform-origin:52% 50%;clip-path:polygon(0 0,100% 0,100% 75%,69.5% 75%,69.5% 100%,0 100%)}
+.hsh .hsh-i-tricko img,.hsh .hsh-roz img[src*="/shop/big/"]{transform:scale(1.14)}
+.hsh .hsh-i-kal{background:#fff}
 .hsh .hsh-i-polstar{background:#6f8a45}
 .hsh .hsh-i-zazitek img{object-fit:cover}
 .hsh .hsh-karta b{font-weight:600;font-size:17px;line-height:1.3;padding:0 14px;text-wrap:balance}
@@ -66,7 +67,13 @@ body.in-index .homepage-blog-wrapper .news-item:nth-of-type(n+6){display:none}
 .hsh .hsh-nej{margin-top:22px}
 .hsh .hsh-nej h2{font-size:20px;margin-bottom:8px}
 .hsh .hsh-nej a{display:block;border-top:1px solid #cddccd;padding:12px 0;font-weight:500}
+body.in-index .homepage-blog-wrapper .homepage-group-title{font-size:23px;font-weight:700;color:#174a2b;text-align:left;margin:0 0 16px;padding:0}
 @media(min-width:768px){
+body.in-index #content>.container-narrow:not(.welcome-wrapper){max-width:1180px;padding:0 24px;margin:0 auto}
+body.in-index .homepage-blog-wrapper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}
+body.in-index .homepage-blog-wrapper:before,body.in-index .homepage-blog-wrapper:after{display:none}
+body.in-index .homepage-blog-wrapper .homepage-group-title{grid-column:1/-1;font-size:29px;margin:0}
+body.in-index .homepage-blog-wrapper .news-item{width:auto;max-width:none;padding:0;margin:0}
 .hsh h2{font-size:29px}
 .hsh .hsh-v{padding:44px 24px}
 .hsh .hsh-uv{font-size:17px;margin:6px 0 22px}
