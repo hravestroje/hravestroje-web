@@ -21,7 +21,7 @@ zima=[('motorak',f'Kam za vlaky v{N}lednu','Novoroční jízdy a zimní výlety'
 tisk=[('pexeso','Pexeso vláčky','16 párů, pro děti od 3 let','39 Kč','/pexeso-vlacky/'),('omal','Omalovánky vláčky','10 scén, pro děti od 3 let','49 Kč','/omalovanky-vlacky/'),('grafo','Grafomotorika: pracovní listy','45 listů, pro děti 5–7 let','od 99 Kč','/hrava-grafomotorika-s-dopravnimi-prostredky/'),('kal','Nástěnný kalendář 2027','12 měsíců s mašinkami, A4 i A3','49 Kč','/nastenny-kalendar-2027-s-masinkami-pdf/')]
 zdarma=[('mini','Mini pexeso','8 párů, vláčky, traktory a auta','Zdarma','/ke-stazeni-zdarma/mini-pexeso-zdarma/'),('omal0','Dvě omalovánky','Vlak a pracovní stroje','Zdarma','/ke-stazeni-zdarma/omalovanky-s-dopravnimi-prostredky-zdarma/'),('grafo0','Grafomotorika na zkoušku','6 cvičení pro předškoláky','Zdarma','/ke-stazeni-zdarma/grafomotorika-s-dopravnimi-prostredky-zdarma/'),('rozvrh','Rozvrh hodin','Na 8 a na 9 hodin','Zdarma','/ke-stazeni-zdarma/rozvrh-hodin-ke-stazeni-zdarma/')]
 # Výřez náhledu: poměr stran obrázku, levý a horní okraj a šířka výřezu (podíl obrázku); rámeček je 4:3
-VYREZ=dict(pexeso=(4/3,.11,.14,.77),omal=(4/3,.485,.27,.49),kal=(4/3,.08,.12,.8),mini=(1,.13,.2,.8),omal0=(1,.465,.205,.43),grafo0=(1,.53,.25,.38),rozvrh=(1,.08,.22,.88))
+VYREZ=dict(pexeso=(4/3,.095,.105,.83),omal=(4/3,.495,.28,.475),grafo=(4/3,.05,.07,.86),kal=(4/3,.06,.1,.87),mini=(1,.13,.19,.77),omal0=(1,.465,.205,.43),grafo0=(1,.565,.27,.34),rozvrh=(1,.09,.235,.7))
 def vyrez(n):
     a,x,y,w=VYREZ[n]; h=w*a*3/4
     return f'.hsh .hsh-i-{n} img{{inset:auto;max-width:none;width:{100/w:.1f}%;height:{100/h:.1f}%;left:{-x/w*100:.1f}%;top:{-y/h*100:.1f}%;object-fit:fill}}'

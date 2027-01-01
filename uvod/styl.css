@@ -43,7 +43,6 @@ body.in-index .homepage-blog-wrapper .news-item:nth-of-type(n+6){display:none}
 .hsh .hsh-ram img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .hsh .hsh-zima .hsh-ram img,.hsh .hsh-i-tricko img{object-fit:cover}
 .hsh .hsh-i-tricko img,.hsh .hsh-roz img[src*="/shop/big/"]{transform:scale(1.14)}
-.hsh .hsh-i-grafo img{object-fit:cover}
 .hsh .hsh-i-kluk{background:#e9f4ec}
 .hsh .hsh-i-polstar{background:#6f8a45}
 .hsh .hsh-i-zazitek img{object-fit:cover}
