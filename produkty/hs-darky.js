@@ -642,10 +642,16 @@
       if (!v.akce.length) throw 0;
       v.akce.forEach(function (x) {
         var a = prvek('a'); a.href = x.a.url;
-        a.appendChild(prvek('span', 'hsh-den', termin(x, dnes)));
-        a.appendChild(prvek('strong', '', x.a.nazev));
+        if (/^https:\/\/cdn\.myshoptet\.com\//.test(x.a.obrazek || '')) { // náhledová fotka (Renča 1. 1. 2027), nefunkční se odebere
+          var o = prvek('img'); o.alt = ''; o.loading = 'lazy'; o.decoding = 'async';
+          o.onerror = function () { this.remove(); };
+          o.src = x.a.obrazek; a.appendChild(o);
+        }
+        var t = prvek('div'); a.appendChild(t);
+        t.appendChild(prvek('span', 'hsh-den', termin(x, dnes)));
+        t.appendChild(prvek('strong', '', x.a.nazev));
         var mi = [x.a.obec, x.a.kraj].filter(function (q, i, p) { return q && p.indexOf(q) === i; }).join(', ');
-        if (mi) a.appendChild(prvek('em', '', mi));
+        if (mi) t.appendChild(prvek('em', '', mi));
         m.appendChild(a);
       });
       if (!v.vikend) { var h = document.getElementById('hsh-akce-nadpis'); if (h) h.textContent = 'Nejbližší akce pro děti'; }
