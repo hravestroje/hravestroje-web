@@ -70,6 +70,20 @@ body.in-index .homepage-blog-wrapper .news-item:nth-of-type(n+6){display:none}
 .hsh .hsh-nej h2{font-size:20px;margin-bottom:8px}
 .hsh .hsh-nej a{display:block;border-top:1px solid #cddccd;padding:12px 0;font-weight:500}
 body.in-index .homepage-blog-wrapper .homepage-group-title{font-size:23px;font-weight:700;color:#174a2b;text-align:left;margin:36px 0 16px;padding:0 10px}
+.hsh .hsh-mail{background:#174a2b;color:#fff}
+.hsh .hsh-mail .hsh-v{display:grid;gap:18px}
+.hsh .hsh-mail h2{color:#fff;margin-bottom:6px}
+.hsh .hsh-mail p{color:#e6efe7}
+.hsh .hsh-mail form{margin:0}
+.hsh .hsh-mail label{display:block;font-weight:600;margin:0 0 6px;color:#fff}
+.hsh .hsh-mr{display:grid;gap:10px}
+.hsh .hsh-mr input{width:100%;height:50px;border:2px solid #fff;border-radius:12px;padding:0 14px;font-size:17px;color:#1e2622;background:#fff}
+.hsh .hsh-mr button{height:50px;border:0;border-radius:12px;padding:0 22px;font-size:16px;font-weight:600;color:#fff;background:#bf3a2b;cursor:pointer}
+.hsh .hsh-mr button:hover{background:#a33024}
+.hsh .hsh-mr input:focus-visible,.hsh .hsh-mr button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.hsh .hsh-mail .hsh-ms{font-size:14px;margin-top:10px}
+.hsh .hsh-ms a{text-decoration:underline;text-underline-offset:3px}
+.hsh .hsh-mail .hsh-dik{font-weight:600;color:#fff;font-size:17px}
 @media(min-width:768px){
 body.in-index #content>.container-narrow:not(.welcome-wrapper){max-width:1180px;padding:0 24px;margin:0 auto}
 body.in-index .homepage-blog-wrapper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}
@@ -105,4 +119,6 @@ body.in-index .homepage-blog-wrapper .text .title,body.in-index .homepage-blog-w
 .hsh .hsh-fot{margin:0}
 .hsh .hsh-ch a{padding:0 17px}
 .hsh .hsh-my .hsh-v{grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.hsh .hsh-mail .hsh-v{grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:34px 24px}
+.hsh .hsh-mr{grid-template-columns:1fr auto}
 }

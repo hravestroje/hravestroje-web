@@ -633,7 +633,26 @@
     return DNY[vTydnu(x.z)] + '–' + DNY[vTydnu(x.k)] + ' ' + (x.z.slice(5, 7) === x.k.slice(5, 7) ? +x.z.slice(8, 10) + '.' : cd(x.z)) + '–' + cd(x.k);
   }
   function prvek(t, c, o) { var e = document.createElement(t); if (c) e.className = c; if (o) e.textContent = o; return e; }
+  // Přihlášení k tipům e-mailem: odešle adresu do Ecomailu a poděkuje přímo na stránce. Bez skriptu se formulář odešle běžně.
+  function mail() {
+    var f = document.getElementById('hsh-mail');
+    if (!f || f.dataset.hs || !window.fetch) return;
+    f.dataset.hs = '1';
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f.querySelector('button'), v = f.querySelector('input[type=email]').value.trim();
+      b.disabled = true;
+      fetch(f.getAttribute('action'), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=' + encodeURIComponent(v) }).then(function () {
+        var d = prvek('p', 'hsh-dik', 'Děkujeme. Poslali jsme vám e-mail s odkazem, kterým přihlášení potvrdíte.');
+        d.setAttribute('role', 'status'); f.textContent = ''; f.appendChild(d);
+      }).catch(function () {
+        b.disabled = false;
+        if (!f.querySelector('.hsh-dik')) f.appendChild(prvek('p', 'hsh-dik', 'Odeslání se nepovedlo. Zkuste to prosím znovu.'));
+      });
+    });
+  }
   function start() {
+    mail();
     var m = document.getElementById('hsh-akce');
     if (!m || m.children.length || !window.fetch) return;
     fetch('https://hravestroje.github.io/hravestroje-web/kalendar/akce.json').then(function (r) { return r.json(); }).then(function (j) {
