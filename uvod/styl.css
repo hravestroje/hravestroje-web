@@ -42,11 +42,9 @@ body.in-index .homepage-blog-wrapper .news-item:nth-of-type(n+6){display:none}
 .hsh .hsh-ram{display:block;width:100%;margin-bottom:12px;aspect-ratio:4/3;position:relative;background:#f5f8f1;overflow:hidden}
 .hsh .hsh-ram img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .hsh .hsh-zima .hsh-ram img,.hsh .hsh-i-tricko img{object-fit:cover}
-.hsh .hsh-i-pexeso img,.hsh .hsh-i-omal img,.hsh .hsh-i-grafo img{clip-path:inset(0 37.6% 8% 0);transform:translateX(18.8%) scale(1.04)}
-.hsh .hsh-i-mini,.hsh .hsh-i-grafo0,.hsh .hsh-i-kluk{background:#e9f4ec}
-.hsh .hsh-i-mini img,.hsh .hsh-i-grafo0 img{object-fit:cover;transform:scale(1.5);transform-origin:52% 50%;clip-path:polygon(0 0,100% 0,100% 75%,69.5% 75%,69.5% 100%,0 100%)}
 .hsh .hsh-i-tricko img,.hsh .hsh-roz img[src*="/shop/big/"]{transform:scale(1.14)}
-.hsh .hsh-i-kal{background:#fff}
+.hsh .hsh-i-grafo img{object-fit:cover}
+.hsh .hsh-i-kluk{background:#e9f4ec}
 .hsh .hsh-i-polstar{background:#6f8a45}
 .hsh .hsh-i-zazitek img{object-fit:cover}
 .hsh .hsh-karta b{font-weight:600;font-size:17px;line-height:1.3;padding:0 14px;text-wrap:balance}
@@ -99,8 +97,6 @@ body.in-index .homepage-blog-wrapper .text .title,body.in-index .homepage-blog-w
 .hsh .hsh-akce a>div:first-child{padding-top:16px}
 .hsh .hsh-akce strong{font-size:17px}
 .hsh .hsh-pas{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}
-.hsh .hsh-tri{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hsh .hsh-tri b{font-size:18px}
 .hsh .hsh-kr{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .hsh .hsh-fot{margin:0}
 .hsh .hsh-ch a{padding:0 17px}
