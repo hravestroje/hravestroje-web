@@ -605,3 +605,53 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/*! hs-uvod.js – akce na nejbližší víkend na úvodní stránce (Renča schválila 1. 1. 2027)
+ * Naplní <div id="hsh-akce"> v uvítacím textu (uvod/uvitaci-text.html) z kalendar/akce.json.
+ * Nejdřív krátké akce víkendu, pak dlouhodobé, když je jich málo, nejbližší další. Jinde nic nestahuje.
+ */
+(function () {
+  'use strict';
+  var DNY = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
+  function den(d) { return String(d || '').slice(0, 10); }
+  function posun(d, n) { var x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function vTydnu(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
+  function cd(d) { return +d.slice(8, 10) + '. ' + +d.slice(5, 7) + '.'; }
+  function vyber(akce, dnes) {
+    var w = vTydnu(dnes), ne = posun(dnes, w === 0 ? 0 : 7 - w), pa = posun(ne, -2), od = dnes > pa ? dnes : pa;
+    var s = akce.map(function (a) { var z = den(a.zacatek), k = den(a.konec) || z; return { a: a, z: z, k: k, d: (Date.parse(k) - Date.parse(z)) / 864e5 }; })
+      .filter(function (x) { return x.z && x.a.url && x.a.nazev; });
+    var v = s.filter(function (x) { return x.z <= ne && x.k >= od; }).sort(function (x, y) { return (x.d > 4) - (y.d > 4) || (x.d > 4 ? (x.k < y.k ? -1 : 1) : 0) || (x.z < y.z ? -1 : x.z > y.z ? 1 : 0) || x.d - y.d; });
+    var kr = v.filter(function (x) { return x.d <= 4; }).length;
+    var n = kr >= 6 ? 6 : 3, vik = v.length >= 3;
+    if (!vik) v = v.concat(s.filter(function (x) { return x.z > ne; }).sort(function (x, y) { return x.z < y.z ? -1 : 1; }));
+    return { akce: v.slice(0, n), vikend: vik, od: od, ne: ne };
+  }
+  function termin(x, dnes) {
+    if (x.d > 14) return 'do ' + cd(x.k) + (x.k.slice(0, 4) !== String(dnes).slice(0, 4) ? ' ' + x.k.slice(0, 4) : '');
+    if (x.z === x.k) return DNY[vTydnu(x.z)] + ' ' + cd(x.z);
+    return DNY[vTydnu(x.z)] + '–' + DNY[vTydnu(x.k)] + ' ' + (x.z.slice(5, 7) === x.k.slice(5, 7) ? +x.z.slice(8, 10) + '.' : cd(x.z)) + '–' + cd(x.k);
+  }
+  function prvek(t, c, o) { var e = document.createElement(t); if (c) e.className = c; if (o) e.textContent = o; return e; }
+  function start() {
+    var m = document.getElementById('hsh-akce');
+    if (!m || m.children.length || !window.fetch) return;
+    fetch('https://hravestroje.github.io/hravestroje-web/kalendar/akce.json').then(function (r) { return r.json(); }).then(function (j) {
+      var dnes = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(new Date());
+      var v = vyber(j.akce || [], dnes);
+      if (!v.akce.length) throw 0;
+      v.akce.forEach(function (x) {
+        var a = prvek('a'); a.href = x.a.url;
+        a.appendChild(prvek('span', 'hsh-den', termin(x, dnes)));
+        a.appendChild(prvek('strong', '', x.a.nazev));
+        var mi = [x.a.obec, x.a.kraj].filter(function (q, i, p) { return q && p.indexOf(q) === i; }).join(', ');
+        if (mi) a.appendChild(prvek('em', '', mi));
+        m.appendChild(a);
+      });
+      if (!v.vikend) { var h = document.getElementById('hsh-akce-nadpis'); if (h) h.textContent = 'Nejbližší akce pro děti'; }
+    }).catch(function () { m.style.display = 'none'; });
+  }
+  if (typeof module === 'object' && module.exports) { module.exports.uvodVyber = vyber; module.exports.uvodTermin = termin; return; }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
