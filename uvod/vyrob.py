@@ -21,7 +21,7 @@ zima=[('motorak',f'Kam za vlaky v{N}lednu','Novoroční jízdy a zimní výlety'
 tisk=[('pexeso','Pexeso vláčky','16 párů, pro děti od 3 let','39 Kč','/pexeso-vlacky/'),('omal','Omalovánky vláčky','10 scén, pro děti od 3 let','49 Kč','/omalovanky-vlacky/'),('grafo','Grafomotorika: pracovní listy','45 listů, pro děti 5–7 let','od 99 Kč','/hrava-grafomotorika-s-dopravnimi-prostredky/'),('kal','Nástěnný kalendář 2027','12 měsíců s mašinkami, A4 i A3','49 Kč','/nastenny-kalendar-2027-s-masinkami-pdf/')]
 zdarma=[('mini','Mini pexeso','8 párů, vláčky, traktory a auta','Zdarma','/ke-stazeni-zdarma/mini-pexeso-zdarma/'),('omal0','Dvě omalovánky','Vlak a pracovní stroje','Zdarma','/ke-stazeni-zdarma/omalovanky-s-dopravnimi-prostredky-zdarma/'),('grafo0','Grafomotorika na zkoušku','6 cvičení pro předškoláky','Zdarma','/ke-stazeni-zdarma/grafomotorika-s-dopravnimi-prostredky-zdarma/'),('rozvrh','Rozvrh hodin','Na 8 a na 9 hodin','Zdarma','/ke-stazeni-zdarma/rozvrh-hodin-ke-stazeni-zdarma/')]
 # Výřez náhledu: poměr stran obrázku, levý a horní okraj a šířka výřezu (podíl obrázku); rámeček je 4:3
-VYREZ=dict(pexeso=(4/3,.095,.105,.83),omal=(4/3,.495,.28,.475),grafo=(4/3,.05,.07,.86),kal=(4/3,.06,.1,.87),mini=(1,.13,.19,.77),omal0=(1,.465,.205,.43),grafo0=(1,.565,.27,.34),rozvrh=(1,.09,.235,.7))
+VYREZ=dict(pexeso=(4/3,.1,.1,.82),omal=(4/3,.495,.28,.475),grafo=(4/3,.05,.07,.86),kal=(4/3,.06,.1,.87),mini=(1,.13,.185,.75),omal0=(1,.465,.205,.43),grafo0=(1,.556,.262,.35),rozvrh=(1,.09,.235,.7))
 def vyrez(n):
     a,x,y,w=VYREZ[n]; h=w*a*3/4
     return f'.hsh .hsh-i-{n} img{{inset:auto;max-width:none;width:{100/w:.1f}%;height:{100/h:.1f}%;left:{-x/w*100:.1f}%;top:{-y/h*100:.1f}%;object-fit:fill}}'
@@ -36,7 +36,7 @@ html=f'''<div class="hsh"><div class="hsh-uvod"><div class="hsh-foto">{im('para'
 {sek(f'Kam s{N}dětmi v{N}zimě','Tipy na leden, pololetní i jarní prázdniny.',pas(zima,'hsh-zima'))}
 {sek(f'Výlety s{N}dětmi podle{N}kraje',f'Vyberte, co vaše děti baví, nebo rovnou svůj{N}kraj.',f'<div class="hsh-kr"><div class="hsh-fot">{J(f'<a href="{u}">{im(n)}<b>{t}</b></a>' for t,u,n in foto)}</div><div class="hsh-ch">{J(f'<a href="{k}{u}/">{t}</a>' for t,u in kr)}</div></div>',cls='hsh-t')}
 {sek(f'Aktivity pro děti k{N}vytisknutí','Pexesa, omalovánky a pracovní listy s vlastními ilustracemi. PDF stáhnete hned po zaplacení.',pas(tisk),'Zobrazit všechny aktivity k vytisknutí','/aktivity-pro-deti-s-dopravnimi-prostredky/')}
-{sek('Ke stažení zdarma','Menší ukázky na vyzkoušení, stáhnete je bez placení.',pas(zdarma),'Zobrazit vše zdarma','/ke-stazeni-zdarma/','hsh-t')}
+{sek('Ke stažení zdarma','Menší materiály na vyzkoušení s vlaky, traktory a auty.',pas(zdarma),'Zobrazit vše zdarma','/ke-stazeni-zdarma/','hsh-t')}
 {sek(f'Dárky pro milovníky{N}vlaků','Trička a polštáře s vlastními ilustracemi a tipy na dárky podle věku.',pas(dar),'Zobrazit všechny dárky','/obleceni-a-darky-s-vlakem-a-traktorem/')}
 <div class="hsh-s hsh-my hsh-t"><div class="hsh-v">{im('my','Rodina Hravých strojů u motorového vlaku')}<div><h2>Kdo za Hravými stroji stojí</h2><p>Jsme rodina, která za vlaky, traktory a auty sama jezdí, a tipy sdílíme tady. Obrázky na tričkách, hrncích, pexesech i pracovních listech kreslíme sami.</p><p><a class="hsh-od" href="/o-hravych-strojich/">Více o Hravých strojích</a></p><div class="hsh-nej"><h2>Nejčtenější články</h2>{J(f'<a href="{u}">{t}</a>' for t,u in cti)}</div></div></div></div></div>
 <style>{css}</style>'''
